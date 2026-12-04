@@ -118,22 +118,27 @@
 
 
 <!-- ===== 01 도입 · 체험의 약속 ===== -->
-<section id="intro" class="section section-hero" aria-labelledby="intro-title">
+<!-- 01 도입 — 스크롤 스크럽.
+     html[data-scrub="on"] 일 때만 화면을 고정하고 안쪽 내용이 스크롤에 비례해 들어옵니다.
+     JS 가 꺼졌거나 동작 줄이기이거나 900px 미만이면 data-scrub 이 붙지 않아
+     아래 구조가 그대로 평범한 섹션으로 보입니다(fail open). -->
+<section id="intro" class="section section-hero" aria-labelledby="intro-title" data-scrub-stage>
+  <div class="hero-stage">
   <div class="inner">
     <div class="hero-grid">
 
       <div class="hero-copy" data-reveal>
         <p class="badge">FIRST PLAY</p>
-        <h1 id="intro-title">한 번 둘러보면,<br>다음 한 판이 달라져요.</h1>
-        <p class="lead">챔피언을 만나고, 기록을 읽고,<br>궁금한 점을 해결해 보세요.</p>
-        <div class="actions">
+        <h1 id="intro-title"><span>한 번 둘러보면,</span><br><span data-scrub-in="0,0.18">다음 한 판이 달라져요.</span></h1>
+        <p class="lead" data-scrub-in="0.14,0.34">챔피언을 만나고, 기록을 읽고,<br>궁금한 점을 해결해 보세요.</p>
+        <div class="actions" data-scrub-in="0.20,0.40">
           <a class="btn btn-primary btn-lg" href="#preference" data-nav>계정 없이 체험하기</a>
         </div>
-        <p class="note">로그인 없이 준비된 예시로 체험할 수 있어요.</p>
+        <p class="note" data-scrub-in="0.24,0.44">로그인 없이 준비된 예시로 체험할 수 있어요.</p>
       </div>
 
       <!-- 서비스 대표 비주얼: 실제 이미지가 준비되면 .preview 블록을 <img>로 교체하세요. -->
-      <div class="hero-visual" data-reveal data-reveal-delay="1">
+      <div class="hero-visual" data-reveal data-reveal-delay="1" data-scrub-in="0.30,0.60" data-scrub-grow>
         <div class="preview" role="img" aria-label="OP.GG 전적 요약 화면 예시. 승률 60퍼센트, 최근 20게임.">
           <div class="preview-bar"><i></i><i></i><i></i></div>
           <div class="preview-body">
@@ -159,12 +164,13 @@
     </div>
 
     <ul class="route-cards" data-reveal data-reveal-delay="2">
-      <li><a href="#champion" data-nav><b>01</b><strong>챔피언 알아보기</strong><span>취향에서 시작하기</span></a></li>
-      <li><a href="#records" data-nav><b>02</b><strong>기록 읽어보기</strong><span>숫자의 의미 이해하기</span></a></li>
-      <li><a href="#guide" data-nav><b>03</b><strong>가이드 체험하기</strong><span>궁금한 점 해결하기</span></a></li>
+      <li data-scrub-in="0.58,0.80"><a href="#champion" data-nav><b>01</b><strong>챔피언 알아보기</strong><span>취향에서 시작하기</span></a></li>
+      <li data-scrub-in="0.64,0.86"><a href="#records" data-nav><b>02</b><strong>기록 읽어보기</strong><span>숫자의 의미 이해하기</span></a></li>
+      <li data-scrub-in="0.70,0.92"><a href="#guide" data-nav><b>03</b><strong>가이드 체험하기</strong><span>궁금한 점 해결하기</span></a></li>
     </ul>
 
-    <p class="scroll-hint" aria-hidden="true">스크롤해서 천천히 둘러보세요 <span>↓</span></p>
+    <p class="scroll-hint" aria-hidden="true" data-scrub-out="0.02,0.18">스크롤해서 천천히 둘러보세요 <span>↓</span></p>
+  </div>
   </div>
 </section>
 

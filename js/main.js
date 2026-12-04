@@ -484,9 +484,87 @@
     revealCheck();
   }
 
+  /* ============================================================
+     스크롤 스크럽 — 01 도입 / 04 숫자·막대 / 06 비주얼
+     레퍼런스(토스 brand-story)에서 가져온 것은 움직임 문법뿐입니다.
+     색·톤은 05_Design_System 을 그대로 씁니다.
+
+     fail open 원칙: --p 의 CSS 기본값은 1(완성 상태)입니다.
+     여기서 값을 못 주면 전부 보이는 쪽으로 무너집니다. 숨은 채 남지 않습니다.
+     ============================================================ */
+  const scrubStage = $('[data-scrub-stage]');
+  const scrubParts = $$('[data-scrub-in],[data-scrub-out]');
+  const metricViz  = $('[data-metric-viz]');
+  const metricValue = $('[data-metric-value]');
+  const themeImg   = $('[data-theme-img]');
+  const seasonSec  = $('#season');
+  const scrubMQ    = window.matchMedia('(min-width: 900px)');
+  const root       = document.documentElement;
+
+  const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const easeOut = p => 1 - Math.pow(1 - p, 3);
+  /* a~b 구간을 0~1 로 폅니다. */
+  const sub = (t, a, b) => clamp01((t - a) / (b - a));
+
+  /* 동작 줄이기이거나 900px 미만이면 스크럽을 아예 켜지 않습니다.
+     좁은 화면에서 화면을 고정하면 조작을 방해하고, 모바일 주소창 높이 변화와도 부딪힙니다. */
+  const scrubIsOn = () => !reduceMotion && scrubMQ.matches && !!scrubStage;
+
+  /* settle 은 '숫자를 최종값으로 되돌려라'는 뜻입니다.
+     처음 켤 때는 아래쪽 초기화(renderMetric)가 어차피 값을 넣으므로 부르지 않습니다.
+     여기서 미리 부르면 아직 준비되지 않은 상태를 건드리게 됩니다. */
+  function setScrub(on, settle) {
+    if (on) { root.setAttribute('data-scrub', 'on'); return; }
+    root.removeAttribute('data-scrub');
+    scrubParts.forEach(el => el.style.removeProperty('--p'));
+    if (metricViz)  metricViz.style.removeProperty('--p');
+    if (themeImg)   themeImg.style.removeProperty('--par');
+    if (settle && metricValue) metricValue.textContent = METRICS[state.metric].value;
+  }
+  setScrub(scrubIsOn(), false);
+  scrubMQ.addEventListener('change', () => { setScrub(scrubIsOn(), true); onScroll(); });
+
+  function paintScrub() {
+    if (!root.hasAttribute('data-scrub')) return;
+    const vh = window.innerHeight;
+
+    /* 01 — 화면을 고정한 채 내용이 스크롤한 만큼 들어옵니다.
+       t 는 이 섹션을 지나간 정도(0~1)입니다. */
+    if (scrubStage) {
+      const span = scrubStage.offsetHeight - vh;
+      const t = span > 0 ? clamp01(-scrubStage.getBoundingClientRect().top / span) : 1;
+      scrubParts.forEach(el => {
+        const out = el.getAttribute('data-scrub-out');
+        const win = (out || el.getAttribute('data-scrub-in') || '0,1').split(',');
+        const p = easeOut(sub(t, parseFloat(win[0]), parseFloat(win[1])));
+        el.style.setProperty('--p', (out ? 1 - p : p).toFixed(3));
+      });
+    }
+
+    /* 04 — 막대가 왼쪽에서 자라고 숫자가 같은 속도로 차오릅니다.
+       다 차오르면 recordInView 를 세워 두고 더는 손대지 않습니다(탭 전환 쪽에 넘김). */
+    if (metricViz) {
+      const p = easeOut(clamp01((vh * .9 - metricViz.getBoundingClientRect().top) / (vh * .35)));
+      metricViz.style.setProperty('--p', p.toFixed(3));
+      if (metricValue && !recordInView) {
+        const m = METRICS[state.metric];
+        if (p >= 1) { recordInView = true; metricValue.textContent = m.value; }
+        else metricValue.textContent = (m.countTo * p).toFixed(m.decimals || 0) + m.suffix;
+      }
+    }
+
+    /* 06 — 비주얼이 스크롤보다 느리게 움직여 깊이를 만듭니다. (-18px ~ 18px) */
+    if (themeImg && seasonSec) {
+      const r = seasonSec.getBoundingClientRect();
+      const mid = (r.top + r.height / 2 - vh / 2) / vh;
+      themeImg.style.setProperty('--par', (clamp01((mid + 1) / 2) * 36 - 18).toFixed(2));
+    }
+  }
+
   /* 04 섹션에 처음 들어왔을 때 숫자 카운트업 한 번 */
   const recordCard = $('.record-card');
-  if (recordCard && 'IntersectionObserver' in window) {
+  /* 스크럽이 켜져 있으면 숫자는 스크롤이 몰고 갑니다. 여기서 또 올리면 서로 덮어씁니다. */
+  if (recordCard && 'IntersectionObserver' in window && !scrubIsOn()) {
     const io2 = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting || recordInView) return;
@@ -562,6 +640,7 @@
       const target = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2;
       bar.scrollTo({ left: Math.max(0, target), behavior: reduceMotion ? 'auto' : 'smooth' });
     });
+    paintScrub();
     revealCheck();
     ticking = false;
   }
