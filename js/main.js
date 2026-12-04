@@ -506,7 +506,27 @@
   const navLinks = $$('.gnb a');
   const jumps = $$('[data-jump]');
   const dots = $$('[data-dot]');
+  const dotNav  = $('.dot-nav');
+  const dotFill = $('[data-dot-fill]');
+  const dotGlow = $('[data-dot-glow]');
   let ticking = false;
+
+  /* 레일 채움과 빛번짐을 현재 점 위치에 맞춥니다.
+     .dot-nav 가 position:fixed 라 자식의 offsetTop 은 .dot-nav 기준입니다.
+     레일은 위아래 14px 을 비워 두므로(padding) 그만큼 빼고 계산합니다. */
+  function paintDots(act) {
+    if (!dotNav || !act) return;
+    let before = true;
+    dots.forEach(d => {
+      if (d === act) { before = false; d.removeAttribute('data-passed'); return; }
+      if (before) d.setAttribute('data-passed', '');
+      else d.removeAttribute('data-passed');
+    });
+    const mid = act.offsetTop + act.offsetHeight / 2;
+    if (dotFill) dotFill.style.height = Math.max(0, mid - 14) + 'px';
+    if (dotGlow) dotGlow.style.setProperty('--dot-y', (mid - 14) + 'px');
+    dotNav.classList.add('is-ready');
+  }
 
   function onScroll() {
     const doc = document.documentElement;
@@ -522,10 +542,13 @@
       if (on) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
+    let actDot = null;
     dots.forEach(d => {
       const on = d.getAttribute('href') === '#' + active.id;
       d.setAttribute('aria-current', on ? 'true' : 'false');
+      if (on) actDot = d;
     });
+    paintDots(actDot);
     /* 모바일 섹션 이동 — 현재 칸을 표시하고, 가로 막대만 그 칸이 보이도록 밀어 줍니다.
        scrollIntoView 를 쓰면 문서 스크롤까지 함께 움직여서
        진행 중이던 앵커 이동이 중간에 멈춰 버리므로 쓰지 않습니다. */
