@@ -641,6 +641,7 @@
       bar.scrollTo({ left: Math.max(0, target), behavior: reduceMotion ? 'auto' : 'smooth' });
     });
     paintScrub();
+    paintKnowledge();
     revealCheck();
     ticking = false;
   }
@@ -732,10 +733,107 @@
     if (skip) skip.focus({ preventScroll: true });
   })();
 
+  /* ---------- 03 롤 기초 — 스크롤 초점 목록 ----------
+     화면 한가운데에 가까운 줄일수록 진해집니다.
+     --f(진하기)와 --s(크기)만 바꿉니다. 굵기를 바꾸면 글자 폭이 달라져 줄이 흔들립니다.
+     CSS 기본값이 --f:1 이라, 이 코드가 돌지 않으면 여덟 줄이 모두 또렷하게 남습니다. */
+  const knLines = $$('[data-kn]');
+
+  function paintKnowledge() {
+    if (!knLines.length || reduceMotion) return;
+    const vh = window.innerHeight;
+    const mid = vh / 2;
+    const reach = vh * 0.34;
+
+    /* 거리에만 비례시키면 줄과 줄 사이에서 멈췄을 때 두 줄이 어중간하게 같이 흐려집니다.
+       그래서 '가장 가까운 한 줄'을 먼저 고르고, 그 줄만 또렷하게 둡니다.
+       바뀌는 순간은 CSS transition 이 부드럽게 이어 줍니다. */
+    let best = -1, bestD = Infinity;
+    const dist = knLines.map((el, i) => {
+      const r = el.getBoundingClientRect();
+      const d = Math.abs(r.top + r.height / 2 - mid);
+      if (d < bestD) { bestD = d; best = i; }
+      return d;
+    });
+
+    /* 목록이 아직 화면 가운데에 닿지 않았으면 아무도 주인공이 아닙니다. */
+    const hasFocus = bestD < vh * 0.42;
+
+    knLines.forEach((el, i) => {
+      let f, sc;
+      if (hasFocus && i === best) {
+        f = 1; sc = 1;
+      } else {
+        const t = clamp01(1 - dist[i] / reach);
+        f = 0.12 + 0.16 * t * t;      /* 주변 줄은 많아야 0.28 */
+        sc = 0.95 + 0.03 * t;
+      }
+      el.style.setProperty('--f', f.toFixed(3));
+      el.style.setProperty('--s', sc.toFixed(3));
+    });
+  }
+
+  /* ---------- 마우스 포인터 ----------
+     윈도우 애니메이션 커서(.ani)는 브라우저 CSS 가 읽지 못합니다.
+     11장을 이어 붙인 스프라이트를 CSS 가 넘기고, 여기서는 위치만 옮깁니다.
+     - 마우스가 있는 기기에서만 켭니다. 손가락·펜에는 켜지 않습니다.
+     - 글자를 고르는 칸 위에서는 원래 커서에 자리를 내줍니다.
+     - 창 밖으로 나가면 숨깁니다. */
+  const cursorEl = $('[data-cursor-el]');
+  const finePointer = window.matchMedia('(pointer: fine)');
+
+  if (cursorEl && finePointer.matches) {
+    root.setAttribute('data-cursor', 'on');
+
+    let px = -120, py = -120, pending = false;
+
+    const drawCursor = () => {
+      pending = false;
+      cursorEl.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0)';
+    };
+    const queueCursor = () => {
+      if (!pending) { pending = true; requestAnimationFrame(drawCursor); }
+    };
+
+    const HOT = 'a,button,[role="button"],summary,label,select,input[type="radio"],input[type="checkbox"]';
+    const TEXT = 'input:not([type="radio"]):not([type="checkbox"]):not([type="button"]):not([type="submit"]),textarea,[contenteditable="true"]';
+
+    const flag = (name, on) => {
+      if (on) cursorEl.setAttribute(name, '');
+      else cursorEl.removeAttribute(name);
+    };
+
+    document.addEventListener('pointermove', ev => {
+      if (ev.pointerType && ev.pointerType !== 'mouse') return;
+      px = ev.clientX; py = ev.clientY;
+      flag('data-out', false);
+      const t = ev.target;
+      if (t && t.closest) {
+        flag('data-text', !!t.closest(TEXT));
+        flag('data-hot', !!t.closest(HOT));
+      }
+      queueCursor();
+    }, { passive: true });
+
+    document.addEventListener('pointerdown', () => flag('data-down', true), { passive: true });
+    document.addEventListener('pointerup', () => flag('data-down', false), { passive: true });
+
+    /* 창 밖으로 나가거나 다른 창으로 넘어가면 커서가 그 자리에 얼어붙지 않도록 숨깁니다. */
+    document.addEventListener('mouseleave', () => flag('data-out', true));
+    window.addEventListener('blur', () => flag('data-out', true));
+
+    /* 마우스를 빼고 터치로 넘어가면 커서를 끕니다. */
+    finePointer.addEventListener('change', mq => {
+      if (mq.matches) root.setAttribute('data-cursor', 'on');
+      else root.removeAttribute('data-cursor');
+    });
+  }
+
   /* ---------- 초기 렌더 ---------- */
   renderChampion();
   renderQuestionLabels();
   renderMetric(false, false);
   renderRecap();
+  paintKnowledge();
   onScroll();
 })();

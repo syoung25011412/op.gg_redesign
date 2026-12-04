@@ -17,6 +17,22 @@
   --ink-3:#7E8DA8;         /* 캡션 */
   --bg:#FFFFFF;
   --bg-soft:#EEF4FF;       /* 섹션 배경 */
+
+  /* ── op.gg 바탕색 ──────────────────────────────────────────────
+     아래 네 값이 페이지 전체의 어두운 톤을 결정합니다.
+     op.gg 실제 색을 확인하면 이 네 줄만 고치면 됩니다. 다른 곳은 건드릴 필요 없습니다.
+     지금 값은 임시 추정치입니다 (직접 확인하지 못했습니다). */
+  --page-bg:#1C1C1F;       /* 페이지 바탕 */
+  --page-bg-2:#121214;     /* 더 어두운 띠 (헤더) */
+  --page-line:#2E2F36;     /* 어두운 면 위의 경계선 */
+  --page-ink:#A8ADBD;      /* 어두운 면 위의 글자 */
+
+  /* 카드 — 본문은 모두 이 밝은 면 위에 올라갑니다 */
+  --card:#FFFFFF;
+  --card-soft:#EEF4FF;
+  --card-radius:32px;
+  --card-pad:72px;
+  --card-gap:20px;
   --line:#DCE5F5;
   --line-strong:#C3D4F0;
 
@@ -51,7 +67,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
 body{
   margin:0;
-  background:var(--bg);
+  background:var(--page-bg);
   color:var(--ink);
   font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
   font-size:var(--fs-body);
@@ -87,16 +103,20 @@ ul{list-style:none;padding:0}
   width:min(var(--content), 100% - var(--side) * 2);
   margin-inline:auto;
 }
-.section{padding:120px 0}
-/* 섹션 경계가 칼로 자른 듯 끊기지 않도록 위아래를 흐려 둡니다.
-   색 변화일 뿐 움직임이 아니라서 동작 줄이기에서도 그대로 둡니다. */
-.section-soft{
-  background:linear-gradient(180deg,
-    rgb(238 244 255 / 0) 0,
-    var(--bg-soft) 9%, var(--bg-soft) 91%,
-    rgb(238 244 255 / 0) 100%);
+/* 섹션 안쪽 .inner 는 '카드'입니다.
+   배경 전체를 쓰지 않고, 어두운 바탕 위에 밝은 면을 얹는 구조입니다.
+   본문 폭은 --content(1120) 그대로이고, 카드가 좌우로 --card-pad 만큼 더 넓습니다. */
+.section .inner{
+  width:min(calc(var(--content) + var(--card-pad) * 2), 100% - 44px);
+  padding:var(--card-pad);
+  background:var(--card);
+  border-radius:var(--card-radius);
+  box-shadow:0 20px 60px rgb(0 0 0 / .38);
 }
-.section-hero{padding-top:84px;padding-bottom:96px}
+.section{padding:0 0 var(--card-gap)}
+/* 연한 면 — 예전에는 전체 배경이었지만 이제 카드 자체의 색입니다. */
+.section-soft .inner{background:var(--card-soft)}
+.section-hero{padding:20px 0 var(--card-gap)}
 
 .split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
 .split-45{grid-template-columns:45fr 55fr}
@@ -161,6 +181,9 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 .btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
 
 .btn-text{color:var(--ink-2);padding:0 8px;min-height:44px}
+/* 헤더는 어두운 면입니다. 카드 안에 쓰인 같은 버튼은 건드리지 않도록 헤더로 한정합니다. */
+.site-header .btn-ghost{color:#fff;border-color:rgb(255 255 255 / .24)}
+.site-header .btn-ghost:hover{color:#fff;border-color:rgb(255 255 255 / .55);background:rgb(255 255 255 / .09)}
 .btn-text:hover{color:var(--blue)}
 
 .btn.is-disabled{
@@ -173,19 +196,20 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 /* ---------- 6. 헤더 ---------- */
 .site-header{
   position:sticky;top:0;z-index:100;
-  background:rgba(255,255,255,.92);
+  background:rgb(18 18 20 / .82);
+  -webkit-backdrop-filter:saturate(1.4) blur(10px);
   backdrop-filter:saturate(1.4) blur(10px);
-  border-bottom:1px solid var(--line);
+  border-bottom:1px solid var(--page-line);
 }
 .header-inner{display:flex;align-items:center;gap:40px;height:72px}
-.brand-mark{font-size:25px;font-weight:900;letter-spacing:-.06em;color:var(--ink)}
+.brand-mark{font-size:25px;font-weight:900;letter-spacing:-.06em;color:#fff}
 .gnb{display:flex;gap:6px;margin-right:auto}
 .gnb a{
-  padding:10px 16px;border-radius:9px;font-size:15px;font-weight:600;color:var(--ink-2);
+  padding:10px 16px;border-radius:9px;font-size:15px;font-weight:600;color:var(--page-ink);
   transition:color var(--t-tap) var(--ease),background var(--t-tap) var(--ease);
 }
-.gnb a:hover{color:var(--ink);background:#F2F6FF}
-.gnb a[aria-current="true"]{color:var(--blue);background:var(--blue-tint)}
+.gnb a:hover{color:#fff;background:rgb(255 255 255 / .08)}
+.gnb a[aria-current="true"]{color:#fff;background:rgb(255 255 255 / .14)}
 
 /* 모바일 섹션 이동 — 데스크톱에서는 우측 인디케이터가 같은 역할을 하므로 숨깁니다. */
 .jump-nav{display:none}
@@ -566,7 +590,7 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 /* 세로 레일 — 점 뒤로 흐르는 선. 진행한 만큼 b 가 채워집니다(JS). */
 .dot-rail{
   position:absolute;right:6.5px;top:14px;bottom:14px;
-  width:2px;border-radius:2px;background:var(--line);z-index:0;
+  width:2px;border-radius:2px;background:var(--page-line);z-index:0;
 }
 .dot-rail b{
   position:absolute;left:0;right:0;top:0;height:0;border-radius:inherit;
@@ -598,7 +622,7 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 /* 현재 섹션 — 커지고, 흰 테두리와 번짐이 붙습니다. */
 .dot-nav a[aria-current="true"] i{
   background:var(--blue);transform:scale(1.5);
-  box-shadow:0 0 0 3px var(--bg),0 0 0 5px rgba(53,108,229,.22),
+  box-shadow:0 0 0 3px var(--page-bg),0 0 0 5px rgba(53,108,229,.22),
              0 4px 12px rgba(53,108,229,.45);
 }
 /* 바로 앞뒤 점은 조금만 키워 가운데가 도드라지게 합니다. */
@@ -630,7 +654,7 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 
 @media (max-width:1320px){ .dot-nav{display:none} }
 @media (prefers-reduced-motion:reduce){
-  .dot-nav a[aria-current="true"] i{transform:none;box-shadow:0 0 0 3px var(--bg),0 0 0 5px rgba(53,108,229,.22)}
+  .dot-nav a[aria-current="true"] i{transform:none;box-shadow:0 0 0 3px var(--page-bg),0 0 0 5px rgba(53,108,229,.22)}
   .dot-nav a[aria-current="true"] + a i,
   .dot-nav a:has(+ a[aria-current="true"]) i{transform:none}
   .dot-nav a:hover i{transform:none}
@@ -782,7 +806,7 @@ html[data-intro="active"] .intro{
    html[data-scrub="on"] 은 JS 가 직접 붙입니다 — 동작 줄이기이거나
    900px 미만이면 붙이지 않으므로 아래 규칙은 전부 작동하지 않습니다.
    ============================================================ */
-html[data-scrub="on"] [data-scrub-stage]{height:240vh;padding:0}
+html[data-scrub="on"] [data-scrub-stage]{height:240vh;padding:0 0 var(--card-gap)}
 html[data-scrub="on"] .hero-stage{
   position:sticky;top:0;min-height:100vh;
   display:flex;align-items:center;
@@ -872,4 +896,92 @@ html[data-scrub="on"] .theme-figure img{
   html[data-scrub="on"] [data-scrub-stage] [data-scrub-out],
   html[data-scrub="on"] [data-scrub-stage] [data-scrub-grow]{opacity:1;transform:none}
   html[data-scrub="on"] [data-metric-viz]{clip-path:none}
+}
+
+/* ---------- 23. 03 롤 기초 — 스크롤 초점 목록 ----------
+   화면 한가운데 오는 줄만 진하고, 멀어질수록 흐려집니다.
+   --f(진하기)와 --s(크기)를 JS 가 꽂습니다.
+   CSS 기본값이 1 이라 JS 가 꺼져 있으면 전부 또렷하게 보입니다. */
+.knowledge .inner{padding-top:0;padding-bottom:0}
+.kn-head{padding:var(--card-pad) 0 0}
+.kn-list{
+  display:flex;flex-direction:column;align-items:center;
+  gap:clamp(44px,10vh,116px);
+  padding:40vh 0;
+  text-align:center;
+}
+.kn-line{
+  display:flex;align-items:center;justify-content:center;
+  gap:.42em;
+  margin:0;
+  font-size:clamp(19px,2.5vw,33px);
+  font-weight:800;
+  letter-spacing:-.03em;
+  line-height:1.35;
+  color:var(--ink);
+  /* 굵기를 바꾸면 글자 폭이 달라져 줄이 흔들립니다. 진하기와 크기만 바꿉니다. */
+  opacity:var(--f,1);
+  transform:scale(var(--s,1));
+  transform-origin:center;
+  /* 주인공이 옆줄로 넘어가는 순간을 이어 줍니다. 스크롤에 바로 붙어야 해서 짧게 둡니다. */
+  transition:opacity 190ms linear,transform 190ms var(--ease);
+  will-change:opacity,transform;
+}
+.kn-line b{font-weight:900;color:var(--blue)}
+.kn-ic{flex:none;width:1.15em;height:1.15em;display:block}
+.kn-note{
+  padding:0 0 var(--card-pad);
+  font-size:14px;color:var(--ink-3);text-align:center;
+}
+
+/* ---------- 24. 마우스 포인터 ----------
+   .ani(윈도우 애니메이션 커서)는 브라우저 CSS 가 읽지 못합니다.
+   11장을 가로로 이어 붙인 스프라이트를 background-position 으로 넘깁니다.
+   마우스가 있는 기기(pointer:fine)에서만 켜지고, JS 가 data-cursor 를 붙여야 동작합니다. */
+.cursor{
+  position:fixed;top:0;left:0;
+  width:48px;height:48px;
+  z-index:10000;             /* 인트로 오버레이(1000)보다 위 */
+  pointer-events:none;
+  background:url("../img/cursor/cursor-sprite.png") 0 0 / 528px 48px no-repeat;
+  /* 핫스팟이 (0,0) 이라 화살표 끝이 곧 포인터 위치입니다. 보정값이 필요 없습니다. */
+  transform:translate3d(-120px,-120px,0);
+  will-change:transform;
+  opacity:0;
+  transition:opacity 160ms linear,filter 200ms var(--ease);
+  animation:cursorFrames 1s steps(11) infinite;
+}
+@keyframes cursorFrames{to{background-position:-528px 0}}
+html[data-cursor="on"] .cursor{opacity:1}
+html[data-cursor="on"] .cursor[data-out]{opacity:0}
+/* 누르는 중 · 누를 수 있는 것 위 */
+html[data-cursor="on"] .cursor[data-hot]{filter:drop-shadow(0 0 7px rgb(0 190 220 / .75))}
+html[data-cursor="on"] .cursor[data-down]{filter:drop-shadow(0 0 4px rgb(0 190 220 / .9)) brightness(1.15)}
+
+@media (pointer:fine){
+  html[data-cursor="on"],
+  html[data-cursor="on"] *{cursor:none}
+  /* 글자를 고르는 곳에서는 원래 커서가 더 정확합니다. */
+  html[data-cursor="on"] :is(input,textarea,[contenteditable="true"]){cursor:text}
+}
+html[data-cursor="on"] .cursor[data-text]{opacity:0}
+
+/* ---------- 25. 좁은 화면 ---------- */
+@media (max-width:899px){
+  :root{--card-pad:24px;--card-radius:20px;--card-gap:14px}
+  .section .inner{width:calc(100% - 24px)}
+  .kn-list{padding:30vh 0;gap:30px}
+  .kn-line{font-size:19px;gap:.36em}
+  /* 손가락으로 쓰는 화면에는 커서가 없습니다. */
+  .cursor{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  /* 커서는 남기되 보석이 돌지 않습니다. */
+  .cursor{animation:none}
+  .kn-line{opacity:1;transform:none}
+}
+@media print{
+  .cursor{display:none}
+  .kn-line{opacity:1;transform:none}
+  .section .inner{box-shadow:none;border:1px solid var(--line)}
 }
