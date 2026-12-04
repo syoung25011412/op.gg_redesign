@@ -135,12 +135,25 @@
       id: 'w2026-final', year: 2026, event: '2026 월즈 결승',
       title: '소환사의 컵, 처음으로 BLG 에게',
       score: 'BLG 3 - 1 Gen.G',
-      desc: '첫 판을 내주고 세 판을 내리 가져왔어요.\nBLG 의 첫 우승이자 LPL 로서는 2021년 EDG 이후 첫 우승입니다.\n(2026년 11월 14일 · 뉴욕 바클레이스 센터)',
-      player: 'Bilibili Gaming',
+      desc: '젠지가 가져간 건 첫 판 하나였어요. BLG 가 이어서 세 판을 내리 가져왔습니다.\n'
+          + '4경기 33분, 바론을 가로채 그대로 본진까지 밀고 끝냈어요.\n\n'
+          + '나이트는 시리즈를 13킬 6데스 41어시스트로 마치고 결승 MVP 를 받았습니다.\n'
+          + '중국 국적 미드로는 처음 월즈를 들었고, 월즈와 MSI 결승 MVP 를 모두 가진 선수는\n'
+          + '페이커·제우스에 이어 세 번째입니다.\n\n'
+          + 'BLG 의 첫 우승이자 LPL 로서는 2021년 EDG 이후 5년 만입니다.\n'
+          + '같은 팀이 2024 월즈 결승과 2026 MSI 결승에서 2-1 로 앞서다 내준 적이 있어요.\n'
+          + '(2026년 11월 14일 · 뉴욕 바클레이스 센터)',
+      player: '나이트 (쭤딩) · BLG · 결승 MVP',
+      /* 챔피언 그림은 비워 둡니다. 우승을 확정지은 4경기의 픽이 확인되지 않았습니다.
+         확인된 것은 2경기 카시오페아, 3경기 빅토르입니다.
+         우승 스킨은 아직 공개 전이라 skinKo 도 비웁니다. */
       champion: '', champKo: '', skinNum: 0, skinKo: '',
       items: [], video: '', start: 0, thumb: '', size: 'wide', status: 'verified', details: 'pending',
       sources: [
         { label: 'Inven Global', url: 'https://www.invenglobal.com/articles/28661/bilibili-gaming-win-worlds-2026-beating-geng-3-1-in-the-final' },
+        { label: 'Insider Gaming · 결승 MVP', url: 'https://insider-gaming.com/knight-crowned-lol-worlds-2026-mvp-after-blg-victory/' },
+        { label: 'MMOs.com · 기록', url: 'https://mmos.com/news/mmo-news/blg-win-lol-worlds-2026-knight-ends-13-year-korean-mid-laner-streak' },
+        { label: 'KeenGamer · 경기 내용', url: 'https://www.keengamer.com/articles/features/reportages/bilibili-gaming-beat-gen-g-3-1-to-win-worlds-2026/' },
         { label: '위키백과 · 2026 월즈 결승', url: 'https://en.wikipedia.org/wiki/2026_League_of_Legends_World_Championship_final' }
       ]
     }
