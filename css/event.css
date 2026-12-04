@@ -240,6 +240,57 @@ h1 em{font-style:normal;color:var(--accent)}
 .js [data-reveal].is-in{opacity:1;transform:none}
 .js [data-reveal][data-reveal-delay="1"]{transition-delay:90ms}
 
+/* ---------- 마우스 포인터 ----------
+   그림은 테마 파일이 --cur-* 로 정합니다. 여기에는 구조만 둡니다.
+   커서는 두 겹입니다.
+
+   1) 네이티브 — CSS cursor:url(). JS 가 꺼져 있어도 상황별로 바뀝니다.
+      32px 로 줄여 쓰는 이유: 브라우저는 그보다 큰 커서 이미지를 통째로
+      무시하는 경우가 있습니다 (특히 윈도우의 Firefox).
+   2) 오버레이 — js/cursor.js 가 켭니다. 48px 로 또렷하고, 누를 때 밝아집니다. */
+
+html{cursor:var(--cur-normal) 0 0,auto}
+a,button,[role="button"],summary,label,select,
+input[type="radio"],input[type="checkbox"]{
+  cursor:var(--cur-link) 0 0,pointer;
+}
+/* 핫스팟이 가운데인 커서입니다. 글자 사이를 정확히 집어야 해서 그렇습니다.
+   이 규칙은 (0,4,1) 이라 아래 cursor:none (0,1,1) 을 이깁니다 — 의도한 것입니다. */
+input:not([type="radio"]):not([type="checkbox"]):not([type="button"]):not([type="submit"]),
+textarea,[contenteditable="true"]{
+  cursor:var(--cur-text) 16 16,text;
+}
+[disabled],[aria-disabled="true"]{cursor:var(--cur-off) 0 0,not-allowed}
+abbr[title],[data-help]{cursor:var(--cur-help) 0 0,help}
+
+.cursor{
+  position:fixed;top:0;left:0;
+  width:48px;height:48px;
+  z-index:10000;
+  pointer-events:none;
+  background:var(--cur-normal-x2) 0 0 / 48px 48px no-repeat;
+  transform:translate3d(-120px,-120px,0);
+  will-change:transform;
+  opacity:0;
+  transition:opacity 160ms linear;
+}
+html[data-cursor="on"] .cursor{opacity:1}
+html[data-cursor="on"] .cursor[data-ic="link"]{background-image:var(--cur-link-x2)}
+html[data-cursor="on"] .cursor[data-ic="help"]{background-image:var(--cur-help-x2)}
+html[data-cursor="on"] .cursor[data-ic="off"] {background-image:var(--cur-off-x2)}
+
+/* 글자 칸 위·창 밖에서는 비킵니다. 글자 칸은 네이티브 text 커서가 이어받습니다. */
+html[data-cursor="on"] .cursor[data-text],
+html[data-cursor="on"] .cursor[data-out]{opacity:0}
+html[data-cursor="on"] .cursor[data-down]{
+  filter:brightness(1.18) drop-shadow(0 0 5px var(--blue-shadow));
+}
+
+@media (pointer:fine){
+  html[data-cursor="on"],
+  html[data-cursor="on"] *{cursor:none}
+}
+
 /* ---------- 반응형 ---------- */
 @media (max-width:1180px){
   :root{--side:48px;--fs-h1:46px;--fs-h2:34px}
@@ -273,6 +324,7 @@ h1 em{font-style:normal;color:var(--accent)}
   .stat-bars i{height:18px}
   .footer-inner{flex-direction:column;align-items:flex-start}
   .particles{display:none}   /* 모바일은 고정 연출 생략 (05_Design_System 04/MOTION) */
+  .cursor{display:none}
 }
 
 /* ---------- 동작 줄이기 설정 존중 ---------- */

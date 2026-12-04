@@ -36,6 +36,17 @@
 
   --rail:0px;              /* 이 페이지에는 좌측 rail 이 없습니다 */
   --bar-h:68px;
+
+  /* 마우스 포인터 — Summoner 세트에서 골랐습니다. 기본 alt(금색 검) · 링크 person(별 배지) */
+  --cur-normal:url("../img/cursor/alt-32.png");
+  --cur-link:url("../img/cursor/person-32.png");
+  --cur-text:url("../img/cursor/text-32.png");
+  --cur-help:url("../img/cursor/help-32.png");
+  --cur-off:url("../img/cursor/unavailable-32.png");
+  --cur-normal-x2:url("../img/cursor/alt-48.png");
+  --cur-link-x2:url("../img/cursor/person-48.png");
+  --cur-help-x2:url("../img/cursor/help-48.png");
+  --cur-off-x2:url("../img/cursor/unavailable-48.png");
 }
 
 /* ---------- 바탕 ----------

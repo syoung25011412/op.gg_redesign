@@ -34,6 +34,17 @@
   --tile-1:linear-gradient(140deg,#15326B,#5383E8);
   --tile-2:linear-gradient(140deg,#1B3C78,#6FA6FF);
   --tile-3:linear-gradient(140deg,#102A58,#4F85F2);
+
+  /* 마우스 포인터 — Summoner 세트에서 골랐습니다. 기본 link(하늘빛 화살표) · 링크 loc(청록 배지) */
+  --cur-normal:url("../img/cursor/link-32.png");
+  --cur-link:url("../img/cursor/loc-32.png");
+  --cur-text:url("../img/cursor/text-32.png");
+  --cur-help:url("../img/cursor/help-32.png");
+  --cur-off:url("../img/cursor/unavailable-32.png");
+  --cur-normal-x2:url("../img/cursor/link-48.png");
+  --cur-link-x2:url("../img/cursor/loc-48.png");
+  --cur-help-x2:url("../img/cursor/help-48.png");
+  --cur-off-x2:url("../img/cursor/unavailable-48.png");
 }
 
 /* ---------- 눈송이 ---------- */
