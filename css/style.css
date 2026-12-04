@@ -180,6 +180,9 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 .gnb a:hover{color:var(--ink);background:#F2F6FF}
 .gnb a[aria-current="true"]{color:var(--blue);background:var(--blue-tint)}
 
+/* 모바일 섹션 이동 — 데스크톱에서는 우측 인디케이터가 같은 역할을 하므로 숨깁니다. */
+.jump-nav{display:none}
+
 .scroll-progress{height:2px;background:transparent}
 .scroll-progress i{display:block;height:100%;width:0;background:var(--blue)}
 
@@ -260,6 +263,11 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 .portrait[data-tone="support"]{background:linear-gradient(150deg,#2E4E9E,#5A8FEF 60%,#A9CBFF)}
 .portrait-initial{
   font-size:150px;font-weight:900;color:rgba(255,255,255,.92);letter-spacing:-.06em;line-height:1;
+}
+/* 원화가 올라오면 글자 판을 덮습니다. 못 불러오면 hidden 이 되어 글자 판이 그대로 보입니다. */
+.portrait-art{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center top;
 }
 .portrait-tag{
   position:absolute;left:20px;bottom:20px;
@@ -396,11 +404,14 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 .recap-card.is-done{border-color:var(--blue);background:#F7FAFF}
 .recap-label{font-size:12px;color:var(--ink-3)}
 .recap-card strong{display:block;font-size:17px;font-weight:700;margin-top:8px}
+/* 기본값은 '아직 둘러보지 않았어요' 입니다. 빈 상태가 카드에서 가장 큰 글자가 되면
+   둘러보지 않았다는 사실이 주인공이 되므로, 채워졌을 때만 크게 키웁니다. */
 .recap-value{
-  font-size:24px;font-weight:800;margin-top:16px;color:var(--ink-3);letter-spacing:-.02em;
-  transition:color var(--t-open) var(--ease);
+  font-size:15px;font-weight:600;margin-top:14px;color:var(--ink-3);letter-spacing:-.01em;
+  transition:color var(--t-open) var(--ease),
+             font-size var(--t-open) var(--ease);
 }
-.recap-card.is-done .recap-value{color:var(--blue)}
+.recap-card.is-done .recap-value{font-size:24px;font-weight:800;color:var(--blue)}
 .recap-desc{display:block;font-size:13px;color:var(--ink-3);margin-top:18px}
 .recap-line{font-size:22px;font-weight:700;margin-top:44px}
 
@@ -456,7 +467,24 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
   .choice-grid,.route-cards,.recap-grid{grid-template-columns:1fr}
   .route-cards{margin-top:52px}
   .gnb{display:none}
-  .header-inner{gap:16px;justify-content:space-between}
+  .header-inner{gap:16px;justify-content:space-between;flex-wrap:wrap;height:auto;padding:12px 0 0}
+  .jump-nav{
+    display:flex;order:3;width:100%;gap:6px;
+    overflow-x:auto;scrollbar-width:none;
+    margin:0 calc(var(--side) * -1);padding:4px var(--side) 10px;
+  }
+  .jump-nav::-webkit-scrollbar{display:none}
+  /* 헤더가 섹션 이동 막대만큼 높아지므로 앵커 여백도 같이 키웁니다 */
+  html{scroll-padding-top:140px}
+  .jump-nav a{
+    flex:none;min-height:38px;display:inline-flex;align-items:center;
+    padding:0 14px;border-radius:999px;
+    font-size:13px;font-weight:700;color:var(--ink-2);
+    border:1px solid var(--line);background:#fff;
+  }
+  .jump-nav a[aria-current="true"]{
+    color:#fff;background:var(--blue);border-color:var(--blue);
+  }
   .preview-stat strong{font-size:50px}
   .record-value strong{font-size:46px}
   .champ-figure .portrait{aspect-ratio:3/2}

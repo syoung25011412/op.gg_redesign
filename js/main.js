@@ -23,7 +23,7 @@
   /* ---------- 데이터 : 챔피언 ---------- */
   const CHAMPIONS = {
     agility: {
-      pref: '기동성', tone: 'agility', initial: 'A', label: 'AHRI / 아리', name: '아리',
+      pref: '기동성', tone: 'agility', initial: 'A', label: 'AHRI / 아리', name: '아리', key: 'Ahri',
       summary: '마법과 이동을 활용해 전투의 기회를 만드는',
       title: '움직임으로<br>기회를 만드는 아리.',
       lead: '마법과 이동을 활용하는 챔피언을<br>쉬운 설명부터 만나보세요.',
@@ -34,7 +34,7 @@
       }
     },
     easy: {
-      pref: '쉬운 조작', tone: 'easy', initial: 'G', label: 'GAREN / 가렌', name: '가렌',
+      pref: '쉬운 조작', tone: 'easy', initial: 'G', label: 'GAREN / 가렌', name: '가렌', key: 'Garen',
       summary: '간단한 조작으로 앞에서 버티며 싸우는',
       title: '기본에 충실해<br>단단하게 버티는 가렌.',
       lead: '조작이 간단한 챔피언으로<br>게임의 기본기를 먼저 익혀보세요.',
@@ -45,7 +45,7 @@
       }
     },
     support: {
-      pref: '팀 지원', tone: 'support', initial: 'L', label: 'LEONA / 레오나', name: '레오나',
+      pref: '팀 지원', tone: 'support', initial: 'L', label: 'LEONA / 레오나', name: '레오나', key: 'Leona',
       summary: '팀이 먼저 싸움을 열 수 있게 돕는',
       title: '팀과 함께<br>싸움을 여는 레오나.',
       lead: '혼자보다 함께일 때 강한 챔피언을<br>쉬운 설명부터 만나보세요.',
@@ -202,6 +202,26 @@
   /* ============================================================
      03 챔피언
      ============================================================ */
+  /* 챔피언 원화 — Riot Games 가 공개한 Data Dragon 이미지입니다.
+     불러오지 못하면 그림을 숨기고 아래 글자 판이 그대로 보입니다.
+     (명예의전당 party.js 가 쓰는 것과 같은 출처입니다.) */
+  const DDRAGON_ART = 'https://ddragon.leagueoflegends.com/cdn/img/champion/loading/';
+
+  function setChampArt(c) {
+    const art = $('[data-champ-art]');
+    const credit = $('[data-champ-credit]');
+    if (!art) return;
+    if (!c.key) { art.hidden = true; if (credit) credit.hidden = true; return; }
+    art.hidden = false;
+    if (credit) credit.hidden = false;
+    art.alt = `${c.name} 원화`;
+    art.onerror = () => {
+      art.hidden = true;
+      if (credit) credit.hidden = true;
+    };
+    art.src = `${DDRAGON_ART}${c.key}_0.jpg`;
+  }
+
   const champTabs = $$('[data-tab]');
   let champTab = 'trait';
 
@@ -212,6 +232,7 @@
     swap($('[data-champ-title]'), () => {
       portrait.dataset.tone = c.tone;
       $('[data-champ-initial]').textContent = c.initial;
+      setChampArt(c);
       $('[data-champ-label]').textContent = c.label;
       $('[data-champ-pref]').textContent = c.pref;
       $('[data-champ-title]').innerHTML = c.title;
@@ -413,11 +434,15 @@
         $('#summoner', form).focus();
         return;
       }
-      const hasTag = raw.includes('#');
-      const query = hasTag ? raw.replace('#', '-') : raw;
-      note.textContent = hasTag
-        ? '실제 OP.GG 전적 페이지를 새 탭에서 엽니다.'
-        : '태그를 함께 넣으면 더 정확해요. 예: PLAY#KR1';
+      /* 태그가 없으면 OP.GG 가 찾지 못하는 경우가 많습니다.
+         안내만 띄우고 새 탭을 그대로 열면 빈 페이지를 보게 되므로, 열지 않고 먼저 알려 줍니다. */
+      if (!raw.includes('#')) {
+        note.textContent = '태그까지 함께 넣어 주세요. 예: PLAY#KR1';
+        $('#summoner', form).focus();
+        return;
+      }
+      const query = raw.replace('#', '-');
+      note.textContent = '실제 OP.GG 전적 페이지를 새 탭에서 엽니다.';
       window.open(`https://www.op.gg/summoners/kr/${encodeURIComponent(query)}`, '_blank', 'noopener');
     });
   }
@@ -479,6 +504,7 @@
   const sections = $$('main > section[id]');
   const progress = $('[data-progress]');
   const navLinks = $$('.gnb a');
+  const jumps = $$('[data-jump]');
   const dots = $$('[data-dot]');
   let ticking = false;
 
@@ -499,6 +525,19 @@
     dots.forEach(d => {
       const on = d.getAttribute('href') === '#' + active.id;
       d.setAttribute('aria-current', on ? 'true' : 'false');
+    });
+    /* 모바일 섹션 이동 — 현재 칸을 표시하고, 가로 막대만 그 칸이 보이도록 밀어 줍니다.
+       scrollIntoView 를 쓰면 문서 스크롤까지 함께 움직여서
+       진행 중이던 앵커 이동이 중간에 멈춰 버리므로 쓰지 않습니다. */
+    jumps.forEach(a => {
+      const on = a.getAttribute('href') === '#' + active.id;
+      if (!on) { a.removeAttribute('aria-current'); return; }
+      if (a.getAttribute('aria-current') === 'true') return;
+      a.setAttribute('aria-current', 'true');
+      const bar = a.parentElement;
+      if (!a.offsetParent || !bar || bar.scrollWidth <= bar.clientWidth) return;
+      const target = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2;
+      bar.scrollTo({ left: Math.max(0, target), behavior: reduceMotion ? 'auto' : 'smooth' });
     });
     revealCheck();
     ticking = false;

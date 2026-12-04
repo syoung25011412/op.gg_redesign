@@ -22,7 +22,10 @@
      start:   0,                  // 영상에서 시작할 초 (짧은 하이라이트 지점)
      thumb:   '',                 // 직접 캡처한 이미지 경로. 비우면 유튜브 썸네일 사용
      size:    '',                 // 'wide' | 'tall' | 비움(보통)
-     status:  'verified',         // 'verified' | 'checking'
+     status:  'verified',         // 경기 결과 자체: 'verified' | 'checking'
+                                  //   checking 일 때만 패널에 노란 '확인 중' 표가 붙습니다.
+     details: 'pending',          // 챔피언·스킨·아이템 등 세부: 'ok' | 'pending'
+                                  //   pending 은 패널을 건드리지 않고 상세창에만 한 줄로 알립니다.
      sources: [{ label: '출처', url: 'https://...' }]
    }
 
@@ -33,6 +36,8 @@
 
    ■ 직접 캡처한 장면을 쓰려면 img/ 폴더에 넣고 thumb: './img/파일명.jpg' 로 적으세요.
    ■ 확실하지 않은 항목은 status 를 'checking' 으로 두면 '확인 중' 표가 붙습니다.
+   ■ champion 을 비워 두면 일러스트를 띄우지 않고 빈 유리 패널로 둡니다.
+     확인되지 않은 경기에 아무 챔피언 그림이나 넣으면 틀린 정보가 되기 때문입니다.
    ============================================================ */
 (() => {
   'use strict';
@@ -69,8 +74,11 @@
       player: '제우스 (최우제) · T1 · 결승 MVP',
       champion: 'Jayce', champKo: '제이스', skinNum: 0,
       skinKo: 'T1 제이스 (월즈 우승 스킨)',
-      items: [], video: '', start: 0, thumb: '', size: '', status: 'checking',
-      sources: [{ label: 'esports.net · 월즈 스킨 정리', url: 'https://www.esports.net/wiki/guides/lol-worlds-skins' }]
+      items: [], video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
+      sources: [
+        { label: '위키백과 · 2023 월즈 결승', url: 'https://en.wikipedia.org/wiki/2023_League_of_Legends_World_Championship_final' },
+        { label: 'esports.net · 월즈 스킨 정리', url: 'https://www.esports.net/wiki/guides/lol-worlds-skins' }
+      ]
     },
     {
       id: 'w2024-final', year: 2024, event: '2024 월즈 결승',
@@ -80,8 +88,11 @@
       player: 'T1',
       champion: 'Sylas', champKo: '사일러스', skinNum: 0,
       skinKo: 'T1 사일러스 (월즈 우승 스킨 · 프레스티지)',
-      items: [], video: '', start: 0, thumb: '', size: 'tall', status: 'checking',
-      sources: [{ label: 'esports.net · 월즈 스킨 정리', url: 'https://www.esports.net/wiki/guides/lol-worlds-skins' }]
+      items: [], video: '', start: 0, thumb: '', size: 'tall', status: 'verified', details: 'pending',
+      sources: [
+        { label: '위키백과 · 2024 월즈 결승', url: 'https://en.wikipedia.org/wiki/2024_League_of_Legends_World_Championship_final' },
+        { label: 'esports.net · 월즈 스킨 정리', url: 'https://www.esports.net/wiki/guides/lol-worlds-skins' }
+      ]
     },
     {
       id: 'w2025-final', year: 2025, event: '2025 월즈 결승',
@@ -100,21 +111,38 @@
       id: 'msi2026-final', year: 2026, event: '2026 MSI 결승',
       title: '한화생명의 첫 국제 우승',
       score: 'HLE 3 - 2 BLG',
-      desc: '다섯 판 접전 끝에 한화생명이 MSI 를 가져갔어요.',
-      player: '한화생명 e스포츠',
-      champion: 'Ahri', champKo: '확인 중', skinNum: 0, skinKo: '',
-      items: [], video: '', start: 0, thumb: '', size: '', status: 'checking',
-      sources: [{ label: 'sheepesports', url: 'https://www.sheepesports.com/us/lol/articles/hanwha-life-esports-crowned-msi-2026-champion-after-3-2-against-bilibili-gaming/en' }]
+      desc: '패자조까지 내려갔다가 다시 올라와 다섯 판 접전 끝에 우승했어요.\n한화생명의 첫 MSI 우승입니다. (2026년 7월 12일 · 대전)',
+      player: '제우스 (최우제) · 한화생명 e스포츠 · 대회 MVP',
+      champion: '', champKo: '', skinNum: 0, skinKo: '',
+      items: [], video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
+      sources: [
+        { label: 'Dot Esports', url: 'https://dotesports.com/league-of-legends/news/hanwha-life-esports-win-msi-2026' },
+        { label: '코리아헤럴드', url: 'https://www.koreaherald.com/article/10806995' },
+        { label: 'sheepesports', url: 'https://www.sheepesports.com/us/lol/articles/hanwha-life-esports-crowned-msi-2026-champion-after-3-2-against-bilibili-gaming/en' }
+      ]
     },
     {
       id: 'w2026-semi', year: 2026, event: '2026 월즈 4강',
       title: '왕조의 문이 닫힌 날',
       score: 'BLG 3 - 1 T1',
-      desc: '3연패를 하던 팀이 4강에서 멈췄어요.\n2026 월즈 결승은 11월 14일 뉴욕에서 열립니다.',
+      desc: '3연패를 이어 오던 팀이 4강에서 멈췄어요.\nBLG 는 이 승리로 결승에 올라갔습니다.',
       player: 'Bilibili Gaming',
-      champion: 'Jinx', champKo: '확인 중', skinNum: 0, skinKo: '',
-      items: [], video: '', start: 0, thumb: '', size: '', status: 'checking',
+      champion: '', champKo: '', skinNum: 0, skinKo: '',
+      items: [], video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
       sources: [{ label: 'sheepesports', url: 'https://www.sheepesports.com/de/articles/bilibili-gaming-is-the-second-worlds-2026-finalist-after-defeating-t1-3-1/en' }]
+    },
+    {
+      id: 'w2026-final', year: 2026, event: '2026 월즈 결승',
+      title: '소환사의 컵, 처음으로 BLG 에게',
+      score: 'BLG 3 - 1 Gen.G',
+      desc: '첫 판을 내주고 세 판을 내리 가져왔어요.\nBLG 의 첫 우승이자 LPL 로서는 2021년 EDG 이후 첫 우승입니다.\n(2026년 11월 14일 · 뉴욕 바클레이스 센터)',
+      player: 'Bilibili Gaming',
+      champion: '', champKo: '', skinNum: 0, skinKo: '',
+      items: [], video: '', start: 0, thumb: '', size: 'wide', status: 'verified', details: 'pending',
+      sources: [
+        { label: 'Inven Global', url: 'https://www.invenglobal.com/articles/28661/bilibili-gaming-win-worlds-2026-beating-geng-3-1-in-the-final' },
+        { label: '위키백과 · 2026 월즈 결승', url: 'https://en.wikipedia.org/wiki/2026_League_of_Legends_World_Championship_final' }
+      ]
     }
   ];
   /* ▲▲▲ 내용 교체 지점 끝 ▲▲▲ */
@@ -127,11 +155,14 @@
   const ytThumb = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
   const itemIcon = id => `${DDRAGON}/cdn/${ddVersion}/img/item/${id}.png`;
 
-  /* 패널에 띄울 캡처 장면: 직접 캡처 → 유튜브 썸네일 → 챔피언 일러스트 */
+  /* 패널에 띄울 캡처 장면: 직접 캡처 → 유튜브 썸네일 → 챔피언 일러스트.
+     셋 다 없으면 빈 문자열을 돌려줍니다. 어떤 챔피언이었는지 확인되지 않은 경기에
+     아무 일러스트나 끼워 넣으면 틀린 정보를 보여주는 것이 되기 때문입니다. */
   function shotOf(m) {
     if (m.thumb) return m.thumb;
     if (m.video) return ytThumb(m.video);
-    return splash(m.champion, m.skinNum);
+    if (m.champion) return splash(m.champion, m.skinNum);
+    return '';
   }
 
   /* ---------- 패널 그리기 ---------- */
@@ -140,31 +171,36 @@
     li.className = 'pane-cell';
     if (m.size) li.dataset.size = m.size;
 
+    const shot = shotOf(m);
+    const unsure = m.status === 'checking';
+
     li.innerHTML = `
-      <button type="button" class="pane" data-open="${m.id}">
-        <span class="pane-shot"><img src="${shotOf(m)}" alt="" loading="lazy" decoding="async"></span>
+      <button type="button" class="pane${shot ? '' : ' is-blank'}" data-open="${m.id}">
+        <span class="pane-shot">${shot ? `<img src="${shot}" alt="" loading="lazy" decoding="async">` : ''}</span>
         <span class="pane-rim" aria-hidden="true"></span>
         <span class="pane-glass" aria-hidden="true"></span>
         <span class="pane-year">${m.year}</span>
-        ${m.status === 'checking' ? '<span class="pane-flag">확인 중</span>' : ''}
+        ${unsure ? '<span class="pane-flag">확인 중</span>' : ''}
         <span class="pane-play" aria-hidden="true">▶</span>
         <span class="pane-info">
           <span class="pane-event">${m.event}</span>
           <span class="pane-name">${m.title}</span>
         </span>
-        <span class="sr-only">${m.event} ${m.title}${m.status === 'checking' ? ' (확인 중)' : ''} — 눌러서 자세히 보기</span>
+        <span class="sr-only">${m.event} ${m.title}${unsure ? ' (확인 중)' : ''} — 눌러서 자세히 보기</span>
       </button>
     `;
 
     /* 유튜브 큰 썸네일이 없는 영상이면 작은 쪽으로, 그것도 없으면 조용히 숨깁니다 */
     const img = $('img', li);
-    let tried = 0;
-    img.addEventListener('error', () => {
-      tried += 1;
-      if (tried === 1 && m.video && !m.thumb) img.src = `https://i.ytimg.com/vi/${m.video}/hqdefault.jpg`;
-      else if (tried <= 2) img.src = splash(m.champion, m.skinNum);
-      else img.remove();
-    });
+    if (img) {
+      let tried = 0;
+      img.addEventListener('error', () => {
+        tried += 1;
+        if (tried === 1 && m.video && !m.thumb) img.src = `https://i.ytimg.com/vi/${m.video}/hqdefault.jpg`;
+        else if (tried <= 2 && m.champion) img.src = splash(m.champion, m.skinNum);
+        else { img.remove(); $('.pane', li).classList.add('is-blank'); }
+      });
+    }
     return li;
   }
 
@@ -174,8 +210,10 @@
     const note = $('[data-pane-count]');
     if (note) {
       const checking = list.filter(m => m.status === 'checking').length;
+      const pending = list.filter(m => m.details === 'pending').length;
       note.textContent = `${list.length}개의 장면`
-        + (checking ? ` · 그중 ${checking}개는 내용을 확인하는 중이에요.` : '');
+        + (checking ? ` · 그중 ${checking}개는 경기 내용을 확인하는 중이에요.` : '')
+        + (pending ? ` · ${pending}개는 경기 결과는 확인했고 챔피언·아이템을 채우는 중이에요.` : '');
     }
   }
 
@@ -238,6 +276,16 @@
     $('[data-moment-player]').textContent = m.player || '확인 중';
     $('[data-moment-champ]').textContent = m.champKo || m.champion || '확인 중';
     $('[data-moment-skin]').textContent = m.skinKo || '확인 중';
+
+    /* 경기 결과는 출처로 확인했지만 세부 기록은 아직인 경우를 따로 알립니다 */
+    const detailNote = $('[data-moment-detail-note]');
+    if (detailNote) {
+      const pending = m.details === 'pending';
+      detailNote.hidden = !pending;
+      detailNote.textContent = pending
+        ? '경기 결과와 날짜는 아래 출처로 확인했어요. 챔피언·스킨·아이템은 매체마다 기록이 달라 대조하는 중입니다.'
+        : '';
+    }
 
     const items = $('[data-moment-items]');
     if (m.items && m.items.length) {

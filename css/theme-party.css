@@ -38,13 +38,13 @@
   --bar-h:68px;
 }
 
-/* ---------- 바탕 ---------- */
+/* ---------- 바탕 ----------
+   그라데이션(색 번짐 블롭)을 쓰지 않습니다. 바탕은 단색 한 가지입니다.
+   유리 느낌은 패널 자체의 반투명 + 배경 흐림으로만 만듭니다.
+   유리가 '유리로' 보이려면 뒤에 비칠 것이 있어야 하는데,
+   이 페이지에서 뒤에 오는 것은 색이 아니라 경기 장면 이미지입니다. */
 .hall{background:var(--bg);min-height:100vh}
-.hall-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.hall-bg i{position:absolute;display:block;border-radius:50%;filter:blur(90px);opacity:.55}
-.hall-bg i:nth-child(1){width:46vw;height:46vw;left:-8vw;top:-6vw;background:#4B2BA8}
-.hall-bg i:nth-child(2){width:40vw;height:40vw;right:-6vw;top:24vh;background:#2B4BC8}
-.hall-bg i:nth-child(3){width:34vw;height:34vw;left:34vw;bottom:-12vw;background:#7B3FA8}
+.hall-bg{display:none}
 .particles i{border-radius:1px;background:var(--confetti,#C9A6FF)}
 
 /* ---------- 상단 바 ---------- */
@@ -96,17 +96,23 @@
   gap:clamp(14px,1.8vw,24px);
   margin:0;padding:0;list-style:none;
 }
+/* 칸 크기는 서로 맞물려야 바닥에 구멍이 남지 않습니다.
+   보통 = 3행, tall = 6행(= 보통 두 개), wide = 보통 높이에 가로 2칸.
+   예전처럼 tall 을 4행으로 두면 3행짜리와 맞아떨어지지 않아
+   dense 로도 메울 수 없는 한 행짜리 빈칸이 생깁니다. */
 .pane-cell{grid-row:span 3;perspective:1000px}
 .pane-cell[data-size="wide"]{grid-column:span 2;grid-row:span 3}
-.pane-cell[data-size="tall"]{grid-row:span 4}
+.pane-cell[data-size="tall"]{grid-row:span 6}
 
 .pane{
   position:relative;display:block;width:100%;height:100%;padding:0;
   border-radius:clamp(18px,1.8vw,26px);overflow:hidden;isolation:isolate;
-  background:linear-gradient(150deg,#2A1A5E,#160C3C 62%,#0D0628);
+  background:rgba(255,255,255,.05);
+  backdrop-filter:blur(16px) saturate(1.15);
+  -webkit-backdrop-filter:blur(16px) saturate(1.15);
   box-shadow:
     0 26px 54px rgba(6,2,22,.55),
-    0 0 0 1px rgba(201,166,255,.18);
+    0 0 0 1px rgba(255,255,255,.12);
   transition:transform 420ms var(--ease), box-shadow 420ms var(--ease);
   will-change:transform;
 }
@@ -114,8 +120,7 @@
   transform:translateY(-8px) scale(1.015);
   box-shadow:
     0 38px 74px rgba(6,2,22,.62),
-    0 0 0 1px rgba(201,166,255,.45),
-    0 0 72px rgba(140,100,255,.3);
+    0 0 0 1px rgba(255,255,255,.3);
 }
 
 /* 캡처 장면 */
@@ -128,18 +133,14 @@
 }
 .pane:hover .pane-shot img{transform:scale(1.13);filter:saturate(1.12) contrast(1.05) brightness(.96)}
 
-/* 유리 표면 — 하이라이트와 반사 */
+/* 유리 표면 — 그라데이션 없이, 고른 반투명 막 한 겹과 가는 테두리만 씁니다.
+   글자 뒤를 어둡게 깔던 그라데이션은 아래 .pane-info 의 유리 띠가 대신합니다. */
 .pane-glass{
   position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-  background:
-    linear-gradient(142deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,.08) 18%, transparent 38%),
-    radial-gradient(130% 80% at 14% 4%, rgba(255,255,255,.24), transparent 48%),
-    radial-gradient(90% 70% at 88% 96%, rgba(201,166,255,.26), transparent 54%),
-    linear-gradient(0deg, rgba(10,4,32,.78) 0%, rgba(10,4,32,.25) 32%, transparent 60%);
+  background:rgba(255,255,255,.06);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.4),
-    inset 0 0 0 1px rgba(255,255,255,.1),
-    inset 0 -40px 70px rgba(10,2,34,.5);
+    inset 0 0 0 1px rgba(255,255,255,.14),
+    inset 0 1px 0 rgba(255,255,255,.22);
 }
 /* 유리 두께 — 가장자리만 흐리게 해 굴절되는 느낌을 냅니다.
    mask 합성을 지원하는 브라우저에서만 적용합니다. */
@@ -155,10 +156,22 @@
   }
 }
 
+/* 장면 이미지가 아직 없는 패널 — 빈 칸이 아니라 '맑은 유리'로 읽히게 둡니다.
+   그라데이션 없이 반투명과 가는 테두리만으로 구분합니다. */
+.pane.is-blank{background:rgba(255,255,255,.07)}
+.pane.is-blank .pane-glass{background:rgba(255,255,255,.04)}
+.pane.is-blank .pane-play{display:none}
+
 /* 패널 위 글자 */
+/* 글자 띠 자체가 유리입니다. 뒤 이미지를 흐려 글자를 읽히게 하므로
+   어두운 그라데이션을 덮을 필요가 없습니다. */
 .pane-info{
   position:absolute;left:0;right:0;bottom:0;z-index:2;
   padding:clamp(14px,1.6vw,20px);text-align:left;pointer-events:none;
+  background:rgba(12,6,34,.46);
+  backdrop-filter:blur(14px) saturate(1.1);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);
+  border-top:1px solid rgba(255,255,255,.12);
 }
 .pane-event{
   display:block;font-size:11px;font-weight:800;letter-spacing:.08em;
@@ -167,7 +180,6 @@
 .pane-name{
   display:block;font-size:clamp(14px,1.4vw,18px);font-weight:800;color:#fff;
   line-height:1.4;letter-spacing:-.02em;
-  text-shadow:0 2px 12px rgba(6,2,22,.7);
 }
 .pane-year{
   position:absolute;top:clamp(12px,1.4vw,16px);left:clamp(12px,1.4vw,16px);z-index:2;
@@ -228,7 +240,7 @@
 .moment-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0C0628}
 .moment-media.is-empty{
   aspect-ratio:auto;height:96px;
-  background:linear-gradient(140deg,#3B1E78,#6D5CF5 58%,#1E1248);
+  background:var(--stat-bg);
 }
 .moment-media img{width:100%;height:100%;object-fit:cover}
 .moment-play{
@@ -258,6 +270,12 @@
 .moment-facts>div{background:var(--stat-bg);border-radius:14px;padding:18px}
 .moment-facts dt{font-size:12px;color:var(--ink-3)}
 .moment-facts dd{margin:8px 0 0;font-size:16px;font-weight:700;line-height:1.5}
+
+.moment-detail-note{
+  margin-top:20px;padding:13px 16px;border-radius:12px;
+  font-size:13px;line-height:1.75;color:var(--ink-2);
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+}
 
 .moment-build{margin-top:22px}
 .moment-label{font-size:12px;color:var(--ink-3);margin-bottom:10px}
