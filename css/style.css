@@ -88,7 +88,14 @@ ul{list-style:none;padding:0}
   margin-inline:auto;
 }
 .section{padding:120px 0}
-.section-soft{background:var(--bg-soft)}
+/* 섹션 경계가 칼로 자른 듯 끊기지 않도록 위아래를 흐려 둡니다.
+   색 변화일 뿐 움직임이 아니라서 동작 줄이기에서도 그대로 둡니다. */
+.section-soft{
+  background:linear-gradient(180deg,
+    rgb(238 244 255 / 0) 0,
+    var(--bg-soft) 9%, var(--bg-soft) 91%,
+    rgb(238 244 255 / 0) 100%);
+}
 .section-hero{padding-top:84px;padding-bottom:96px}
 
 .split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
@@ -180,6 +187,9 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 .gnb a:hover{color:var(--ink);background:#F2F6FF}
 .gnb a[aria-current="true"]{color:var(--blue);background:var(--blue-tint)}
 
+/* 모바일 섹션 이동 — 데스크톱에서는 우측 인디케이터가 같은 역할을 하므로 숨깁니다. */
+.jump-nav{display:none}
+
 .scroll-progress{height:2px;background:transparent}
 .scroll-progress i{display:block;height:100%;width:0;background:var(--blue)}
 
@@ -260,6 +270,11 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 .portrait[data-tone="support"]{background:linear-gradient(150deg,#2E4E9E,#5A8FEF 60%,#A9CBFF)}
 .portrait-initial{
   font-size:150px;font-weight:900;color:rgba(255,255,255,.92);letter-spacing:-.06em;line-height:1;
+}
+/* 원화가 올라오면 글자 판을 덮습니다. 못 불러오면 hidden 이 되어 글자 판이 그대로 보입니다. */
+.portrait-art{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center top;
 }
 .portrait-tag{
   position:absolute;left:20px;bottom:20px;
@@ -358,13 +373,20 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 @keyframes bubbleIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 /* ---------- 12. 06 시즌 ---------- */
-.theme-figure{position:relative;margin:0}
+/* 시즌 비주얼.
+   Top.webp 는 1942x809 (약 2.4:1) 가로로 긴 일러스트입니다.
+   예전에는 7/5(1.4:1) 틀에 object-fit:cover 로 넣어서
+   가로의 42% 가 잘려 나갔고, 오른쪽의 포로와 선물 상자가 화면 밖으로 밀렸습니다.
+   원본 비율을 그대로 쓰면 잘리는 곳이 없습니다.
+   다른 이미지로 바꾸면 --theme-ratio 만 그 이미지의 가로/세로로 고치세요. */
+.theme-figure{position:relative;margin:0;--theme-ratio:1942/809}
 .theme-figure img{
-  width:100%;height:auto;aspect-ratio:7/5;object-fit:cover;border-radius:var(--r-xl);
+  width:100%;height:auto;aspect-ratio:var(--theme-ratio);object-fit:cover;
+  border-radius:var(--r-xl);
   background:var(--blue-tint);
 }
 .theme-figure-alt{
-  width:100%;aspect-ratio:7/5;border-radius:var(--r-xl);
+  width:100%;aspect-ratio:var(--theme-ratio);border-radius:var(--r-xl);
   display:grid;place-items:center;
   background:linear-gradient(135deg,#1B2F6B,#356CE5 45%,#3F9CFF);
 }
@@ -396,11 +418,14 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 .recap-card.is-done{border-color:var(--blue);background:#F7FAFF}
 .recap-label{font-size:12px;color:var(--ink-3)}
 .recap-card strong{display:block;font-size:17px;font-weight:700;margin-top:8px}
+/* 기본값은 '아직 둘러보지 않았어요' 입니다. 빈 상태가 카드에서 가장 큰 글자가 되면
+   둘러보지 않았다는 사실이 주인공이 되므로, 채워졌을 때만 크게 키웁니다. */
 .recap-value{
-  font-size:24px;font-weight:800;margin-top:16px;color:var(--ink-3);letter-spacing:-.02em;
-  transition:color var(--t-open) var(--ease);
+  font-size:15px;font-weight:600;margin-top:14px;color:var(--ink-3);letter-spacing:-.01em;
+  transition:color var(--t-open) var(--ease),
+             font-size var(--t-open) var(--ease);
 }
-.recap-card.is-done .recap-value{color:var(--blue)}
+.recap-card.is-done .recap-value{font-size:24px;font-weight:800;color:var(--blue)}
 .recap-desc{display:block;font-size:13px;color:var(--ink-3);margin-top:18px}
 .recap-line{font-size:22px;font-weight:700;margin-top:44px}
 
@@ -456,7 +481,24 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
   .choice-grid,.route-cards,.recap-grid{grid-template-columns:1fr}
   .route-cards{margin-top:52px}
   .gnb{display:none}
-  .header-inner{gap:16px;justify-content:space-between}
+  .header-inner{gap:16px;justify-content:space-between;flex-wrap:wrap;height:auto;padding:12px 0 0}
+  .jump-nav{
+    display:flex;order:3;width:100%;gap:6px;
+    overflow-x:auto;scrollbar-width:none;
+    margin:0 calc(var(--side) * -1);padding:4px var(--side) 10px;
+  }
+  .jump-nav::-webkit-scrollbar{display:none}
+  /* 헤더가 섹션 이동 막대만큼 높아지므로 앵커 여백도 같이 키웁니다 */
+  html{scroll-padding-top:140px}
+  .jump-nav a{
+    flex:none;min-height:38px;display:inline-flex;align-items:center;
+    padding:0 14px;border-radius:999px;
+    font-size:13px;font-weight:700;color:var(--ink-2);
+    border:1px solid var(--line);background:#fff;
+  }
+  .jump-nav a[aria-current="true"]{
+    color:#fff;background:var(--blue);border-color:var(--blue);
+  }
   .preview-stat strong{font-size:50px}
   .record-value strong{font-size:46px}
   .champ-figure .portrait{aspect-ratio:3/2}
@@ -487,6 +529,8 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 
 /* ---------- 18. 동작 줄이기 설정 존중 ---------- */
 @media (prefers-reduced-motion:reduce){
+  html[data-scrub="on"] .hero-stage::before,
+  html[data-scrub="on"] .hero-stage::after{display:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{
     animation-duration:.01ms!important;
@@ -498,6 +542,8 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 
 /* ---------- 19. 인쇄 ---------- */
 @media print{
+  html[data-scrub="on"] .hero-stage::before,
+  html[data-scrub="on"] .hero-stage::after{display:none}
   .site-header,.scroll-hint,.skip-link{display:none}
   .section{padding:30px 0;break-inside:avoid}
   .js [data-reveal]{opacity:1;transform:none}
@@ -506,29 +552,91 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 /* ---------- 20. 우측 섹션 인디케이터 ---------- */
 .dot-nav{
   position:fixed;right:28px;top:50%;transform:translateY(-50%);
-  z-index:90;display:grid;gap:4px;
+  z-index:90;display:grid;gap:4px;padding:14px 0;
 }
+/* 점은 항상 레일 위에 놓여야 합니다.
+   예전에는 이름표가 링크 안에 그냥 들어 있어서 링크 너비가 이름표 길이를 따라갔고,
+   justify-content:flex-end 때문에 점의 가로 위치가 글자 수마다 달라져 들쭉날쭉했습니다.
+   이름표를 absolute 로 빼내 링크 너비를 점 하나로 고정했습니다. */
 .dot-nav a{
-  display:flex;align-items:center;justify-content:flex-end;gap:12px;
-  padding:6px 2px;min-height:28px;
+  display:flex;align-items:center;justify-content:flex-end;
+  width:28px;padding:6px 2px;min-height:28px;position:relative;z-index:2;
 }
+
+/* 세로 레일 — 점 뒤로 흐르는 선. 진행한 만큼 b 가 채워집니다(JS). */
+.dot-rail{
+  position:absolute;right:6.5px;top:14px;bottom:14px;
+  width:2px;border-radius:2px;background:var(--line);z-index:0;
+}
+.dot-rail b{
+  position:absolute;left:0;right:0;top:0;height:0;border-radius:inherit;
+  background:linear-gradient(180deg,var(--accent),var(--blue));
+  transition:height var(--t-open) var(--ease);
+}
+
+/* 현재 위치를 따라 미끄러지는 빛번짐. 점보다 느리게 따라붙어 잔상을 만듭니다. */
+.dot-glow{
+  position:absolute;right:-7.5px;top:0;width:28px;height:28px;border-radius:50%;
+  background:radial-gradient(circle,rgba(53,108,229,.30),rgba(53,108,229,0) 70%);
+  transform:translateY(var(--dot-y,0px));
+  transition:transform 420ms cubic-bezier(.22,1,.36,1);
+  pointer-events:none;z-index:1;opacity:0;
+}
+.dot-nav.is-ready .dot-glow{opacity:1}
+
 .dot-nav i{
-  width:9px;height:9px;border-radius:50%;flex:none;
+  width:9px;height:9px;border-radius:50%;flex:none;position:relative;
   background:var(--line-strong);
-  transition:background var(--t-tap) var(--ease),transform var(--t-tap) var(--ease);
+  transition:background var(--t-tap) var(--ease),transform var(--t-tap) var(--ease),
+             box-shadow var(--t-tap) var(--ease);
 }
-.dot-nav span{
+.dot-nav a:hover i{background:var(--accent);transform:scale(1.2)}
+
+/* 지나온 섹션은 옅은 파랑으로 남겨, 어디까지 왔는지 점만 봐도 보이게 합니다(JS). */
+.dot-nav a[data-passed] i{background:rgba(53,108,229,.42)}
+
+/* 현재 섹션 — 커지고, 흰 테두리와 번짐이 붙습니다. */
+.dot-nav a[aria-current="true"] i{
+  background:var(--blue);transform:scale(1.5);
+  box-shadow:0 0 0 3px var(--bg),0 0 0 5px rgba(53,108,229,.22),
+             0 4px 12px rgba(53,108,229,.45);
+}
+/* 바로 앞뒤 점은 조금만 키워 가운데가 도드라지게 합니다. */
+.dot-nav a[aria-current="true"] + a i,
+.dot-nav a:has(+ a[aria-current="true"]) i{transform:scale(1.2)}
+
+/* 이름표 — 유리질 알약. 평소엔 숨고 호버·현재일 때 뜹니다.
+   .dot-rail / .dot-glow 도 span 이라, 반드시 a 안쪽으로 한정해야 합니다.
+   `.dot-nav span` 으로 쓰면 레일과 빛번짐까지 알약 모양이 되고 opacity:0 으로 사라집니다. */
+.dot-nav a span{
+  position:absolute;right:calc(100% + 6px);top:50%;
   font-size:12px;font-weight:700;color:var(--ink-2);white-space:nowrap;
-  opacity:0;transform:translateX(6px);pointer-events:none;
-  transition:opacity var(--t-tap) var(--ease),transform var(--t-tap) var(--ease);
+  opacity:0;transform:translate(10px,-50%) scale(.96);pointer-events:none;
+  transform-origin:right center;
+  padding:5px 11px;border-radius:999px;
+  background:rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(8px) saturate(1.1);
+  backdrop-filter:blur(8px) saturate(1.1);
+  box-shadow:0 4px 16px rgba(21,35,63,.12),0 0 0 1px rgba(21,35,63,.06);
+  transition:opacity var(--t-tap) var(--ease),transform var(--t-tap) var(--ease),
+             color var(--t-tap) var(--ease);
 }
 .dot-nav a:hover span,
-.dot-nav a:focus-visible span{opacity:1;transform:none}
-.dot-nav a[aria-current="true"] i{background:var(--blue);transform:scale(1.45)}
-.dot-nav a[aria-current="true"] span{opacity:1;transform:none;color:var(--blue)}
+.dot-nav a:focus-visible span{opacity:1;transform:translate(0,-50%) scale(1)}
+.dot-nav a[aria-current="true"] span{
+  opacity:1;transform:translate(0,-50%) scale(1);color:var(--blue);
+  box-shadow:0 6px 20px rgba(53,108,229,.22),0 0 0 1px rgba(53,108,229,.18);
+}
 
 @media (max-width:1320px){ .dot-nav{display:none} }
-@media (prefers-reduced-motion:reduce){ .dot-nav a[aria-current="true"] i{transform:none} }
+@media (prefers-reduced-motion:reduce){
+  .dot-nav a[aria-current="true"] i{transform:none;box-shadow:0 0 0 3px var(--bg),0 0 0 5px rgba(53,108,229,.22)}
+  .dot-nav a[aria-current="true"] + a i,
+  .dot-nav a:has(+ a[aria-current="true"]) i{transform:none}
+  .dot-nav a:hover i{transform:none}
+  .dot-rail b,.dot-glow{transition:none}
+  .dot-glow{display:none}
+}
 @media print{ .dot-nav{display:none} }
 
 /* ============================================================
@@ -661,4 +769,107 @@ html[data-intro="active"] .intro{
   .intro-band,.intro-track,.intro-logo,.intro.is-out{animation:none}
   .intro-band,.intro-logo{opacity:1;transform:none}
   .intro-band{transform:rotate(var(--tilt,0deg))}
+}
+
+
+/* ============================================================
+   22. 스크롤 스크럽 — 01 도입
+   레퍼런스(토스 brand-story)에서 가져온 것은 '움직임 문법'뿐입니다.
+   색과 톤은 이 프로젝트의 디자인 시스템을 그대로 씁니다.
+
+   원칙: --p 의 기본값은 1(완성 상태)입니다.
+   JS 가 값을 못 주면 전부 보이는 쪽으로 무너집니다. 숨은 채 남지 않습니다.
+   html[data-scrub="on"] 은 JS 가 직접 붙입니다 — 동작 줄이기이거나
+   900px 미만이면 붙이지 않으므로 아래 규칙은 전부 작동하지 않습니다.
+   ============================================================ */
+html[data-scrub="on"] [data-scrub-stage]{height:240vh;padding:0}
+html[data-scrub="on"] .hero-stage{
+  position:sticky;top:0;min-height:100vh;
+  display:flex;align-items:center;
+  padding:84px 0 96px;
+  overflow:hidden;   /* 아래 빛무리가 가로로 비어져 나가지 않도록 */
+}
+/* 스크럽 초반에는 오른쪽이 비어 보입니다. 레퍼런스는 그 자리를 늘 움직이는 배경이 채웁니다.
+   어둡게 가지 않고, 디자인 시스템의 파랑만 아주 옅게 깔아 천천히 흐르게 합니다.
+   position:sticky 가 쌓임 맥락을 만들어 z-index:-1 이 이 무대 안에만 머뭅니다. */
+html[data-scrub="on"] .hero-stage::before,
+html[data-scrub="on"] .hero-stage::after{
+  content:"";position:absolute;z-index:-1;border-radius:50%;
+  pointer-events:none;filter:blur(70px);
+}
+html[data-scrub="on"] .hero-stage::before{
+  width:46vw;height:46vw;right:-8vw;top:-12vw;
+  background:radial-gradient(circle,rgb(63 156 255 / .20),rgb(63 156 255 / 0) 70%);
+  animation:heroDrift 18s var(--ease) infinite alternate;
+}
+html[data-scrub="on"] .hero-stage::after{
+  width:38vw;height:38vw;right:16vw;bottom:-14vw;
+  background:radial-gradient(circle,rgb(53 108 229 / .16),rgb(53 108 229 / 0) 70%);
+  animation:heroDrift 24s var(--ease) infinite alternate-reverse;
+}
+@keyframes heroDrift{
+  from{transform:translate3d(0,0,0) scale(1)}
+  to{transform:translate3d(-5vw,4vw,0) scale(1.14)}
+}
+/* 스크럽 구간에서는 스크롤 등장 연출을 끕니다. 한 요소가 두 번 움직이면 안 됩니다.
+   단 스크럽 대상 자신은 건드리면 안 됩니다 — :not() 을 빼면 명시도가 더 높아
+   --p 를 덮어써서 처음부터 다 보이게 됩니다(.hero-visual 이 그랬습니다). */
+html[data-scrub="on"] [data-scrub-stage] [data-reveal]{transition:none}
+html[data-scrub="on"] [data-scrub-stage] [data-reveal]:not([data-scrub-in]):not([data-scrub-out]){
+  opacity:1;transform:none;
+}
+/* 반드시 [data-scrub-stage] 를 끼워 명시도를 올려야 합니다.
+   `.js [data-reveal].is-in{opacity:1}` 가 (0,3,0) 이라
+   무대를 뺀 (0,2,1) 로는 집니다 — 미리보기 카드가 처음부터 다 보이게 됩니다. */
+html[data-scrub="on"] [data-scrub-stage] [data-scrub-in],
+html[data-scrub="on"] [data-scrub-stage] [data-scrub-out]{
+  opacity:var(--p,1);
+  transform:translateY(calc((1 - var(--p,1)) * 22px));
+}
+html[data-scrub="on"] [data-scrub-stage] [data-scrub-out]{transform:none}
+html[data-scrub="on"] #intro-title span{display:inline-block}
+/* 미리보기 카드 — 작게 나타나 스크롤한 만큼 커집니다. */
+html[data-scrub="on"] [data-scrub-stage] [data-scrub-grow]{
+  transform:translateY(calc((1 - var(--p,1)) * 22px)) scale(calc(.88 + var(--p,1) * .12));
+  transform-origin:center 45%;
+}
+
+/* 04 막대 — 스크롤한 만큼 왼쪽에서 자랍니다. */
+html[data-scrub="on"] [data-metric-viz]{
+  clip-path:inset(0 calc((1 - var(--p,1)) * 100%) 0 0);
+}
+
+/* 06 비주얼 — 스크롤보다 느리게 움직여 깊이를 만듭니다. */
+html[data-scrub="on"] .theme-figure img{
+  transform:translate3d(0,calc(var(--par,0) * 1px),0);
+}
+
+/* 스크럽이 켜져 있어도 아래 상황에서는 전부 평범한 레이아웃으로 되돌립니다. */
+@media (max-width:899px){
+  html[data-scrub="on"] .hero-stage::before,
+  html[data-scrub="on"] .hero-stage::after{display:none}
+  html[data-scrub="on"] [data-scrub-stage]{height:auto;padding:84px 0 96px}
+  html[data-scrub="on"] .hero-stage{position:static;min-height:0;padding:0}
+  html[data-scrub="on"] [data-scrub-stage] [data-scrub-in],
+  html[data-scrub="on"] [data-scrub-stage] [data-scrub-out],
+  html[data-scrub="on"] [data-scrub-stage] [data-scrub-grow]{opacity:1;transform:none}
+  html[data-scrub="on"] [data-metric-viz]{clip-path:none}
+  html[data-scrub="on"] .theme-figure img{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-scrub="on"] [data-scrub-stage]{height:auto;padding:84px 0 96px}
+  html[data-scrub="on"] .hero-stage{position:static;min-height:0;padding:0}
+  html[data-scrub="on"] [data-scrub-stage] [data-scrub-in],
+  html[data-scrub="on"] [data-scrub-stage] [data-scrub-out],
+  html[data-scrub="on"] [data-scrub-stage] [data-scrub-grow]{opacity:1;transform:none}
+  html[data-scrub="on"] [data-metric-viz]{clip-path:none}
+  html[data-scrub="on"] .theme-figure img{transform:none}
+}
+@media print{
+  html[data-scrub="on"] [data-scrub-stage]{height:auto}
+  html[data-scrub="on"] .hero-stage{position:static}
+  html[data-scrub="on"] [data-scrub-stage] [data-scrub-in],
+  html[data-scrub="on"] [data-scrub-stage] [data-scrub-out],
+  html[data-scrub="on"] [data-scrub-stage] [data-scrub-grow]{opacity:1;transform:none}
+  html[data-scrub="on"] [data-metric-viz]{clip-path:none}
 }

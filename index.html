@@ -81,6 +81,17 @@
       <a href="#season" data-nav>이벤트</a>
     </nav>
 
+    <!-- 모바일 전용 섹션 이동. 데스크톱에서는 우측 인디케이터가 같은 역할을 합니다. -->
+    <nav class="jump-nav" aria-label="섹션 바로가기">
+      <a href="#preference" data-nav data-jump>취향</a>
+      <a href="#champion"   data-nav data-jump>챔피언</a>
+      <a href="#records"    data-nav data-jump>전적</a>
+      <a href="#guide"      data-nav data-jump>가이드</a>
+      <a href="#season"     data-nav data-jump>이벤트</a>
+      <a href="#recap"      data-nav data-jump>정리</a>
+      <a href="#start"      data-nav data-jump>검색</a>
+    </nav>
+
     <a class="btn btn-ghost btn-sm" href="https://op.gg/" target="_blank" rel="noopener">
       기존 서비스 바로가기 <span aria-hidden="true">↗</span>
     </a>
@@ -90,6 +101,9 @@
 
 <!-- ===== 우측 섹션 인디케이터 (데스크톱 전용) ===== -->
 <nav class="dot-nav" aria-label="섹션 바로가기">
+  <!-- 레일·빛번짐은 장식입니다. JS 가 꺼져 있으면 채워지지 않고 점만 남습니다. -->
+  <span class="dot-rail" aria-hidden="true"><b data-dot-fill></b></span>
+  <span class="dot-glow" aria-hidden="true" data-dot-glow></span>
   <a href="#intro"      data-dot data-nav aria-current="true"><i aria-hidden="true"></i><span>01 도입</span></a>
   <a href="#preference" data-dot data-nav aria-current="false"><i aria-hidden="true"></i><span>02 취향 선택</span></a>
   <a href="#champion"   data-dot data-nav aria-current="false"><i aria-hidden="true"></i><span>03 챔피언</span></a>
@@ -104,22 +118,27 @@
 
 
 <!-- ===== 01 도입 · 체험의 약속 ===== -->
-<section id="intro" class="section section-hero" aria-labelledby="intro-title">
+<!-- 01 도입 — 스크롤 스크럽.
+     html[data-scrub="on"] 일 때만 화면을 고정하고 안쪽 내용이 스크롤에 비례해 들어옵니다.
+     JS 가 꺼졌거나 동작 줄이기이거나 900px 미만이면 data-scrub 이 붙지 않아
+     아래 구조가 그대로 평범한 섹션으로 보입니다(fail open). -->
+<section id="intro" class="section section-hero" aria-labelledby="intro-title" data-scrub-stage>
+  <div class="hero-stage">
   <div class="inner">
     <div class="hero-grid">
 
       <div class="hero-copy" data-reveal>
         <p class="badge">FIRST PLAY</p>
-        <h1 id="intro-title">한 번 둘러보면,<br>다음 한 판이 달라져요.</h1>
-        <p class="lead">챔피언을 만나고, 기록을 읽고,<br>궁금한 점을 해결해 보세요.</p>
-        <div class="actions">
+        <h1 id="intro-title"><span>한 번 둘러보면,</span><br><span data-scrub-in="0,0.18">다음 한 판이 달라져요.</span></h1>
+        <p class="lead" data-scrub-in="0.14,0.34">챔피언을 만나고, 기록을 읽고,<br>궁금한 점을 해결해 보세요.</p>
+        <div class="actions" data-scrub-in="0.20,0.40">
           <a class="btn btn-primary btn-lg" href="#preference" data-nav>계정 없이 체험하기</a>
         </div>
-        <p class="note">로그인 없이 준비된 예시로 체험할 수 있어요.</p>
+        <p class="note" data-scrub-in="0.24,0.44">로그인 없이 준비된 예시로 체험할 수 있어요.</p>
       </div>
 
       <!-- 서비스 대표 비주얼: 실제 이미지가 준비되면 .preview 블록을 <img>로 교체하세요. -->
-      <div class="hero-visual" data-reveal data-reveal-delay="1">
+      <div class="hero-visual" data-reveal data-reveal-delay="1" data-scrub-in="0.30,0.60" data-scrub-grow>
         <div class="preview" role="img" aria-label="OP.GG 전적 요약 화면 예시. 승률 60퍼센트, 최근 20게임.">
           <div class="preview-bar"><i></i><i></i><i></i></div>
           <div class="preview-body">
@@ -145,12 +164,13 @@
     </div>
 
     <ul class="route-cards" data-reveal data-reveal-delay="2">
-      <li><a href="#champion" data-nav><b>01</b><strong>챔피언 알아보기</strong><span>취향에서 시작하기</span></a></li>
-      <li><a href="#records" data-nav><b>02</b><strong>기록 읽어보기</strong><span>숫자의 의미 이해하기</span></a></li>
-      <li><a href="#guide" data-nav><b>03</b><strong>가이드 체험하기</strong><span>궁금한 점 해결하기</span></a></li>
+      <li data-scrub-in="0.58,0.80"><a href="#champion" data-nav><b>01</b><strong>챔피언 알아보기</strong><span>취향에서 시작하기</span></a></li>
+      <li data-scrub-in="0.64,0.86"><a href="#records" data-nav><b>02</b><strong>기록 읽어보기</strong><span>숫자의 의미 이해하기</span></a></li>
+      <li data-scrub-in="0.70,0.92"><a href="#guide" data-nav><b>03</b><strong>가이드 체험하기</strong><span>궁금한 점 해결하기</span></a></li>
     </ul>
 
-    <p class="scroll-hint" aria-hidden="true">스크롤해서 천천히 둘러보세요 <span>↓</span></p>
+    <p class="scroll-hint" aria-hidden="true" data-scrub-out="0.02,0.18">스크롤해서 천천히 둘러보세요 <span>↓</span></p>
+  </div>
   </div>
 </section>
 
@@ -207,11 +227,13 @@
   <div class="inner">
     <div class="split split-45">
 
-      <!-- 챔피언 대표 이미지: 출처 표기가 가능한 원화가 준비되면 .portrait 안을 <img>로 교체하세요. -->
+      <!-- 챔피언 대표 이미지: Riot Games 가 공개한 Data Dragon 원화입니다.
+           불러오지 못하면 아래 글자 판이 그대로 보입니다. -->
       <figure class="champ-figure" data-reveal>
         <div class="portrait" data-champ-portrait>
           <span class="portrait-initial" data-champ-initial>A</span>
-          <span class="portrait-tag">예시 이미지</span>
+          <img class="portrait-art" data-champ-art src="" alt="" loading="lazy" decoding="async">
+          <span class="portrait-tag" data-champ-credit>이미지 · Riot Games</span>
         </div>
         <figcaption>
           <strong data-champ-label>AHRI / 아리</strong>
@@ -354,7 +376,7 @@
 
     <div class="split split-55">
       <figure class="theme-figure" data-reveal>
-        <img src="./img/Top.webp" alt="눈 덮인 겨울 배경에서 선물 상자를 여는 포로 일러스트" data-theme-img width="880" height="620" loading="lazy" decoding="async">
+        <img src="./img/Top.webp" alt="눈 덮인 겨울 배경에서 선물 상자를 여는 포로 일러스트" data-theme-img width="1942" height="809" loading="lazy" decoding="async">
         <div class="theme-figure-alt" data-theme-alt hidden aria-hidden="true">
           <span>Party Night</span>
         </div>
@@ -422,7 +444,7 @@
       <a class="btn btn-text" href="#preference" data-nav>다시 체험하기</a>
     </div>
 
-    <p class="note">위 카드는 체험 완료 상태의 예시입니다. 미체험 항목은 완료로 표시하지 않고 해당 체험 링크를 제공합니다.</p>
+    <p class="note">스크롤로 지나간 항목은 세지 않고, 실제로 눌러서 체험한 항목만 완료로 표시합니다.</p>
   </div>
 </section>
 
@@ -456,7 +478,9 @@
 <footer class="site-footer">
   <div class="inner footer-inner">
     <p>OP.GG · 학생 제작 체험형 소개 페이지 / 비공식<br>
-      <small>시각디자인학과 2601110267 조서영 · 웹페이지 제작 응용실습 과제</small></p>
+      <small>시각디자인학과 2601110267 조서영 · 웹페이지 제작 응용실습 과제<br>
+      챔피언 원화는 Riot Games 의 공개 자료(Data Dragon)이며, 시즌 이벤트 일러스트는 직접 제작한 생성 이미지입니다.<br>
+      League of Legends 의 권리는 Riot Games 에 있고, 이 페이지는 Riot Games 의 승인이나 후원을 받지 않았습니다.</small></p>
     <a class="btn btn-text" href="#intro" data-nav>맨 위로 <span aria-hidden="true">↑</span></a>
   </div>
 </footer>

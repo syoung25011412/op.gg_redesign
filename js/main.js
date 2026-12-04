@@ -23,7 +23,7 @@
   /* ---------- 데이터 : 챔피언 ---------- */
   const CHAMPIONS = {
     agility: {
-      pref: '기동성', tone: 'agility', initial: 'A', label: 'AHRI / 아리', name: '아리',
+      pref: '기동성', tone: 'agility', initial: 'A', label: 'AHRI / 아리', name: '아리', key: 'Ahri',
       summary: '마법과 이동을 활용해 전투의 기회를 만드는',
       title: '움직임으로<br>기회를 만드는 아리.',
       lead: '마법과 이동을 활용하는 챔피언을<br>쉬운 설명부터 만나보세요.',
@@ -34,7 +34,7 @@
       }
     },
     easy: {
-      pref: '쉬운 조작', tone: 'easy', initial: 'G', label: 'GAREN / 가렌', name: '가렌',
+      pref: '쉬운 조작', tone: 'easy', initial: 'G', label: 'GAREN / 가렌', name: '가렌', key: 'Garen',
       summary: '간단한 조작으로 앞에서 버티며 싸우는',
       title: '기본에 충실해<br>단단하게 버티는 가렌.',
       lead: '조작이 간단한 챔피언으로<br>게임의 기본기를 먼저 익혀보세요.',
@@ -45,7 +45,7 @@
       }
     },
     support: {
-      pref: '팀 지원', tone: 'support', initial: 'L', label: 'LEONA / 레오나', name: '레오나',
+      pref: '팀 지원', tone: 'support', initial: 'L', label: 'LEONA / 레오나', name: '레오나', key: 'Leona',
       summary: '팀이 먼저 싸움을 열 수 있게 돕는',
       title: '팀과 함께<br>싸움을 여는 레오나.',
       lead: '혼자보다 함께일 때 강한 챔피언을<br>쉬운 설명부터 만나보세요.',
@@ -202,6 +202,26 @@
   /* ============================================================
      03 챔피언
      ============================================================ */
+  /* 챔피언 원화 — Riot Games 가 공개한 Data Dragon 이미지입니다.
+     불러오지 못하면 그림을 숨기고 아래 글자 판이 그대로 보입니다.
+     (명예의전당 party.js 가 쓰는 것과 같은 출처입니다.) */
+  const DDRAGON_ART = 'https://ddragon.leagueoflegends.com/cdn/img/champion/loading/';
+
+  function setChampArt(c) {
+    const art = $('[data-champ-art]');
+    const credit = $('[data-champ-credit]');
+    if (!art) return;
+    if (!c.key) { art.hidden = true; if (credit) credit.hidden = true; return; }
+    art.hidden = false;
+    if (credit) credit.hidden = false;
+    art.alt = `${c.name} 원화`;
+    art.onerror = () => {
+      art.hidden = true;
+      if (credit) credit.hidden = true;
+    };
+    art.src = `${DDRAGON_ART}${c.key}_0.jpg`;
+  }
+
   const champTabs = $$('[data-tab]');
   let champTab = 'trait';
 
@@ -212,6 +232,7 @@
     swap($('[data-champ-title]'), () => {
       portrait.dataset.tone = c.tone;
       $('[data-champ-initial]').textContent = c.initial;
+      setChampArt(c);
       $('[data-champ-label]').textContent = c.label;
       $('[data-champ-pref]').textContent = c.pref;
       $('[data-champ-title]').innerHTML = c.title;
@@ -413,11 +434,15 @@
         $('#summoner', form).focus();
         return;
       }
-      const hasTag = raw.includes('#');
-      const query = hasTag ? raw.replace('#', '-') : raw;
-      note.textContent = hasTag
-        ? '실제 OP.GG 전적 페이지를 새 탭에서 엽니다.'
-        : '태그를 함께 넣으면 더 정확해요. 예: PLAY#KR1';
+      /* 태그가 없으면 OP.GG 가 찾지 못하는 경우가 많습니다.
+         안내만 띄우고 새 탭을 그대로 열면 빈 페이지를 보게 되므로, 열지 않고 먼저 알려 줍니다. */
+      if (!raw.includes('#')) {
+        note.textContent = '태그까지 함께 넣어 주세요. 예: PLAY#KR1';
+        $('#summoner', form).focus();
+        return;
+      }
+      const query = raw.replace('#', '-');
+      note.textContent = '실제 OP.GG 전적 페이지를 새 탭에서 엽니다.';
       window.open(`https://www.op.gg/summoners/kr/${encodeURIComponent(query)}`, '_blank', 'noopener');
     });
   }
@@ -459,9 +484,87 @@
     revealCheck();
   }
 
+  /* ============================================================
+     스크롤 스크럽 — 01 도입 / 04 숫자·막대 / 06 비주얼
+     레퍼런스(토스 brand-story)에서 가져온 것은 움직임 문법뿐입니다.
+     색·톤은 05_Design_System 을 그대로 씁니다.
+
+     fail open 원칙: --p 의 CSS 기본값은 1(완성 상태)입니다.
+     여기서 값을 못 주면 전부 보이는 쪽으로 무너집니다. 숨은 채 남지 않습니다.
+     ============================================================ */
+  const scrubStage = $('[data-scrub-stage]');
+  const scrubParts = $$('[data-scrub-in],[data-scrub-out]');
+  const metricViz  = $('[data-metric-viz]');
+  const metricValue = $('[data-metric-value]');
+  const themeImg   = $('[data-theme-img]');
+  const seasonSec  = $('#season');
+  const scrubMQ    = window.matchMedia('(min-width: 900px)');
+  const root       = document.documentElement;
+
+  const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const easeOut = p => 1 - Math.pow(1 - p, 3);
+  /* a~b 구간을 0~1 로 폅니다. */
+  const sub = (t, a, b) => clamp01((t - a) / (b - a));
+
+  /* 동작 줄이기이거나 900px 미만이면 스크럽을 아예 켜지 않습니다.
+     좁은 화면에서 화면을 고정하면 조작을 방해하고, 모바일 주소창 높이 변화와도 부딪힙니다. */
+  const scrubIsOn = () => !reduceMotion && scrubMQ.matches && !!scrubStage;
+
+  /* settle 은 '숫자를 최종값으로 되돌려라'는 뜻입니다.
+     처음 켤 때는 아래쪽 초기화(renderMetric)가 어차피 값을 넣으므로 부르지 않습니다.
+     여기서 미리 부르면 아직 준비되지 않은 상태를 건드리게 됩니다. */
+  function setScrub(on, settle) {
+    if (on) { root.setAttribute('data-scrub', 'on'); return; }
+    root.removeAttribute('data-scrub');
+    scrubParts.forEach(el => el.style.removeProperty('--p'));
+    if (metricViz)  metricViz.style.removeProperty('--p');
+    if (themeImg)   themeImg.style.removeProperty('--par');
+    if (settle && metricValue) metricValue.textContent = METRICS[state.metric].value;
+  }
+  setScrub(scrubIsOn(), false);
+  scrubMQ.addEventListener('change', () => { setScrub(scrubIsOn(), true); onScroll(); });
+
+  function paintScrub() {
+    if (!root.hasAttribute('data-scrub')) return;
+    const vh = window.innerHeight;
+
+    /* 01 — 화면을 고정한 채 내용이 스크롤한 만큼 들어옵니다.
+       t 는 이 섹션을 지나간 정도(0~1)입니다. */
+    if (scrubStage) {
+      const span = scrubStage.offsetHeight - vh;
+      const t = span > 0 ? clamp01(-scrubStage.getBoundingClientRect().top / span) : 1;
+      scrubParts.forEach(el => {
+        const out = el.getAttribute('data-scrub-out');
+        const win = (out || el.getAttribute('data-scrub-in') || '0,1').split(',');
+        const p = easeOut(sub(t, parseFloat(win[0]), parseFloat(win[1])));
+        el.style.setProperty('--p', (out ? 1 - p : p).toFixed(3));
+      });
+    }
+
+    /* 04 — 막대가 왼쪽에서 자라고 숫자가 같은 속도로 차오릅니다.
+       다 차오르면 recordInView 를 세워 두고 더는 손대지 않습니다(탭 전환 쪽에 넘김). */
+    if (metricViz) {
+      const p = easeOut(clamp01((vh * .9 - metricViz.getBoundingClientRect().top) / (vh * .35)));
+      metricViz.style.setProperty('--p', p.toFixed(3));
+      if (metricValue && !recordInView) {
+        const m = METRICS[state.metric];
+        if (p >= 1) { recordInView = true; metricValue.textContent = m.value; }
+        else metricValue.textContent = (m.countTo * p).toFixed(m.decimals || 0) + m.suffix;
+      }
+    }
+
+    /* 06 — 비주얼이 스크롤보다 느리게 움직여 깊이를 만듭니다. (-18px ~ 18px) */
+    if (themeImg && seasonSec) {
+      const r = seasonSec.getBoundingClientRect();
+      const mid = (r.top + r.height / 2 - vh / 2) / vh;
+      themeImg.style.setProperty('--par', (clamp01((mid + 1) / 2) * 36 - 18).toFixed(2));
+    }
+  }
+
   /* 04 섹션에 처음 들어왔을 때 숫자 카운트업 한 번 */
   const recordCard = $('.record-card');
-  if (recordCard && 'IntersectionObserver' in window) {
+  /* 스크럽이 켜져 있으면 숫자는 스크롤이 몰고 갑니다. 여기서 또 올리면 서로 덮어씁니다. */
+  if (recordCard && 'IntersectionObserver' in window && !scrubIsOn()) {
     const io2 = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting || recordInView) return;
@@ -479,8 +582,29 @@
   const sections = $$('main > section[id]');
   const progress = $('[data-progress]');
   const navLinks = $$('.gnb a');
+  const jumps = $$('[data-jump]');
   const dots = $$('[data-dot]');
+  const dotNav  = $('.dot-nav');
+  const dotFill = $('[data-dot-fill]');
+  const dotGlow = $('[data-dot-glow]');
   let ticking = false;
+
+  /* 레일 채움과 빛번짐을 현재 점 위치에 맞춥니다.
+     .dot-nav 가 position:fixed 라 자식의 offsetTop 은 .dot-nav 기준입니다.
+     레일은 위아래 14px 을 비워 두므로(padding) 그만큼 빼고 계산합니다. */
+  function paintDots(act) {
+    if (!dotNav || !act) return;
+    let before = true;
+    dots.forEach(d => {
+      if (d === act) { before = false; d.removeAttribute('data-passed'); return; }
+      if (before) d.setAttribute('data-passed', '');
+      else d.removeAttribute('data-passed');
+    });
+    const mid = act.offsetTop + act.offsetHeight / 2;
+    if (dotFill) dotFill.style.height = Math.max(0, mid - 14) + 'px';
+    if (dotGlow) dotGlow.style.setProperty('--dot-y', (mid - 14) + 'px');
+    dotNav.classList.add('is-ready');
+  }
 
   function onScroll() {
     const doc = document.documentElement;
@@ -496,10 +620,27 @@
       if (on) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
+    let actDot = null;
     dots.forEach(d => {
       const on = d.getAttribute('href') === '#' + active.id;
       d.setAttribute('aria-current', on ? 'true' : 'false');
+      if (on) actDot = d;
     });
+    paintDots(actDot);
+    /* 모바일 섹션 이동 — 현재 칸을 표시하고, 가로 막대만 그 칸이 보이도록 밀어 줍니다.
+       scrollIntoView 를 쓰면 문서 스크롤까지 함께 움직여서
+       진행 중이던 앵커 이동이 중간에 멈춰 버리므로 쓰지 않습니다. */
+    jumps.forEach(a => {
+      const on = a.getAttribute('href') === '#' + active.id;
+      if (!on) { a.removeAttribute('aria-current'); return; }
+      if (a.getAttribute('aria-current') === 'true') return;
+      a.setAttribute('aria-current', 'true');
+      const bar = a.parentElement;
+      if (!a.offsetParent || !bar || bar.scrollWidth <= bar.clientWidth) return;
+      const target = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2;
+      bar.scrollTo({ left: Math.max(0, target), behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+    paintScrub();
     revealCheck();
     ticking = false;
   }
