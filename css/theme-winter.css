@@ -6,9 +6,9 @@
 
 :root{
   /* 브랜드 색은 본 페이지(index.html)와 동일하게 유지 */
-  --blue:#356CE5;
+  --blue:#5383E8;
   --blue-bright:#4F85F2;
-  --blue-shadow:rgba(53,108,229,.3);
+  --blue-shadow:rgba(83,131,232,.3);
   --accent:#8FC3FF;
   --point:#D94D70;            /* 선물 리본 */
 
@@ -31,7 +31,7 @@
   --stat-bg:#0D2350;
   --bar-bg:#143059;
 
-  --tile-1:linear-gradient(140deg,#15326B,#356CE5);
+  --tile-1:linear-gradient(140deg,#15326B,#5383E8);
   --tile-2:linear-gradient(140deg,#1B3C78,#6FA6FF);
   --tile-3:linear-gradient(140deg,#102A58,#4F85F2);
 }

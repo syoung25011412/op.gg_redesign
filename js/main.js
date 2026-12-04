@@ -609,7 +609,13 @@
   function onScroll() {
     const doc = document.documentElement;
     const max = doc.scrollHeight - doc.clientHeight;
-    if (progress) progress.style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0) + '%';
+    const prog = max > 0 ? doc.scrollTop / max : 0;
+    if (progress) progress.style.width = (prog * 100) + '%';
+
+    /* 아래로 갈수록 바탕이 기준색(--blue)으로 밝아집니다.
+       처음 구간을 조금 더 오래 어둡게 두려고 1.25 제곱을 씁니다.
+       색이 바뀔 뿐 움직임이 아니라서 동작 줄이기에서도 그대로 둡니다. */
+    doc.style.setProperty('--bg-lift', Math.pow(prog, 1.25).toFixed(4));
 
     const line = doc.clientHeight * 0.35;
     let active = sections[0];
@@ -770,6 +776,9 @@
       }
       el.style.setProperty('--f', f.toFixed(3));
       el.style.setProperty('--s', sc.toFixed(3));
+      /* 초점이 온 줄에만 표시를 답니다. 그 줄의 아이콘만 움직입니다. */
+      if (hasFocus && i === best) el.setAttribute('data-on', '');
+      else el.removeAttribute('data-on');
     });
   }
 
@@ -797,21 +806,32 @@
 
     const HOT = 'a,button,[role="button"],summary,label,select,input[type="radio"],input[type="checkbox"]';
     const TEXT = 'input:not([type="radio"]):not([type="checkbox"]):not([type="button"]):not([type="submit"]),textarea,[contenteditable="true"]';
+    const HELP = 'abbr[title],[data-help]';
+    const OFF = '[disabled],[aria-disabled="true"]';
 
     const flag = (name, on) => {
       if (on) cursorEl.setAttribute(name, '');
       else cursorEl.removeAttribute(name);
     };
 
+    /* 어떤 그림을 쓸지 고릅니다. 못 누르는 것이 가장 앞섭니다 —
+       눌릴 것처럼 보이는 편이 더 나쁜 오해이기 때문입니다. */
+    const pick = el => {
+      if (!el || !el.closest) return '';
+      if (el.closest(OFF)) return 'off';
+      if (el.closest(HELP)) return 'help';
+      if (el.closest(HOT)) return 'link';
+      return '';
+    };
+
     document.addEventListener('pointermove', ev => {
       if (ev.pointerType && ev.pointerType !== 'mouse') return;
       px = ev.clientX; py = ev.clientY;
       flag('data-out', false);
-      const t = ev.target;
-      if (t && t.closest) {
-        flag('data-text', !!t.closest(TEXT));
-        flag('data-hot', !!t.closest(HOT));
-      }
+      flag('data-text', !!(ev.target && ev.target.closest && ev.target.closest(TEXT)));
+      const ic = pick(ev.target);
+      if (ic) cursorEl.setAttribute('data-ic', ic);
+      else cursorEl.removeAttribute('data-ic');
       queueCursor();
     }, { passive: true });
 
