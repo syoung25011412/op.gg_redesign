@@ -18,7 +18,12 @@
   try { seen = sessionStorage.getItem(KEY) === "1"; } catch (_) {}
   const deepLink = location.hash && location.hash !== "#intro";
   const slowMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.__intro = { key: KEY, show: !seen && !deepLink && !slowMotion };
+  /* 인트로는 한 탭에서 한 번만 나옵니다(sessionStorage). 다시 와 준 사람에게
+     같은 연출을 또 보여주지 않으려는 것입니다. 그래서 새로고침으로는 안 나옵니다.
+     발표·검토 때 다시 보려면 주소 끝에 ?intro=1 을 붙이세요. 새 탭이나 시크릿 창도 됩니다.
+     동작 줄이기만은 이 강제 재생보다 앞섭니다 — 설정은 취향이 아니라 필요이기 때문입니다. */
+  const replay = /[?&]intro=1(?:&|$)/.test(location.search);
+  window.__intro = { key: KEY, show: !slowMotion && (replay || (!seen && !deepLink)) };
   if (window.__intro.show) {
     d.dataset.intro = "active";
     window.__intro.watchdog = setTimeout(() => {
@@ -32,7 +37,7 @@
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/style.css?v=20261208a">
 </head>
 <body>
 
@@ -538,9 +543,9 @@
   </div>
 </footer>
 
-<script src="./js/main.js" defer></script>
-<script src="./js/hero.js" defer></script>
-<script src="./js/cursor.js" defer></script>
+<script src="./js/main.js?v=20261208a" defer></script>
+<script src="./js/hero.js?v=20261208a" defer></script>
+<script src="./js/cursor.js?v=20261208a" defer></script>
 <!-- 마우스 포인터. 장식이라 aria 에서 숨깁니다.
      JS 가 <html data-cursor="on"> 을 붙여야 보이고, 마우스가 있는 기기에서만 켜집니다. -->
 <div class="cursor" data-cursor-el aria-hidden="true"></div>
