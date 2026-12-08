@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WINTER BLUE — 이번 겨울, 첫 판을 포로와 함께</title>
-<meta name="description" content="OP.GG FIRST PLAY 의 겨울 시즌 캠페인 페이지. 겨울 챔피언을 만나고, 포로의 선물 상자를 열고, 겨울 기록을 돌아보세요. 학생 제작 비공식 가상 캠페인.">
+<meta name="description" content="OP.GG FIRST PLAY 의 겨울 시즌 캠페인 페이지. 겨울 챔피언을 만나고, 포로의 선물 상자를 열고, 네 문항으로 내 챔피언 유형을 찾아보세요. 학생 제작 비공식 가상 캠페인.">
 <meta name="author" content="시각디자인학과 2601110267 조서영">
 <meta name="theme-color" content="#071A3A">
 <script>document.documentElement.classList.add("js");</script>
@@ -29,7 +29,7 @@
     <a href="#open" data-nav aria-current="true"><b>01</b><span>겨울이 왔어요<small>캠페인 소개</small></span></a>
     <a href="#champions" data-nav><b>02</b><span>겨울 챔피언<small>눈과 얼음의 챔피언</small></span></a>
     <a href="#gift" data-nav><b>03</b><span>포로의 선물 상자<small>오늘의 추천 한 가지</small></span></a>
-    <a href="#record" data-nav><b>04</b><span>겨울 기록<small>예시 전적 돌아보기</small></span></a>
+    <a href="#quiz" data-nav><b>04</b><span>내 챔피언 찾기<small>네 문항 유형 검사</small></span></a>
     <a href="#back" data-nav><b>05</b><span>체험으로 돌아가기<small>본 페이지로</small></span></a>
   </nav>
 
@@ -58,12 +58,12 @@
     <div class="hero-copy" data-reveal>
       <p class="badge">WINTER BLUE · 가상 시즌 캠페인</p>
       <h1 id="open-title">이번 겨울,<br><em>첫 판</em>을 포로와 함께.</h1>
-      <p class="lead">눈 내리는 칼바람 나락에서 시작하는 겨울 캠페인이에요.<br>계정 없이 둘러보고, 마음에 드는 챔피언을 만나 보세요.</p>
+      <p class="lead">눈 내리는 칼바람 나락에서 시작하는 겨울 캠페인이에요.<br>선물 상자를 열고, 네 가지만 고르면 내 챔피언이 나와요.</p>
 
       <div class="route">
         <span><b>01</b>겨울 챔피언</span>
         <span><b>02</b>포로의 선물</span>
-        <span><b>03</b>겨울 기록</span>
+        <span><b>03</b>내 챔피언 찾기</span>
       </div>
 
       <div class="actions">
@@ -149,33 +149,127 @@
   </div>
 </section>
 
-<!-- ===== 04 겨울 기록 ===== -->
-<section id="record" class="section" aria-labelledby="record-title">
+<!-- ===== 04 내 챔피언 찾기 (유형 검사) ===== -->
+<!-- 네 문항 × 두 갈래 = 16 유형. 각 문항이 축 하나를 정합니다.
+     A/G 앞장서기·뒤받치기 · B/D 한 방·꾸준히 · S/T 혼자·함께 · P/I 계획·즉흥
+     JS 가 꺼져 있으면 네 문항이 한꺼번에 보이고, 아래 '16가지 전부 보기'로 내용은 그대로 읽힙니다. -->
+<section id="quiz" class="section" aria-labelledby="quiz-title">
   <div class="inner">
     <div class="section-head" data-reveal>
-      <p class="badge">WINTER RECAP</p>
-      <h2 id="record-title">이번 겨울,<br>내 플레이는 어땠을까요?</h2>
-      <p class="lead">아래는 설명을 위한 예시 기록이에요. 실제 전적은 본 페이지 마지막에서 검색할 수 있어요.</p>
+      <p class="badge">CHAMPION TYPE</p>
+      <h2 id="quiz-title">네 가지만 고르면,<br><em>내 챔피언</em>이 나와요.</h2>
+      <p class="lead">정답은 없어요. 지금 끌리는 쪽을 고르면 됩니다.<br>네 번 고르면 열여섯 유형 중 하나가 나와요.</p>
     </div>
 
-    <div class="recap-card" data-reveal data-reveal-delay="1">
-      <div class="recap-head">
-        <div>
-          <strong>SAMPLE#KR1</strong>
-          <span>겨울 기간 32게임 · 개인/2인 랭크 · 고정 예시</span>
+    <div class="quiz" data-quiz data-reveal data-reveal-delay="1">
+
+      <ol class="quiz-dots" data-quiz-dots aria-hidden="true">
+        <li class="is-on"></li><li></li><li></li><li></li>
+      </ol>
+
+      <form class="quiz-form" data-quiz-form>
+        <fieldset class="quiz-q is-on" data-quiz-q>
+          <legend><span class="quiz-no">Q1</span>한타가 열릴 것 같아요. 나는?</legend>
+          <div class="quiz-opts">
+            <label class="quiz-opt">
+              <input type="radio" name="q1" value="A">
+              <span class="quiz-ic" aria-hidden="true">⚔</span>
+              <b>먼저 뛰어들어 싸움을 연다</b>
+              <small>내가 들어가야 시작되는 느낌이 좋아요</small>
+            </label>
+            <label class="quiz-opt">
+              <input type="radio" name="q1" value="G">
+              <span class="quiz-ic" aria-hidden="true">🛡</span>
+              <b>뒤에서 보고 받쳐 준다</b>
+              <small>들어갈 때를 고르는 쪽이 편해요</small>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="quiz-q" data-quiz-q>
+          <legend><span class="quiz-no">Q2</span>상대를 잡을 때 더 끌리는 쪽은?</legend>
+          <div class="quiz-opts">
+            <label class="quiz-opt">
+              <input type="radio" name="q2" value="B">
+              <span class="quiz-ic" aria-hidden="true">✹</span>
+              <b>한 번에 몰아쳐서 끝낸다</b>
+              <small>짧고 굵게, 순식간에 녹이는 맛</small>
+            </label>
+            <label class="quiz-opt">
+              <input type="radio" name="q2" value="D">
+              <span class="quiz-ic" aria-hidden="true">⟳</span>
+              <b>조금씩 깎으며 오래 버틴다</b>
+              <small>끈질기게 붙어 있는 쪽이 좋아요</small>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="quiz-q" data-quiz-q>
+          <legend><span class="quiz-no">Q3</span>게임이 잘 안 풀려요. 나는?</legend>
+          <div class="quiz-opts">
+            <label class="quiz-opt">
+              <input type="radio" name="q3" value="S">
+              <span class="quiz-ic" aria-hidden="true">★</span>
+              <b>내가 캐리해서 뒤집는다</b>
+              <small>내 손으로 풀어내는 게 제일 재밌어요</small>
+            </label>
+            <label class="quiz-opt">
+              <input type="radio" name="q3" value="T">
+              <span class="quiz-ic" aria-hidden="true">◎</span>
+              <b>팀을 모아서 같이 푼다</b>
+              <small>같이 움직일 때 더 잘 풀려요</small>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="quiz-q" data-quiz-q>
+          <legend><span class="quiz-no">Q4</span>새 챔피언을 처음 할 때 나는?</legend>
+          <div class="quiz-opts">
+            <label class="quiz-opt">
+              <input type="radio" name="q4" value="P">
+              <span class="quiz-ic" aria-hidden="true">▤</span>
+              <b>미리 찾아보고 계획을 세운다</b>
+              <small>스킬과 템 순서를 알고 들어가요</small>
+            </label>
+            <label class="quiz-opt">
+              <input type="radio" name="q4" value="I">
+              <span class="quiz-ic" aria-hidden="true">✦</span>
+              <b>일단 해 보면서 익힌다</b>
+              <small>몸으로 부딪히며 배우는 쪽이에요</small>
+            </label>
+          </div>
+        </fieldset>
+      </form>
+
+      <p class="quiz-hint" data-quiz-hint>한 번에 한 문항씩 나와요. 고르면 다음으로 넘어갑니다.</p>
+
+      <!-- 결과 -->
+      <div class="quiz-result" data-quiz-result role="status" aria-live="polite" hidden>
+        <div class="qr-art">
+          <img data-qr-img src="" alt="" loading="lazy" decoding="async">
+          <span class="qr-fallback" aria-hidden="true">❄</span>
         </div>
-        <span class="chip">예시 데이터</span>
+        <div class="qr-body">
+          <p class="chip">당신의 유형 · <b data-qr-code>————</b></p>
+          <h3 data-qr-type></h3>
+          <strong data-qr-champ></strong>
+          <p class="qr-desc" data-qr-desc></p>
+          <ul class="qr-axes" data-qr-axes></ul>
+          <div class="actions">
+            <button type="button" class="btn btn-line" data-qr-again>다시 해보기</button>
+            <a class="btn btn-primary" href="./index.html#champion">챔피언 더 둘러보기</a>
+          </div>
+        </div>
       </div>
 
-      <ul class="stat-grid">
-        <li><b>32</b><span>겨울 동안 플레이한 게임</span></li>
-        <li><b>59%</b><span>겨울 승률 · 19승 13패</span></li>
-        <li><b>아리</b><span>가장 많이 한 챔피언</span></li>
-      </ul>
-
-      <div class="stat-bars" aria-hidden="true" data-bars="32" data-bars-on="19"></div>
-      <p class="stat-note">32칸 중 파란 칸이 이긴 경기예요. 게임 수를 함께 보면 승률의 의미가 분명해집니다.</p>
     </div>
+
+    <details class="quiz-all">
+      <summary>열여섯 가지 유형 전부 보기</summary>
+      <ul class="quiz-all-list" data-quiz-all></ul>
+    </details>
+
+    <p class="note">소개를 위한 예시입니다. 실제 성향 진단이나 공식 추천 결과가 아니며, 현재 패치 기준 공략도 아닙니다.</p>
   </div>
 </section>
 
