@@ -227,11 +227,89 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
 .hero-copy h1{margin-bottom:4px}
 
-.preview{
-  background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);
-  box-shadow:var(--shadow-md);overflow:hidden;
+/* ── 입체 카드 ──────────────────────────────────────────────
+   .tilt         원근만 담당. 여기 perspective 가 없으면 전부 평면이 됩니다.
+   .tilt-inner   회전 담당. JS 가 --tilt-rx/ry(마우스)와 --enter(스크롤)를 넣습니다.
+   data-z        카드 안 줄들이 앞으로 떠 있는 거리. 기울일 때 줄마다 다르게 밀립니다.
+   JS 가 없으면 --enter 는 1, --tilt-* 는 0 — 정면을 본 평범한 카드로 남습니다. */
+.tilt{perspective:820px;perspective-origin:50% 42%;--enter:var(--p,1)}
+.tilt-inner{
+  position:relative;transform-style:preserve-3d;
+  transform:
+    translateZ(calc((1 - var(--enter,1)) * -150px))
+    rotateX(calc(var(--tilt-rx,0deg) + (1 - var(--enter,1)) * 11deg))
+    rotateY(calc(var(--tilt-ry,0deg) + (1 - var(--enter,1)) * -22deg));
 }
-.preview-bar{display:flex;gap:7px;padding:16px 20px;border-bottom:1px solid var(--line);background:#F7FAFF}
+/* 마우스를 뗐을 때만 부드럽게 제자리로. 움직이는 동안은 JS 가 매 프레임 값을 주므로
+   전환을 걸면 한 박자 늦게 따라옵니다. */
+.tilt-inner[data-settle]{transition:transform 620ms var(--ease)}
+
+/* 카드가 떠 있다는 걸 알려 주는 바닥 그림자. 기울기와 반대로 밀려납니다. */
+.tilt-shadow{
+  position:absolute;left:6%;right:6%;bottom:-34px;height:64px;
+  border-radius:50%;background:rgb(13 32 66 / .34);filter:blur(24px);
+  transform:translateZ(-60px) translate3d(calc(var(--tilt-ry,0deg) * -1.1),0,0);
+  opacity:calc(var(--enter,1) * .9);pointer-events:none;
+}
+
+.preview{
+  position:relative;transform-style:preserve-3d;
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);
+  box-shadow:var(--shadow-md);
+}
+/* 겉면 음영. 흰 카드 위에서는 '더 밝게'가 보이지 않으므로,
+   빛을 등진 쪽을 아주 옅게 어둡게 해서 면이 꺾인 걸 알립니다. */
+.preview::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,
+    rgb(18 38 72 / .10) 0%,
+    rgb(18 38 72 / 0) 42%,
+    rgb(18 38 72 / 0) 58%,
+    rgb(18 38 72 / .10) 100%);
+  background-size:300% 100%;
+  background-position:calc(50% - var(--glare,0) * 1.1%) 0;
+  opacity:var(--enter,1);mix-blend-mode:multiply;
+}
+/* 홀로그램 포일. WebGL 이 되면 셰이더가 여기에 그립니다.
+   안 되면 아래 .is-flat 그라데이션으로 내려갑니다(js/main.js 가 붙입니다). */
+.preview-foil{
+  position:absolute;inset:0;width:100%;height:100%;
+  border-radius:inherit;pointer-events:none;
+  opacity:0;transition:opacity 500ms var(--ease);
+  mix-blend-mode:multiply;   /* 흰 바탕에서 보이려면 밝히는 게 아니라 물들여야 합니다 */
+}
+.preview-foil.is-on{opacity:calc(var(--enter,1) * .85)}
+/* WebGL 이 없을 때. 띠 하나만 지나가게 해서 셰이더와 인상을 맞춥니다. */
+.preview-foil.is-flat{
+  background:linear-gradient(112deg,
+    rgb(255 255 255 / 0) 34%,
+    rgb(150 210 255 / .5) 44%,
+    rgb(214 186 255 / .5) 50%,
+    rgb(255 206 170 / .5) 56%,
+    rgb(255 255 255 / 0) 66%);
+  background-size:300% 100%;
+  background-position:calc(50% + var(--glare,0) * 1.4%) 0;
+}
+/* 카드 안쪽 줄을 앞으로 띄웁니다. data-z 값은 JS 가 --z 로 옮겨 줍니다. */
+.preview [data-z]{transform:translateZ(calc(var(--z,0) * var(--enter,1) * 1px))}
+.preview-body{transform-style:preserve-3d}
+
+/* 카드보다 더 앞에 떠 있는 배지 */
+.tilt-badge{
+  position:absolute;right:-18px;top:-20px;z-index:2;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 15px 9px 9px;border-radius:999px;
+  background:var(--blue);color:#fff;font-size:13px;font-weight:700;
+  box-shadow:0 12px 30px rgb(83 131 232 / .42);
+  transform:translateZ(calc(var(--z,0) * var(--enter,1) * 1px));
+  opacity:var(--enter,1);
+}
+.tilt-badge b{
+  display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  background:rgb(255 255 255 / .22);font-size:12px;font-weight:800;
+}
+
+.preview-bar{display:flex;gap:7px;padding:16px 20px;border-bottom:1px solid var(--line);background:#F7FAFF;border-radius:calc(var(--r-xl) - 1px) calc(var(--r-xl) - 1px) 0 0}
 .preview-bar i{width:9px;height:9px;border-radius:50%;background:var(--line-strong)}
 .preview-body{padding:30px}
 .preview-id{font-size:19px;font-weight:800}
@@ -242,8 +320,13 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 .preview-stat span{font-size:13px;color:var(--ink-3);line-height:1.6;padding-bottom:6px}
 .preview-stat b{color:var(--ink);font-size:15px}
 .preview-bars{display:flex;gap:3px;margin-top:24px}
-.preview-bars i{flex:1;height:26px;border-radius:3px;background:#E3EAF7}
-.preview-bars i.on{background:var(--blue)}
+.preview-bars i{position:relative;flex:1;height:26px;border-radius:3px;background:#E3EAF7}
+/* 이긴 칸은 --lit 이 자기 순번을 지날 때 켜집니다.
+   --lit 의 기본값이 20(전부)이라 JS 가 없으면 처음부터 다 켜져 있습니다. */
+.preview-bars i.on::after{
+  content:"";position:absolute;inset:0;border-radius:3px;background:var(--blue);
+  opacity:clamp(0, calc(var(--lit,20) - var(--i,0)), 1);
+}
 .preview-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 
 .route-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:76px}
@@ -257,9 +340,22 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 .route-cards strong{display:block;font-size:18px;font-weight:700}
 .route-cards span{display:block;font-size:14px;color:var(--ink-3);margin-top:5px}
 
-.scroll-hint{text-align:center;margin-top:56px;font-size:13px;color:var(--ink-3)}
-.scroll-hint span{display:inline-block;margin-left:6px;animation:nudge 1.9s var(--ease) infinite}
-@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.scroll-hint{
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  text-align:center;margin-top:56px;font-size:13px;color:var(--ink-3);
+}
+.scroll-cue{display:block;width:1.5px;height:40px;overflow:hidden;border-radius:2px;background:rgb(83 131 232 / .18)}
+.scroll-cue i{
+  display:block;width:100%;height:100%;
+  background:linear-gradient(to bottom,rgb(83 131 232 / 0),var(--blue));
+  animation:scrollCue 1.9s var(--ease) infinite;
+}
+@keyframes scrollCue{
+  0%   {transform:translateY(-100%)}
+  60%  {transform:translateY(100%)}
+  100% {transform:translateY(100%)}
+}
+@media (prefers-reduced-motion:reduce){ .scroll-cue i{animation:none;transform:none} }
 
 /* ---------- 8. 02 취향 선택 ---------- */
 .choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -856,8 +952,38 @@ html[data-scrub="on"] [data-scrub-stage]{height:240vh;padding:0 0 var(--card-gap
 html[data-scrub="on"] .hero-stage{
   position:sticky;top:0;min-height:100vh;
   display:flex;align-items:center;
-  padding:84px 0 96px;
+  padding:92px 0 56px;
   overflow:hidden;   /* 아래 빛무리가 가로로 비어져 나가지 않도록 */
+}
+/* 무대는 화면 높이에 갇혀 있습니다(sticky + min-height:100vh).
+   내용이 그보다 커지면 넘친 만큼이 위로 밀려 제목과 배지가 헤더에 잘렸습니다.
+   그래서 스크럽 구간에서는 안쪽 높이를 줄이고, 유도 문구는 아예 자리를 비웁니다. */
+html[data-scrub="on"] .route-cards{margin-top:46px}
+/* 유도 문구는 18% 지점에서 사라지는데도 자리는 계속 차지하고 있었습니다.
+   띄워 놓으면 그 높이가 통째로 비어, 짧은 화면에서 잘림이 크게 줄어듭니다. */
+html[data-scrub="on"] .hero-stage .inner{position:relative}
+html[data-scrub="on"] .scroll-hint{
+  position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
+  margin:0;white-space:nowrap;
+}
+/* 세로로 짧은 화면(노트북 대부분)에서 한 번 더 조입니다. */
+@media (max-height:980px){
+  html[data-scrub="on"] .hero-stage{padding:84px 0 36px}
+  html[data-scrub="on"] .hero-grid{gap:48px}
+  html[data-scrub="on"] .hero-copy h1{font-size:clamp(34px,3.2vw,46px)}
+  html[data-scrub="on"] .route-cards{margin-top:30px;gap:14px}
+  html[data-scrub="on"] .route-cards a{padding:18px 20px}
+  html[data-scrub="on"] .route-cards strong{font-size:16px}
+}
+@media (max-height:840px){
+  html[data-scrub="on"] .hero-stage{padding:80px 0 28px}
+  html[data-scrub="on"] .hero-grid{gap:36px}
+  html[data-scrub="on"] .hero-copy h1{font-size:clamp(30px,2.7vw,38px)}
+  html[data-scrub="on"] .hero-copy .lead{font-size:16px}
+  html[data-scrub="on"] .preview-body{padding:22px}
+  html[data-scrub="on"] .preview-stat strong{font-size:48px}
+  html[data-scrub="on"] .route-cards{margin-top:22px}
+  html[data-scrub="on"] .route-cards span{display:none}
 }
 /* 스크럽 초반에는 오른쪽이 비어 보입니다. 레퍼런스는 그 자리를 늘 움직이는 배경이 채웁니다.
    어둡게 가지 않고, 디자인 시스템의 파랑만 아주 옅게 깔아 천천히 흐르게 합니다.
@@ -925,6 +1051,16 @@ html[data-scrub="on"] .theme-figure img{
   html[data-scrub="on"] [data-scrub-stage] [data-scrub-grow]{opacity:1;transform:none}
   html[data-scrub="on"] [data-metric-viz]{clip-path:none}
   html[data-scrub="on"] .theme-figure img{transform:none}
+}
+/* 입체 카드를 평면으로 되돌리는 조건.
+   좁은 화면에서는 기울인 카드가 화면 밖으로 나가고, 동작 줄이기에서는 아예 쓰지 않습니다. */
+@media (max-width:899px), (prefers-reduced-motion:reduce){
+  .tilt{perspective:none}
+  .tilt-inner{transform:none}
+  .tilt-shadow{display:none}
+  .preview [data-z],.tilt-badge{transform:none}
+  .preview::after,.preview-foil{display:none}
+  .tilt-badge{right:-6px;top:-14px}
 }
 @media (prefers-reduced-motion:reduce){
   html[data-scrub="on"] [data-scrub-stage]{height:auto;padding:84px 0 96px}

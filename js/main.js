@@ -529,6 +529,8 @@
   const scrubStage = $('[data-scrub-stage]');
   const scrubParts = $$('[data-scrub-in],[data-scrub-out]');
   const metricViz  = $('[data-metric-viz]');
+  const heroCount  = $('[data-hero-count]');
+  const heroBars   = $('[data-hero-bars]');
   const metricValue = $('[data-metric-value]');
   const themeImg   = $('[data-theme-img]');
   const seasonSec  = $('#season');
@@ -552,6 +554,9 @@
     root.removeAttribute('data-scrub');
     scrubParts.forEach(el => el.style.removeProperty('--p'));
     if (metricViz)  metricViz.style.removeProperty('--p');
+    /* 히어로 숫자와 막대는 CSS 기본값이 '다 찬 상태'입니다. 값을 거둬 가면 알아서 완성됩니다. */
+    if (heroBars)   heroBars.style.removeProperty('--lit');
+    if (heroCount)  heroCount.firstChild.nodeValue = '60';
     if (themeImg)   themeImg.style.removeProperty('--par');
     if (settle && metricValue) metricValue.textContent = METRICS[state.metric].value;
   }
@@ -573,6 +578,13 @@
         const p = easeOut(sub(t, parseFloat(win[0]), parseFloat(win[1])));
         el.style.setProperty('--p', (out ? 1 - p : p).toFixed(3));
       });
+
+      /* 카드가 정면으로 펴지는 동안 승률이 0 에서 60 까지 차오르고,
+         20 칸 중 이긴 12 칸이 한 칸씩 켜집니다. 카드가 다 펴지기 조금 전에 끝나야
+         '다 펴진 카드'가 결과를 들고 있는 것처럼 보입니다. */
+      const hp = easeOut(sub(t, 0.32, 0.66));
+      if (heroCount) heroCount.firstChild.nodeValue = String(Math.round(60 * hp));
+      if (heroBars)  heroBars.style.setProperty('--lit', (hp * 12).toFixed(2));
     }
 
     /* 04 — 막대가 왼쪽에서 자라고 숫자가 같은 속도로 차오릅니다.

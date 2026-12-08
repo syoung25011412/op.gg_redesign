@@ -141,25 +141,39 @@
         <p class="note" data-scrub-in="0.24,0.44">로그인 없이 준비된 예시로 체험할 수 있어요.</p>
       </div>
 
-      <!-- 서비스 대표 비주얼: 실제 이미지가 준비되면 .preview 블록을 <img>로 교체하세요. -->
+      <!-- 서비스 대표 비주얼 — 입체 카드.
+           .tilt 가 원근(perspective)을, .tilt-inner 가 회전을 맡습니다.
+           카드 안쪽 줄들은 data-z 만큼 앞으로 떠 있어서, 기울일 때 서로 다른 속도로 밀립니다.
+           JS 가 꺼져 있으면 --enter 와 --tilt-* 가 기본값(정면·0도)이라 평범한 카드로 보입니다. -->
       <div class="hero-visual" data-reveal data-reveal-delay="1" data-scrub-in="0.30,0.60" data-scrub-grow>
-        <div class="preview" role="img" aria-label="OP.GG 전적 요약 화면 예시. 승률 60퍼센트, 최근 20게임.">
-          <div class="preview-bar"><i></i><i></i><i></i></div>
-          <div class="preview-body">
-            <p class="preview-id">SAMPLE#KR1</p>
-            <p class="preview-sub">최근 20게임 · 개인/2인 랭크</p>
-            <div class="preview-stat">
-              <strong>60<small>%</small></strong>
-              <span>승률<br><b>12승 8패</b></span>
+        <div class="tilt" data-tilt>
+          <div class="tilt-inner" data-tilt-inner>
+            <span class="tilt-shadow" aria-hidden="true"></span>
+
+            <div class="preview" role="img" aria-label="OP.GG 전적 요약 화면 예시. 승률 60퍼센트, 최근 20게임.">
+              <!-- 홀로그램 포일. WebGL 이 되면 셰이더가, 안 되면 CSS 그라데이션이 그립니다. -->
+              <canvas class="preview-foil" data-foil aria-hidden="true"></canvas>
+              <div class="preview-bar" data-z="12"><i></i><i></i><i></i></div>
+              <div class="preview-body">
+                <p class="preview-id" data-z="26">SAMPLE#KR1</p>
+                <p class="preview-sub" data-z="22">최근 20게임 · 개인/2인 랭크</p>
+                <div class="preview-stat" data-z="44">
+                  <strong data-hero-count>60<small>%</small></strong>
+                  <span>승률<br><b>12승 8패</b></span>
+                </div>
+                <div class="preview-bars" data-z="32" data-hero-bars aria-hidden="true">
+                  <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+                  <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+                  <i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <div class="preview-chips" data-z="54">
+                  <span class="chip">기동성</span><span class="chip">아리</span><span class="chip">KDA 4.0</span>
+                </div>
+              </div>
             </div>
-            <div class="preview-bars" aria-hidden="true">
-              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
-              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
-              <i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            </div>
-            <div class="preview-chips">
-              <span class="chip">기동성</span><span class="chip">아리</span><span class="chip">KDA 4.0</span>
-            </div>
+
+            <!-- 카드보다 더 앞에 떠 있는 배지. 기울일 때 가장 많이 움직여 깊이를 알려 줍니다. -->
+            <span class="tilt-badge" data-z="92" aria-hidden="true"><b>S</b>최근 폼 상승</span>
           </div>
         </div>
         <p class="caption">예시 화면 · 실시간 데이터가 아닙니다</p>
@@ -173,7 +187,11 @@
       <li data-scrub-in="0.70,0.92"><a href="#guide" data-nav><b>03</b><strong>가이드 체험하기</strong><span>궁금한 점 해결하기</span></a></li>
     </ul>
 
-    <p class="scroll-hint" aria-hidden="true" data-scrub-out="0.02,0.18">스크롤해서 천천히 둘러보세요 <span>↓</span></p>
+    <!-- 스크롤 유도. 글자 아래로 빛이 흘러내리는 선을 둬서 본문 글씨와 구분합니다. -->
+    <p class="scroll-hint" aria-hidden="true" data-scrub-out="0.02,0.18">
+      스크롤해서 천천히 둘러보세요
+      <span class="scroll-cue"><i></i></span>
+    </p>
   </div>
   </div>
 </section>
@@ -521,6 +539,7 @@
 </footer>
 
 <script src="./js/main.js" defer></script>
+<script src="./js/hero.js" defer></script>
 <script src="./js/cursor.js" defer></script>
 <!-- 마우스 포인터. 장식이라 aria 에서 숨깁니다.
      JS 가 <html data-cursor="on"> 을 붙여야 보이고, 마우스가 있는 기기에서만 켜집니다. -->
