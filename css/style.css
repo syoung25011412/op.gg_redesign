@@ -380,6 +380,18 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 .q-item:hover{border-color:var(--line-strong);background:#F7FAFF}
 .q-item[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
 
+/* 질문을 하나도 누르지 않은 채 06 에 들어왔을 때만, 한 번씩 훑고 지나가는 신호.
+   누르는 순간 JS 가 .is-hint 를 떼어 멈춥니다. */
+.q-list.is-hint .q-item{animation:q-hint 2.4s var(--ease) 2}
+.q-list.is-hint .q-item:nth-child(2){animation-delay:.18s}
+.q-list.is-hint .q-item:nth-child(3){animation-delay:.36s}
+@keyframes q-hint{
+  0%,62%,100%{border-color:var(--line);background:#fff;transform:none}
+  12%{border-color:var(--blue);background:var(--blue-tint);transform:translateX(5px)}
+  34%{border-color:var(--blue);background:var(--blue-tint);transform:none}
+}
+@media (prefers-reduced-motion:reduce){ .q-list.is-hint .q-item{animation:none} }
+
 .chat-card{
   background:var(--bg-soft);border-radius:var(--r-xl);padding:30px;
 }
@@ -441,10 +453,13 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 /* ---------- 13. 07 요약 ---------- */
 .recap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .recap-card{
+  position:relative;display:flex;flex-direction:column;
   padding:28px;border-radius:var(--r-lg);background:#fff;
   border:1px solid var(--line);
-  transition:border-color var(--t-open) var(--ease),background var(--t-open) var(--ease);
+  transition:border-color var(--t-open) var(--ease),background var(--t-open) var(--ease),
+             transform var(--t-open) var(--ease),box-shadow var(--t-open) var(--ease);
 }
+.recap-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(15,35,63,.1)}
 .recap-card.is-done{border-color:var(--blue);background:#F7FAFF}
 .recap-label{font-size:12px;color:var(--ink-3)}
 .recap-card strong{display:block;font-size:17px;font-weight:700;margin-top:8px}
@@ -457,6 +472,19 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 }
 .recap-card.is-done .recap-value{font-size:24px;font-weight:800;color:var(--blue)}
 .recap-desc{display:block;font-size:13px;color:var(--ink-3);margin-top:18px}
+
+/* 카드 안의 이동 링크. ::after 가 카드 전체를 덮어 어디를 눌러도 같은 곳으로 갑니다.
+   글자는 아래에 남겨 두어, 어디로 가는지 읽히게 합니다. */
+.recap-go{
+  margin-top:auto;padding-top:18px;
+  font-size:13px;font-weight:700;color:var(--blue);text-decoration:none;
+  display:inline-flex;align-items:center;gap:4px;
+}
+.recap-go span{transition:transform var(--t-tap) var(--ease)}
+.recap-card:hover .recap-go span{transform:translateX(3px)}
+.recap-go::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.recap-go:focus-visible::after{outline:3px solid var(--blue);outline-offset:3px}
+.recap-card.is-done .recap-go{color:var(--ink-3)}
 .recap-line{font-size:22px;font-weight:700;margin-top:44px}
 
 /* ---------- 14. 08 전환 ---------- */

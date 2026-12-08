@@ -235,6 +235,10 @@
       setChampArt(c);
       $('[data-champ-label]').textContent = c.label;
       $('[data-champ-pref]').textContent = c.pref;
+      /* 02 에서 아직 고르지 않았으면 이 칩은 '추천 예시'입니다.
+         고르지도 않은 것을 '선택한 취향'이라고 쓰면 02 의 안내문과 어긋납니다. */
+      const prefLabel = $('[data-champ-pref-label]');
+      if (prefLabel) prefLabel.textContent = state.preference ? '선택한 취향' : '추천 예시';
       $('[data-champ-title]').innerHTML = c.title;
       $('[data-champ-lead]').innerHTML = c.lead;
     });
@@ -359,8 +363,25 @@
     link.setAttribute('href', q.href);
   }
 
+  /* 06 은 질문을 누르기 전까지 오른쪽이 비어 있습니다. 그 빈칸이 설계된 자리라는 걸
+     보여주려고, 섹션에 처음 들어왔을 때만 질문 버튼에 짧은 신호를 줍니다.
+     답을 미리 열어두지 않는 이유는 08 요약이 '실제로 누른 것'만 세기 때문입니다 —
+     열어두면 아무것도 안 한 사람에게도 완료 표시가 켜집니다. */
+  const qList = $('.q-list');
+  if (qList && !reduceMotion && 'IntersectionObserver' in window) {
+    const io3 = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        qList.classList.add('is-hint');
+        obs.disconnect();
+      });
+    }, { threshold: 0.6 });
+    io3.observe(qList);
+  }
+
   qBtns.forEach(btn => {
     btn.addEventListener('click', () => {
+      if (qList) qList.classList.remove('is-hint');
       state.question = btn.dataset.question;
       qBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
       renderAnswer(state.question);
@@ -416,6 +437,13 @@
       const el = $('[data-recap-value]', card);
       el.textContent = v || '아직 둘러보지 않았어요';
       card.classList.toggle('is-done', Boolean(v));
+
+      /* 아직 안 본 칸은 '가 보라'고, 이미 본 칸은 '다시 보라'고 말합니다. */
+      const go = $('[data-recap-go]', card);
+      if (go) {
+        const label = go.dataset.goLabel || (go.dataset.goLabel = go.firstChild.textContent.trim());
+        go.firstChild.textContent = (v ? '다시 보기' : label) + ' ';
+      }
     });
   }
 
@@ -435,10 +463,16 @@
         return;
       }
       /* 태그가 없으면 OP.GG 가 찾지 못하는 경우가 많습니다.
-         안내만 띄우고 새 탭을 그대로 열면 빈 페이지를 보게 되므로, 열지 않고 먼저 알려 줍니다. */
+         그렇다고 #KR1 을 몰래 붙여 바로 열면, 태그가 다른 계정은 없는 사람이 됩니다.
+         (라이엇 태그는 계정마다 다르고 KR1 이 기본값이 아닙니다.)
+         그래서 열지는 않고 칸에 #KR1 을 채운 뒤 태그만 골라 둡니다 — 맞으면 한 번 더 누르면 되고,
+         다르면 바로 덮어쓸 수 있습니다. */
       if (!raw.includes('#')) {
-        note.textContent = '태그까지 함께 넣어 주세요. 예: PLAY#KR1';
-        $('#summoner', form).focus();
+        const input = $('#summoner', form);
+        input.value = raw + '#KR1';
+        note.textContent = '태그를 #KR1 로 채워 뒀어요. 태그가 다르면 고친 뒤 다시 눌러 주세요.';
+        input.focus();
+        try { input.setSelectionRange(raw.length + 1, input.value.length); } catch (_) {}
         return;
       }
       const query = raw.replace('#', '-');

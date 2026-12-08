@@ -81,16 +81,18 @@
       <a href="#season" data-nav>이벤트</a>
     </nav>
 
-    <!-- 모바일 전용 섹션 이동. 데스크톱에서는 우측 인디케이터가 같은 역할을 합니다. -->
+    <!-- 모바일 전용 섹션 이동. 데스크톱에서는 우측 인디케이터가 같은 역할을 합니다.
+         이름은 우측 인디케이터와 같은 말을 씁니다. 같은 곳을 두 가지로 부르면
+         둘이 다른 곳인 줄 알게 됩니다. 01 도입은 왼쪽 위 로고가 이미 맡고 있어 뺐습니다. -->
     <nav class="jump-nav" aria-label="섹션 바로가기">
-      <a href="#preference" data-nav data-jump>취향</a>
-      <a href="#basics"     data-nav data-jump>기초</a>
+      <a href="#preference" data-nav data-jump>취향 선택</a>
+      <a href="#basics"     data-nav data-jump>롤 기초</a>
       <a href="#champion"   data-nav data-jump>챔피언</a>
-      <a href="#records"    data-nav data-jump>전적</a>
-      <a href="#guide"      data-nav data-jump>가이드</a>
-      <a href="#season"     data-nav data-jump>이벤트</a>
-      <a href="#recap"      data-nav data-jump>정리</a>
-      <a href="#start"      data-nav data-jump>검색</a>
+      <a href="#records"    data-nav data-jump>전적 해석</a>
+      <a href="#guide"      data-nav data-jump>AI 가이드</a>
+      <a href="#season"     data-nav data-jump>시즌 이벤트</a>
+      <a href="#recap"      data-nav data-jump>체험 요약</a>
+      <a href="#start"      data-nav data-jump>서비스 이동</a>
     </nav>
 
     <a class="btn btn-ghost btn-sm" href="https://op.gg/" target="_blank" rel="noopener">
@@ -268,7 +270,9 @@
       </figure>
 
       <div data-reveal data-reveal-delay="1">
-        <p class="chip chip-soft">선택한 취향: <b data-champ-pref>기동성</b></p>
+        <!-- 아직 아무것도 고르지 않았을 때 '선택한 취향'이라고 쓰면 거짓말이 됩니다.
+             고르기 전에는 '추천 예시', 고른 뒤에는 '선택한 취향'으로 바뀝니다. -->
+        <p class="chip chip-soft"><span data-champ-pref-label>추천 예시</span>: <b data-champ-pref>기동성</b></p>
         <h2 id="champion-title" data-champ-title>움직임으로<br>기회를 만드는 아리.</h2>
         <p class="lead" data-champ-lead>마법과 이동을 활용하는 챔피언을<br>쉬운 설명부터 만나보세요.</p>
 
@@ -443,23 +447,28 @@
     </div>
 
     <ul class="recap-grid" data-reveal data-reveal-delay="1">
+<!-- 카드 전체가 해당 섹션으로 가는 링크입니다. 아직 둘러보지 않은 칸이
+           그냥 회색으로 비어 있기만 하면 막다른 길처럼 보이기 때문입니다. -->
       <li class="recap-card" data-recap="pref">
         <span class="recap-label">체험한 항목</span>
         <strong>취향에서 챔피언 발견</strong>
         <p class="recap-value" data-recap-value>아직 둘러보지 않았어요</p>
         <span class="recap-desc">원하는 플레이를 기준으로 탐색해요.</span>
+        <a class="recap-go" href="#preference" data-nav data-recap-go>취향 고르러 가기 <span aria-hidden="true">→</span></a>
       </li>
       <li class="recap-card" data-recap="metric">
         <span class="recap-label">체험한 항목</span>
         <strong>숫자에서 의미 발견</strong>
         <p class="recap-value" data-recap-value>아직 둘러보지 않았어요</p>
         <span class="recap-desc">전적의 기준과 의미를 함께 읽어요.</span>
+        <a class="recap-go" href="#records" data-nav data-recap-go>전적 보러 가기 <span aria-hidden="true">→</span></a>
       </li>
       <li class="recap-card" data-recap="question">
         <span class="recap-label">체험한 항목</span>
         <strong>질문에서 시작점 발견</strong>
         <p class="recap-value" data-recap-value>아직 둘러보지 않았어요</p>
         <span class="recap-desc">모르는 내용은 쉬운 질문으로 시작해요.</span>
+        <a class="recap-go" href="#guide" data-nav data-recap-go>질문 골라보기 <span aria-hidden="true">→</span></a>
       </li>
     </ul>
 

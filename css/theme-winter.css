@@ -35,14 +35,17 @@
   --tile-2:linear-gradient(140deg,#1B3C78,#6FA6FF);
   --tile-3:linear-gradient(140deg,#102A58,#4F85F2);
 
-  /* 마우스 포인터 — Summoner 세트에서 골랐습니다. 기본 link(하늘빛 화살표) · 링크 loc(청록 배지) */
+  /* 마우스 포인터
+     기본 link(하늘빛 화살표) — Summoner 세트.
+     누를 수 있는 것 위에서는 snow(눈송이 배지) — 이 테마 전용으로 직접 그렸습니다.
+     이전에 쓰던 loc 은 베이지 화살표 + 청록 배지라 겨울 네이비 화면에서 색이 따로 놀았습니다. */
   --cur-normal:url("../img/cursor/link-32.png");
-  --cur-link:url("../img/cursor/loc-32.png");
+  --cur-link:url("../img/cursor/snow-32.png");
   --cur-text:url("../img/cursor/text-32.png");
   --cur-help:url("../img/cursor/help-32.png");
   --cur-off:url("../img/cursor/unavailable-32.png");
   --cur-normal-x2:url("../img/cursor/link-48.png");
-  --cur-link-x2:url("../img/cursor/loc-48.png");
+  --cur-link-x2:url("../img/cursor/snow-48.png");
   --cur-help-x2:url("../img/cursor/help-48.png");
   --cur-off-x2:url("../img/cursor/unavailable-48.png");
 }
