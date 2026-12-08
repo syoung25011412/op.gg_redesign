@@ -108,13 +108,26 @@
   };
   /* ----- 교체 지점 끝 ----- */
 
-  const DD   = 'https://ddragon.leagueoflegends.com/cdn/img/champion/loading/';
+  const DD_ROOT = 'https://ddragon.leagueoflegends.com';
+  const art = (key, num) => DD_ROOT + '/cdn/img/champion/loading/' + key + '_' + num + '.jpg';
+
+  /* 겨울 스킨을 앞으로 끌어올릴 때 찾는 말들. Winter Blue 페이지라서입니다. */
+  const WINTERY = ['눈', '서리', '서릿', '얼음', '빙하', '빙결', '포로', '겨울',
+                   '산타', '설원', '북극', '스노우', '눈사람', '한파', '성탄'];
+
+  let ddVer = null;                 /* 패치 버전 — 한 번만 받아 둡니다 */
+  const skinCache = new Map();      /* 챔피언별 스킨 목록 */
+
   const form = $('[data-quiz-form]', quiz);
   const qs   = $$('[data-quiz-q]', quiz);
   const dots = $$('li', $('[data-quiz-dots]', quiz));
   const hint = $('[data-quiz-hint]', quiz);
   const res  = $('[data-quiz-result]', quiz);
   const img  = $('[data-qr-img]', res);
+  const skinName = $('[data-qr-skin-name]', res);
+  const skinBox  = $('[data-qr-skins]', res);
+  const skinList = $('[data-qr-skin-list]', res);
+  const skinLabel = $('[data-qr-skins-label]', res);
   const pick = [];
 
   /* 한 문항씩 보여 줍니다. JS 가 없으면 이 함수가 돌지 않아 네 문항이 모두 보입니다. */
@@ -135,6 +148,84 @@
     '</li>';
   }
 
+  /* 큰 그림 한 장을 바꿔 답니다. 못 받아오면 눈 결정만 남습니다. */
+  function showArt(key, num, champKo, label) {
+    res.classList.remove('has-art');
+    img.alt = '';
+    img.onload  = () => { img.alt = champKo + (label ? ' · ' + label : '') + ' 일러스트';
+                          res.classList.add('has-art'); };
+    img.onerror = () => { res.classList.remove('has-art'); };
+    img.src = art(key, num);
+
+    if (label) { skinName.textContent = label; skinName.hidden = false; }
+    else { skinName.textContent = ''; skinName.hidden = true; }
+  }
+
+  /* 스킨 목록을 Riot 공개 데이터에서 받아 옵니다.
+     번호를 코드에 적어 두면 패치로 밀릴 때 엉뚱한 그림이 그대로 떠서
+     이름과 그림이 어긋납니다. 그래서 항상 받아서 씁니다. */
+  async function fetchSkins(key) {
+    if (skinCache.has(key)) return skinCache.get(key);
+
+    if (!ddVer) {
+      const r = await fetch(DD_ROOT + '/api/versions.json');
+      if (!r.ok) throw new Error('version');
+      const v = await r.json();
+      ddVer = Array.isArray(v) && v[0] ? v[0] : null;
+      if (!ddVer) throw new Error('version');
+    }
+
+    const r2 = await fetch(DD_ROOT + '/cdn/' + ddVer + '/data/ko_KR/champion/' + key + '.json');
+    if (!r2.ok) throw new Error('champion');
+    const j = await r2.json();
+    const raw = ((j.data || {})[key] || {}).skins || [];
+
+    /* 기본(num 0)을 맨 앞에 두고, 겨울 스킨을 그 다음으로 끌어올립니다. */
+    const list = raw.map(sk => ({
+      num: sk.num,
+      name: sk.num === 0 ? '기본 모습' : String(sk.name || '').trim(),
+      winter: sk.num !== 0 && WINTERY.some(w => String(sk.name || '').indexOf(w) >= 0)
+    })).filter(sk => sk.name);
+
+    list.sort((a, b) => {
+      if (a.num === 0) return -1;
+      if (b.num === 0) return 1;
+      if (a.winter !== b.winter) return a.winter ? -1 : 1;
+      return a.num - b.num;
+    });
+
+    skinCache.set(key, list);
+    return list;
+  }
+
+  /* 스킨 네 개까지 썸네일로 깝니다. 누르면 큰 그림이 바뀝니다. */
+  function paintSkins(t, list) {
+    const four = list.slice(0, 4);
+    if (four.length < 2) { skinBox.hidden = true; return; }
+
+    const hasWinter = four.some(sk => sk.winter);
+    skinLabel.textContent = hasWinter
+      ? '겨울 모습도 있어요. 눌러서 바꿔 보세요.'
+      : '다른 모습으로도 보기';
+
+    skinList.innerHTML = four.map((sk, i) =>
+      '<li><button type="button" class="qr-skin' + (i === 0 ? ' is-on' : '') + '"' +
+      ' data-skin-num="' + sk.num + '" data-skin-name="' + sk.name.replace(/"/g, '&quot;') + '">' +
+      '<img src="' + art(t.key, sk.num) + '" alt="" loading="lazy" decoding="async">' +
+      '<span>' + sk.name + (sk.winter ? ' <i aria-hidden="true">❄</i>' : '') + '</span>' +
+      '</button></li>'
+    ).join('');
+
+    skinBox.hidden = false;
+
+    /* 첫 장은 겨울 스킨이 있으면 그걸로 엽니다. */
+    const lead = four.find(sk => sk.winter) || four[0];
+    const leadBtn = $('[data-skin-num="' + lead.num + '"]', skinList);
+    $$('.qr-skin', skinList).forEach(b => b.classList.remove('is-on'));
+    if (leadBtn) leadBtn.classList.add('is-on');
+    showArt(t.key, lead.num, t.ko, lead.num === 0 ? '' : lead.name);
+  }
+
   function finish() {
     const code = pick.join('');
     const t = TYPES[code];
@@ -146,12 +237,15 @@
     $('[data-qr-desc]',  res).textContent = t.desc;
     $('[data-qr-axes]',  res).innerHTML   = AXES.map((ax, i) => axisRow(ax, pick[i])).join('');
 
-    /* 그림을 못 가져오면 눈 결정만 남습니다. 한 번 실패하면 다시 시도하지 않습니다. */
-    res.classList.remove('has-art');
-    img.alt = '';
-    img.onload  = () => { img.alt = t.ko + ' 일러스트'; res.classList.add('has-art'); };
-    img.onerror = () => { res.classList.remove('has-art'); };
-    img.src = DD + t.key + '_0.jpg';
+    /* 먼저 기본 모습을 띄워 두고, 스킨 목록은 받는 대로 덧붙입니다.
+       못 받아도 결과 화면은 이미 완성되어 있습니다. */
+    skinBox.hidden = true;
+    skinList.innerHTML = '';
+    showArt(t.key, 0, t.ko, '');
+
+    fetchSkins(t.key)
+      .then(list => { if (pick.join('') === code) paintSkins(t, list); })
+      .catch(() => { skinBox.hidden = true; });
 
     form.hidden = true;
     if (hint) hint.hidden = true;
@@ -161,12 +255,27 @@
     if (!reduceMotion) res.scrollIntoView({ behavior:'smooth', block:'center' });
   }
 
+  /* 썸네일 누르면 큰 그림 교체 */
+  skinList.addEventListener('click', ev => {
+    const btn = ev.target.closest('.qr-skin');
+    if (!btn) return;
+    const t = TYPES[pick.join('')];
+    if (!t) return;
+    $$('.qr-skin', skinList).forEach(b => b.classList.remove('is-on'));
+    btn.classList.add('is-on');
+    const num = Number(btn.dataset.skinNum);
+    showArt(t.key, num, t.ko, num === 0 ? '' : btn.dataset.skinName);
+  });
+
   function reset() {
     pick.length = 0;
     form.reset();
     form.hidden = false;
     if (hint) hint.hidden = false;
     res.hidden = true;
+    skinBox.hidden = true;
+    skinList.innerHTML = '';
+    skinName.hidden = true;
     $$('.quiz-opt.is-picked', form).forEach(o => o.classList.remove('is-picked'));
     show(0);
     const first = $('input', qs[0]);

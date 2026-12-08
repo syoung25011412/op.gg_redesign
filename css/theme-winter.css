@@ -231,11 +231,66 @@
 
 @media (max-width:760px){
   .quiz-opts{grid-template-columns:1fr}
-  .quiz-result{grid-template-columns:1fr}
-  .qr-art{max-width:200px;margin:0 auto}
+  /* 좁은 화면에서는 그림이 먼저 오고 글이 따라옵니다. 그림이 결과의 주인공이라
+     썸네일 네 장 폭과 비슷하게 키워 둡니다. */
+  .quiz-result{grid-template-columns:1fr;gap:16px}
+  /* margin:auto 를 주면 그리드 칸을 채우지 않고 그림 원래 너비로 줄어듭니다.
+     그림을 못 받았을 때 상자가 사라지지 않도록 너비를 먼저 못 박아 둡니다. */
+  .qr-art{width:100%;max-width:248px;margin:0 auto}
   .qr-axes li{grid-template-columns:62px 1fr 62px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){
   .quiz.is-stepped .quiz-q.is-on{animation:none}
   .quiz-opt,.qr-art img,.qr-axes li i b{transition:none}
+}
+
+/* ---------- 결과: 스킨 고르기 ----------
+   스킨 목록은 Riot 공개 데이터에서 받아 옵니다. 못 받으면 이 블록은
+   그대로 숨겨진 채 남고, 기본 모습 한 장만 보입니다. */
+.qr-skin-name{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;margin:0;
+  padding:26px 14px 12px;
+  font-size:13px;font-weight:800;color:#fff;text-align:center;line-height:1.4;
+  background:linear-gradient(180deg, rgba(5,16,38,0), rgba(5,16,38,.86));
+  text-shadow:0 1px 6px rgba(4,12,30,.8);
+}
+.quiz-result:not(.has-art) .qr-skin-name{display:none}
+
+.qr-skins{margin:0 0 20px}
+.qr-skins-label{
+  margin:0 0 10px;font-size:13px;font-weight:700;color:var(--accent);
+}
+.qr-skin-list{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+  margin:0;padding:0;list-style:none;
+}
+.qr-skin{
+  display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;
+  border-radius:12px;overflow:hidden;
+  background:var(--stat-bg);
+  box-shadow:0 0 0 1.5px var(--line-soft);
+  transition:box-shadow 240ms var(--ease), transform 240ms var(--ease);
+}
+.qr-skin:hover{transform:translateY(-3px);box-shadow:0 0 0 1.5px var(--blue)}
+.qr-skin:focus-visible{outline:2px solid var(--blue-bright);outline-offset:3px}
+.qr-skin.is-on{box-shadow:0 0 0 2px var(--blue-bright), 0 0 0 5px rgba(79,133,242,.2)}
+.qr-skin img{
+  display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;
+  background:var(--tile-3);
+}
+.qr-skin span{
+  display:block;padding:7px 6px 8px;
+  font-size:11px;font-weight:700;line-height:1.35;color:var(--ink-2);
+  text-align:center;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+}
+.qr-skin.is-on span{color:var(--ink)}
+.qr-skin span i{font-style:normal;color:var(--accent)}
+
+@media (max-width:760px){
+  .qr-skin-list{grid-template-columns:repeat(4,1fr);gap:6px}
+  .qr-skin span{font-size:10px;padding:5px 4px 6px}
+}
+@media (prefers-reduced-motion:reduce){
+  .qr-skin{transition:none}
 }
