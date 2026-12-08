@@ -362,23 +362,68 @@
     if (label) label.textContent = QUESTIONS.champ.ask(currentChampion());
   }
 
+  /* 대화처럼 세 박자로 내보냅니다.
+       ① 내 말풍선 → ② 점 세 개(생각 중) → ③ 답 말풍선, 줄이 하나씩.
+     실제로 AI 에 묻지 않으므로 이 쉬는 시간은 연출입니다. 그래서 길게 끌지 않고,
+     답이 늦게 온다는 오해가 생기지 않도록 전부 1 초 안에 끝냅니다.
+     동작 줄이기를 켠 분에게는 기다림 없이 한 번에 보여 줍니다. */
+  const chatTimers = [];
+  const clearChat = () => { while (chatTimers.length) clearTimeout(chatTimers.pop()); };
+  const later = (ms, fn) => chatTimers.push(setTimeout(fn, ms));
+
   function renderAnswer(key) {
     const q = QUESTIONS[key];
     const c = currentChampion();
+    const body = $('[data-chat-body]');
+    const ask = $('[data-chat-ask]');
+    const typing = $('[data-chat-typing]');
+    const answer = $('[data-chat-answer]');
+    const text = $('[data-chat-text]');
+    const link = $('[data-chat-link]');
+
+    /* 답을 보는 도중에 다른 질문을 누르면, 앞 차례는 여기서 끊깁니다. */
+    clearChat();
     $('[data-chat-empty]').hidden = true;
 
-    const ask = $('[data-chat-ask]');
-    const answer = $('[data-chat-answer]');
-    ask.hidden = answer.hidden = false;
-
-    /* 다시 눌렀을 때도 등장 모션이 보이도록 애니메이션 재시작 */
-    [ask, answer].forEach(el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
-
-    ask.textContent = q.ask(c);
-    $('[data-chat-text]').textContent = q.answer(c);
-    const link = $('[data-chat-link]');
+    /* 답은 줄 단위로 나눠 둡니다. 줄마다 --i 가 붙어 차례로 올라옵니다. */
+    text.textContent = '';
+    q.answer(c).split('\n').forEach((line, i) => {
+      const span = document.createElement('span');
+      span.className = 'ln';
+      span.style.setProperty('--i', i);
+      span.textContent = line;
+      text.appendChild(span);
+    });
     link.textContent = q.link;
     link.setAttribute('href', q.href);
+    link.style.setProperty('--i', q.answer(c).split('\n').length);
+    ask.textContent = q.ask(c);
+
+    if (reduceMotion) {
+      body.classList.remove('chat-is-live');
+      typing.hidden = true;
+      ask.hidden = answer.hidden = false;
+      return;
+    }
+
+    /* ① 내 말풍선부터. 애니메이션을 한 번 끊어 다시 눌러도 모션이 보이게 합니다. */
+    body.classList.add('chat-is-live');
+    typing.hidden = answer.hidden = true;
+    ask.hidden = false;
+    ask.style.animation = 'none'; void ask.offsetWidth; ask.style.animation = '';
+
+    /* ② 한 박자 쉬고 점 세 개 */
+    later(260, () => {
+      typing.hidden = false;
+      typing.style.animation = 'none'; void typing.offsetWidth; typing.style.animation = '';
+    });
+
+    /* ③ 점을 치우고 답 말풍선 */
+    later(980, () => {
+      typing.hidden = true;
+      answer.hidden = false;
+      answer.style.animation = 'none'; void answer.offsetWidth; answer.style.animation = '';
+    });
   }
 
   /* 06 은 질문을 누르기 전까지 오른쪽이 비어 있습니다. 그 빈칸이 설계된 자리라는 걸

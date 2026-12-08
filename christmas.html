@@ -10,8 +10,8 @@
 <script>document.documentElement.classList.add("js");</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="./css/event.css?v=20261208d">
-<link rel="stylesheet" href="./css/theme-winter.css?v=20261208d">
+<link rel="stylesheet" href="./css/event.css?v=20261208e">
+<link rel="stylesheet" href="./css/theme-winter.css?v=20261208e">
 </head>
 <body>
 
@@ -255,6 +255,8 @@
         </div>
         <div class="qr-body">
           <p class="chip">당신의 유형 · <b data-qr-code>————</b></p>
+          <!-- 네 글자가 각각 무슨 뜻인지 바로 아래에서 풀어 줍니다. -->
+          <p class="qr-code-read" data-qr-code-read></p>
           <h3 data-qr-type></h3>
           <strong data-qr-champ></strong>
           <p class="qr-desc" data-qr-desc></p>
@@ -275,7 +277,15 @@
     </div>
 
     <details class="quiz-all">
-      <summary>열여섯 가지 유형 전부 보기</summary>
+      <summary>네 글자가 무슨 뜻인지 · 열여섯 가지 유형 전부 보기</summary>
+
+      <!-- 검사를 하지 않아도 ABSP 같은 코드를 읽을 수 있도록, 글자 짝을 먼저 풉니다. -->
+      <div class="quiz-key">
+        <p class="quiz-key-lead">네 글자는 네 문항의 답이에요. 1번 문항부터 한 글자씩 앞에서 붙습니다.</p>
+        <ul class="quiz-key-list" data-quiz-key></ul>
+        <p class="quiz-key-eg">예를 들어 <b>ADTP</b> 는 앞장서고(A) · 꾸준히(D) · 함께(T) · 계획하는(P) 쪽이에요.</p>
+      </div>
+
       <ul class="quiz-all-list" data-quiz-all></ul>
     </details>
 
@@ -311,9 +321,9 @@
   </div>
 </footer>
 
-<script src="./js/event.js?v=20261208d" defer></script>
+<script src="./js/event.js?v=20261208e" defer></script>
 <div class="cursor" data-cursor-el aria-hidden="true"></div>
-<script src="./js/christmas.js?v=20261208d" defer></script>
-<script src="./js/cursor.js?v=20261208d" defer></script>
+<script src="./js/christmas.js?v=20261208e" defer></script>
+<script src="./js/cursor.js?v=20261208e" defer></script>
 </body>
 </html>

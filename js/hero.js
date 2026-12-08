@@ -195,14 +195,15 @@
   /* ---------- 3. 카드 세 묶음 기울이기 ---------- */
   /* 히어로 카드와 달리 보간하지 않습니다. 작은 카드는 손가락에 바로 붙는 편이
      더 단단하게 느껴지고, 카드가 아홉 개라 매 프레임 계산을 돌릴 이유도 없습니다. */
-  const CARD_Y = 8, CARD_X = 6, LIFT = 12;
+  /* LIFT(앞으로 띄우기)는 뺐습니다. 카드를 1.4% 키워 제 상자를 벗어나게 했고,
+     뜬 느낌은 CSS 의 그림자가 대신 냅니다. */
+  const CARD_Y = 8, CARD_X = 6;
 
   document.querySelectorAll('[data-card3d]').forEach(card => {
     const set = (rx, ry, on) => {
       card.style.setProperty('--rx', rx.toFixed(2) + 'deg');
       card.style.setProperty('--ry', ry.toFixed(2) + 'deg');
       card.style.setProperty('--on', on);
-      card.style.setProperty('--lift', (LIFT * on).toFixed(1) + 'px');
     };
 
     card.addEventListener('pointermove', ev => {

@@ -37,7 +37,7 @@
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="./css/style.css?v=20261208b">
+<link rel="stylesheet" href="./css/style.css?v=20261208e">
 </head>
 <body>
 
@@ -436,6 +436,13 @@
           <p class="chat-empty" data-chat-empty>왼쪽에서 질문을 고르면<br>준비된 답변이 여기에 나타나요.</p>
 
           <div class="bubble bubble-me" data-chat-ask hidden></div>
+
+          <!-- 답이 바로 나오지 않고 한 박자 쉬는 자리. 점 세 개가 튀는 동안
+               '지금 생각 중'이라는 뜻이 됩니다. 읽어 주는 기기에는 숨깁니다. -->
+          <div class="bubble bubble-ai bubble-typing" data-chat-typing hidden aria-hidden="true">
+            <i></i><i></i><i></i>
+          </div>
+
           <div class="bubble bubble-ai" data-chat-answer hidden>
             <p data-chat-text></p>
             <a class="chat-link" href="#champion" data-nav data-chat-link></a>
@@ -573,10 +580,10 @@
   </div>
 </footer>
 
-<script src="./js/video.js?v=20261208b" defer></script>
-<script src="./js/main.js?v=20261208b" defer></script>
-<script src="./js/hero.js?v=20261208b" defer></script>
-<script src="./js/cursor.js?v=20261208b" defer></script>
+<script src="./js/video.js?v=20261208e" defer></script>
+<script src="./js/main.js?v=20261208e" defer></script>
+<script src="./js/hero.js?v=20261208e" defer></script>
+<script src="./js/cursor.js?v=20261208e" defer></script>
 <!-- 마우스 포인터. 장식이라 aria 에서 숨깁니다.
      JS 가 <html data-cursor="on"> 을 붙여야 보이고, 마우스가 있는 기기에서만 켜집니다. -->
 <div class="cursor" data-cursor-el aria-hidden="true"></div>

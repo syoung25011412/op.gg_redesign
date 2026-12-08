@@ -65,11 +65,16 @@
 
   /* ----- 축 설명 (결과 아래 막대) ----- */
   const AXES = [
-    { a:'A', b:'G', la:'앞장서기', lb:'뒤받치기' },
-    { a:'B', b:'D', la:'한 방에',  lb:'꾸준히'  },
-    { a:'S', b:'T', la:'혼자',     lb:'함께'    },
-    { a:'P', b:'I', la:'계획',     lb:'즉흥'    }
+    { t:'싸움을 여는 방식',   a:'A', b:'G', la:'앞장서기', lb:'뒤받치기' },
+    { t:'피해를 주는 방식',   a:'B', b:'D', la:'한 방에',  lb:'꾸준히'  },
+    { t:'함께 가는 방식',     a:'S', b:'T', la:'혼자',     lb:'함께'    },
+    { t:'준비하는 방식',      a:'P', b:'I', la:'계획',     lb:'즉흥'    }
   ];
+
+  /* 코드 네 글자를 말로 풀어 줍니다. 예) ADTP → 앞장서기(A) · 꾸준히(D) · 함께(T) · 계획(P) */
+  const readCode = pick => AXES
+    .map((ax, i) => (pick[i] === ax.a ? ax.la : ax.lb) + '(' + pick[i] + ')')
+    .join(' · ');
 
   /* ----- 내용 교체 지점 : 16 유형 ----- */
   const TYPES = {
@@ -142,9 +147,9 @@
   function axisRow(ax, chosen) {
     const left = chosen === ax.a;
     return '<li>' +
-      '<span class="' + (left ? 'on' : '') + '">' + ax.la + '</span>' +
+      '<span class="' + (left ? 'on' : '') + '"><em>' + ax.a + '</em>' + ax.la + '</span>' +
       '<i aria-hidden="true"><b style="' + (left ? 'left:0' : 'left:50%') + '"></b></i>' +
-      '<span class="' + (left ? '' : 'on') + '">' + ax.lb + '</span>' +
+      '<span class="' + (left ? '' : 'on') + '"><em>' + ax.b + '</em>' + ax.lb + '</span>' +
     '</li>';
   }
 
@@ -232,6 +237,7 @@
     if (!t) return;
 
     $('[data-qr-code]',  res).textContent = code;
+    $('[data-qr-code-read]', res).textContent = readCode(pick);
     $('[data-qr-type]',  res).textContent = t.name;
     $('[data-qr-champ]', res).textContent = t.ko;
     $('[data-qr-desc]',  res).textContent = t.desc;
@@ -312,6 +318,22 @@
   show(0);
 
   /* 접힌 목록 — 열여섯 유형 전부. JS 가 없으면 비어 있지만 목록 자체가 장식이라 괜찮습니다. */
+  /* 글자 짝 풀이 — 검사를 하지 않아도 코드를 읽을 수 있게 합니다. */
+  const key = $('[data-quiz-key]');
+  if (key) {
+    key.innerHTML = AXES.map((ax, i) => (
+      '<li>' +
+        '<span class="qk-no">' + (i + 1) + '번</span>' +
+        '<span class="qk-t">' + ax.t + '</span>' +
+        '<span class="qk-p">' +
+          '<span><b>' + ax.a + '</b> ' + ax.la + '</span>' +
+          '<i aria-hidden="true">↔</i>' +
+          '<span><b>' + ax.b + '</b> ' + ax.lb + '</span>' +
+        '</span>' +
+      '</li>'
+    )).join('');
+  }
+
   const all = $('[data-quiz-all]');
   if (all) {
     all.innerHTML = Object.keys(TYPES).map(code => {
