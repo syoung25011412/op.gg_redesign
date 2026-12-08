@@ -210,6 +210,24 @@
   function setChampArt(c) {
     const art = $('[data-champ-art]');
     const credit = $('[data-champ-credit]');
+
+    /* 움직이는 원화는 아리에만 있습니다. 다른 챔피언을 고르면 숨기고
+       정지 원화로 돌아갑니다. 동작 줄이기면 아예 쓰지 않습니다. */
+    const clip = $('[data-champ-video]');
+    if (clip) {
+      const want = c.key === 'Ahri' && !reduceMotion && !clip.dataset.dead;
+      clip.hidden = !want;
+      if (want) {
+        if (window.__bgvideo) window.__bgvideo.start(clip);
+        /* loadeddata 는 한 번만 울립니다. 숨겼다 다시 켤 때는
+           이미 받아 둔 영상이므로 여기서 직접 되돌려 줍니다. */
+        if (clip.readyState >= 2) clip.classList.add('is-on');
+      } else {
+        clip.pause();
+        clip.classList.remove('is-on');
+      }
+    }
+
     if (!art) return;
     if (!c.key) { art.hidden = true; if (credit) credit.hidden = true; return; }
     art.hidden = false;

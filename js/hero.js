@@ -1,5 +1,10 @@
 /* ============================================================
-   01 도입 — 입체 미리보기 카드 (index.html 전용)
+   입체 카드 (index.html 전용)
+     1) 01 도입의 미리보기 카드 — 아래 긴 설명대로 동작합니다.
+     2) 카드 세 묶음(01 경로 · 03 취향 · 08 요약) — 파일 끝의 짧은 코드가
+        [data-card3d] 를 마우스에 맞춰 기울입니다.
+
+   01 도입 — 입체 미리보기 카드
 
    두 가지를 합니다.
      1) 마우스를 따라 카드를 기울입니다. 카드 안쪽 줄은 data-z 만큼
@@ -186,4 +191,38 @@
 
     return { tilt(x, y) { tiltX = x; tiltY = y; draw(); } };
   }
+
+  /* ---------- 3. 카드 세 묶음 기울이기 ---------- */
+  /* 히어로 카드와 달리 보간하지 않습니다. 작은 카드는 손가락에 바로 붙는 편이
+     더 단단하게 느껴지고, 카드가 아홉 개라 매 프레임 계산을 돌릴 이유도 없습니다. */
+  const CARD_Y = 8, CARD_X = 6, LIFT = 12;
+
+  document.querySelectorAll('[data-card3d]').forEach(card => {
+    const set = (rx, ry, on) => {
+      card.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+      card.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+      card.style.setProperty('--on', on);
+      card.style.setProperty('--lift', (LIFT * on).toFixed(1) + 'px');
+    };
+
+    card.addEventListener('pointermove', ev => {
+      if (ev.pointerType !== 'mouse' || !canTilt()) return;
+      const r = card.getBoundingClientRect();
+      if (!r.width) return;
+      const nx = (ev.clientX - (r.left + r.width / 2)) / (r.width / 2);
+      const ny = (ev.clientY - (r.top + r.height / 2)) / (r.height / 2);
+      const clamp = v => (v < -1 ? -1 : v > 1 ? 1 : v);
+      card.removeAttribute('data-settle');
+      set(-clamp(ny) * CARD_X, clamp(nx) * CARD_Y, 1);
+    }, { passive: true });
+
+    /* 손을 떼면 이때만 전환을 걸어 제자리로 눕습니다. */
+    const off = () => {
+      if (!card.style.getPropertyValue('--on')) return;
+      card.setAttribute('data-settle', '');
+      set(0, 0, 0);
+    };
+    card.addEventListener('pointerleave', off);
+    card.addEventListener('blur', off, true);
+  });
 })();

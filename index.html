@@ -37,7 +37,7 @@
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="./css/style.css?v=20261208a">
+<link rel="stylesheet" href="./css/style.css?v=20261208b">
 </head>
 <body>
 
@@ -45,7 +45,15 @@
      문구를 바꾸려면 아래 .intro-track 안의 글자를 고치세요.
      한 줄에 같은 내용이 두 번 들어가야 띠가 끊기지 않고 이어집니다. -->
 <div class="intro" id="intro-overlay" role="dialog" aria-modal="true" aria-label="OP.GG 인트로">
-  <div class="intro-bg" aria-hidden="true"></div>
+  <div class="intro-bg" aria-hidden="true">
+    <!-- 배경 영상. 소리 없음·자동 재생·반복이며 장식이라 aria 에서 숨깁니다.
+         못 불러오거나 동작 줄이기이면 poster 그림이 그대로 남습니다. -->
+    <video class="intro-video" data-bgvideo poster="./video/intro.jpg"
+           muted loop playsinline preload="none" disablepictureinpicture
+           aria-hidden="true" tabindex="-1">
+      <source src="./video/intro.mp4" type="video/mp4">
+    </video>
+  </div>
 
   <div class="intro-bands" aria-hidden="true">
     <div class="intro-band intro-band-a">
@@ -90,8 +98,8 @@
          이름은 우측 인디케이터와 같은 말을 씁니다. 같은 곳을 두 가지로 부르면
          둘이 다른 곳인 줄 알게 됩니다. 01 도입은 왼쪽 위 로고가 이미 맡고 있어 뺐습니다. -->
     <nav class="jump-nav" aria-label="섹션 바로가기">
-      <a href="#preference" data-nav data-jump>취향 선택</a>
       <a href="#basics"     data-nav data-jump>롤 기초</a>
+      <a href="#preference" data-nav data-jump>취향 선택</a>
       <a href="#champion"   data-nav data-jump>챔피언</a>
       <a href="#records"    data-nav data-jump>전적 해석</a>
       <a href="#guide"      data-nav data-jump>AI 가이드</a>
@@ -113,8 +121,8 @@
   <span class="dot-rail" aria-hidden="true"><b data-dot-fill></b></span>
   <span class="dot-glow" aria-hidden="true" data-dot-glow></span>
   <a href="#intro"      data-dot data-nav aria-current="true"><i aria-hidden="true"></i><span>01 도입</span></a>
-  <a href="#preference" data-dot data-nav aria-current="false"><i aria-hidden="true"></i><span>02 취향 선택</span></a>
-  <a href="#basics"     data-dot data-nav aria-current="false"><i aria-hidden="true"></i><span>03 롤 기초</span></a>
+  <a href="#basics"     data-dot data-nav aria-current="false"><i aria-hidden="true"></i><span>02 롤 기초</span></a>
+  <a href="#preference" data-dot data-nav aria-current="false"><i aria-hidden="true"></i><span>03 취향 선택</span></a>
   <a href="#champion"   data-dot data-nav aria-current="false"><i aria-hidden="true"></i><span>04 챔피언</span></a>
   <a href="#records"    data-dot data-nav aria-current="false"><i aria-hidden="true"></i><span>05 전적 해석</span></a>
   <a href="#guide"      data-dot data-nav aria-current="false"><i aria-hidden="true"></i><span>06 AI 가이드</span></a>
@@ -141,7 +149,7 @@
         <h1 id="intro-title"><span>한 번 둘러보면,</span><br><span data-scrub-in="0,0.18">다음 한 판이 달라져요.</span></h1>
         <p class="lead" data-scrub-in="0.14,0.34">챔피언을 만나고, 기록을 읽고,<br>궁금한 점을 해결해 보세요.</p>
         <div class="actions" data-scrub-in="0.20,0.40">
-          <a class="btn btn-primary btn-lg" href="#preference" data-nav>계정 없이 체험하기</a>
+          <a class="btn btn-primary btn-lg" href="#basics" data-nav>계정 없이 체험하기</a>
         </div>
         <p class="note" data-scrub-in="0.24,0.44">로그인 없이 준비된 예시로 체험할 수 있어요.</p>
       </div>
@@ -186,10 +194,12 @@
 
     </div>
 
-    <ul class="route-cards" data-reveal data-reveal-delay="2">
-      <li data-scrub-in="0.58,0.80"><a href="#champion" data-nav><b>01</b><strong>챔피언 알아보기</strong><span>취향에서 시작하기</span></a></li>
-      <li data-scrub-in="0.64,0.86"><a href="#records" data-nav><b>02</b><strong>기록 읽어보기</strong><span>숫자의 의미 이해하기</span></a></li>
-      <li data-scrub-in="0.70,0.92"><a href="#guide" data-nav><b>03</b><strong>가이드 체험하기</strong><span>궁금한 점 해결하기</span></a></li>
+    <!-- 카드 세 묶음(경로·취향·요약)은 같은 입체 문법을 씁니다.
+         data-card3d 가 붙은 것은 마우스를 따라 기울고, 안쪽 줄은 data-z 만큼 앞에 뜹니다. -->
+    <ul class="route-cards cards3d" data-reveal data-reveal-delay="2">
+      <li data-scrub-in="0.58,0.80" data-card3d><a href="#champion" data-nav><b data-z="18">01</b><strong data-z="26">챔피언 알아보기</strong><span data-z="14">취향에서 시작하기</span></a></li>
+      <li data-scrub-in="0.64,0.86" data-card3d><a href="#records" data-nav><b data-z="18">02</b><strong data-z="26">기록 읽어보기</strong><span data-z="14">숫자의 의미 이해하기</span></a></li>
+      <li data-scrub-in="0.70,0.92" data-card3d><a href="#guide" data-nav><b data-z="18">03</b><strong data-z="26">가이드 체험하기</strong><span data-z="14">궁금한 점 해결하기</span></a></li>
     </ul>
 
     <!-- 스크롤 유도. 글자 아래로 빛이 흘러내리는 선을 둬서 본문 글씨와 구분합니다. -->
@@ -201,59 +211,23 @@
   </div>
 </section>
 
-<!-- ===== 02 참여 시작 · 취향 선택 ===== -->
-<section id="preference" class="section section-soft" aria-labelledby="preference-title">
-  <div class="inner">
-    <div class="section-head center" data-reveal>
-      <h2 id="preference-title">어떤 플레이가 끌리나요?</h2>
-      <p class="lead">정답은 없어요. 하나만 골라 보세요.</p>
-    </div>
-
-    <div class="choice-grid" role="radiogroup" aria-labelledby="preference-title" data-reveal data-reveal-delay="1">
-      <button type="button" class="choice" role="radio" aria-checked="false" data-choice="agility">
-        <span class="choice-icon" aria-hidden="true">
-          <svg viewBox="0 0 48 48" fill="none"><path d="M26 6 12 28h10l-2 14 16-22H26l4-14Z" fill="currentColor"/></svg>
-        </span>
-        <span class="choice-check" aria-hidden="true">선택됨</span>
-        <strong>기동성</strong>
-        <span class="choice-desc">빠르게 움직이며 기회를 만들고 싶어요.</span>
-      </button>
-
-      <button type="button" class="choice" role="radio" aria-checked="false" data-choice="easy">
-        <span class="choice-icon" aria-hidden="true">
-          <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="4"/><path d="m17 24 5 5 9-10" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <span class="choice-check" aria-hidden="true">선택됨</span>
-        <strong>쉬운 조작</strong>
-        <span class="choice-desc">복잡한 조작보다 기본부터 익히고 싶어요.</span>
-      </button>
-
-      <button type="button" class="choice" role="radio" aria-checked="false" data-choice="support">
-        <span class="choice-icon" aria-hidden="true">
-          <svg viewBox="0 0 48 48" fill="none"><circle cx="17" cy="18" r="6" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="20" r="5" stroke="currentColor" stroke-width="4"/><path d="M7 38c0-5.5 4.5-9 10-9s10 3.5 10 9M29 38c0-4.2 2.4-7 6-7s6 2.8 6 7" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
-        </span>
-        <span class="choice-check" aria-hidden="true">선택됨</span>
-        <strong>팀 지원</strong>
-        <span class="choice-desc">팀원과 함께 플레이를 풀어가고 싶어요.</span>
-      </button>
-    </div>
-
-    <p class="feedback" data-choice-feedback role="status">아직 고르지 않았어요. 위에서 하나를 골라 보세요.</p>
-
-    <div class="actions center" data-reveal data-reveal-delay="2">
-      <a class="btn btn-primary is-disabled" href="#champion" data-nav data-choice-next aria-disabled="true">선택한 취향으로 보기</a>
-      <a class="btn btn-line" href="#champion" data-nav data-choice-skip>예시로 바로 보기</a>
-    </div>
-
-    <p class="note center">취향 선택은 탐색을 돕는 장치이며, 실제 성향 진단이나 AI 추천 결과가 아닙니다.</p>
-  </div>
-</section>
-
-<!-- ===== 03 챔피언 발견 · 소개 체험 ===== -->
-<!-- 03 롤 기초 — 스크롤 초점 목록.
+<!-- ===== 02 기본 이해 · 롤 기초 ===== -->
+<!-- 02 롤 기초 — 스크롤 초점 목록.
      화면 한가운데 오는 줄만 진해집니다. JS 가 꺼져 있으면 여덟 줄이 모두 또렷하게 보입니다. -->
 <section id="basics" class="section section-soft knowledge" aria-labelledby="basics-title">
   <div class="inner">
+    <!-- 실제 게임 화면을 카드 바닥에 깔아, 읽는 내용이 어디서 벌어지는 일인지 보이게 합니다.
+         안쪽 틀이 화면에 붙어 있어(sticky) 긴 목록을 내리는 동안 계속 보입니다.
+         글자가 먼저 읽혀야 하므로 위에 짙은 막을 한 겹 덮습니다. -->
+    <div class="kn-bg" aria-hidden="true">
+      <div class="kn-bg-hold">
+        <video class="kn-video" data-bgvideo poster="./video/basics.jpg"
+               muted loop playsinline preload="none" disablepictureinpicture
+               aria-hidden="true" tabindex="-1">
+          <source src="./video/basics.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
     <div class="kn-head">
       <p class="badge">LOL BASICS</p>
       <h2 id="basics-title">이것만 알면,<br>아래 내용이 다 읽혀요.</h2>
@@ -274,6 +248,55 @@
   </div>
 </section>
 
+<!-- ===== 03 참여 시작 · 취향 선택 ===== -->
+<section id="preference" class="section section-soft" aria-labelledby="preference-title">
+  <div class="inner">
+    <div class="section-head center" data-reveal>
+      <h2 id="preference-title">어떤 플레이가 끌리나요?</h2>
+      <p class="lead">정답은 없어요. 하나만 골라 보세요.</p>
+    </div>
+
+    <div class="choice-grid cards3d" role="radiogroup" aria-labelledby="preference-title" data-reveal data-reveal-delay="1">
+      <button type="button" class="choice" role="radio" aria-checked="false" data-card3d data-choice="agility">
+        <span class="choice-icon" data-z="46" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M26 6 12 28h10l-2 14 16-22H26l4-14Z" fill="currentColor"/></svg>
+        </span>
+        <span class="choice-check" data-z="54" aria-hidden="true">선택됨</span>
+        <strong data-z="34">기동성</strong>
+        <span class="choice-desc" data-z="22">빠르게 움직이며 기회를 만들고 싶어요.</span>
+      </button>
+
+      <button type="button" class="choice" role="radio" aria-checked="false" data-card3d data-choice="easy">
+        <span class="choice-icon" data-z="46" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="4"/><path d="m17 24 5 5 9-10" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="choice-check" data-z="54" aria-hidden="true">선택됨</span>
+        <strong data-z="34">쉬운 조작</strong>
+        <span class="choice-desc" data-z="22">복잡한 조작보다 기본부터 익히고 싶어요.</span>
+      </button>
+
+      <button type="button" class="choice" role="radio" aria-checked="false" data-card3d data-choice="support">
+        <span class="choice-icon" data-z="46" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><circle cx="17" cy="18" r="6" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="20" r="5" stroke="currentColor" stroke-width="4"/><path d="M7 38c0-5.5 4.5-9 10-9s10 3.5 10 9M29 38c0-4.2 2.4-7 6-7s6 2.8 6 7" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+        </span>
+        <span class="choice-check" data-z="54" aria-hidden="true">선택됨</span>
+        <strong data-z="34">팀 지원</strong>
+        <span class="choice-desc" data-z="22">팀원과 함께 플레이를 풀어가고 싶어요.</span>
+      </button>
+    </div>
+
+    <p class="feedback" data-choice-feedback role="status">아직 고르지 않았어요. 위에서 하나를 골라 보세요.</p>
+
+    <div class="actions center" data-reveal data-reveal-delay="2">
+      <a class="btn btn-primary is-disabled" href="#champion" data-nav data-choice-next aria-disabled="true">선택한 취향으로 보기</a>
+      <a class="btn btn-line" href="#champion" data-nav data-choice-skip>예시로 바로 보기</a>
+    </div>
+
+    <p class="note center">취향 선택은 탐색을 돕는 장치이며, 실제 성향 진단이나 AI 추천 결과가 아닙니다.</p>
+  </div>
+</section>
+
+<!-- ===== 04 챔피언 발견 · 소개 체험 ===== -->
 <section id="champion" class="section" aria-labelledby="champion-title">
   <div class="inner">
     <div class="split split-45">
@@ -284,6 +307,13 @@
         <div class="portrait" data-champ-portrait>
           <span class="portrait-initial" data-champ-initial>A</span>
           <img class="portrait-art" data-champ-art src="" alt="" loading="lazy" decoding="async">
+          <!-- 아리에만 움직이는 원화가 있습니다. 다른 챔피언을 고르면 JS 가 이걸 숨기고
+               위의 정지 원화로 돌아갑니다. -->
+          <video class="portrait-video" data-champ-video data-bgvideo poster="./video/ahri.jpg"
+                 muted loop playsinline preload="none" disablepictureinpicture
+                 aria-hidden="true" tabindex="-1" hidden>
+            <source src="./video/ahri.mp4" type="video/mp4">
+          </video>
           <span class="portrait-tag" data-champ-credit>이미지 · Riot Games</span>
         </div>
         <figcaption>
@@ -322,7 +352,7 @@
   </div>
 </section>
 
-<!-- ===== 04 데이터 이해 · 전적 읽기 체험 ===== -->
+<!-- ===== 05 데이터 이해 · 전적 읽기 체험 ===== -->
 <section id="records" class="section section-soft" aria-labelledby="records-title">
   <div class="inner">
     <div class="split">
@@ -369,7 +399,7 @@
   </div>
 </section>
 
-<!-- ===== 05 AI 가이드 · 질문 선택 체험 ===== -->
+<!-- ===== 06 AI 가이드 · 질문 선택 체험 ===== -->
 <section id="guide" class="section" aria-labelledby="guide-title">
   <div class="inner">
     <div class="split">
@@ -419,7 +449,7 @@
   </div>
 </section>
 
-<!-- ===== 06 흥미 확장 · 시즌 캠페인 ===== -->
+<!-- ===== 07 흥미 확장 · 시즌 캠페인 ===== -->
 <section id="season" class="section section-soft" aria-labelledby="season-title">
   <div class="inner">
     <div class="section-head" data-reveal>
@@ -461,7 +491,7 @@
   </div>
 </section>
 
-<!-- ===== 07 체험 회고 · 가치 확인 ===== -->
+<!-- ===== 08 체험 회고 · 가치 확인 ===== -->
 <section id="recap" class="section" aria-labelledby="recap-title">
   <div class="inner">
     <div class="section-head" data-reveal>
@@ -469,29 +499,29 @@
       <p class="lead">지금은 예시로 체험했어요. 이제 내가 궁금한 정보로 이어가 보세요.</p>
     </div>
 
-    <ul class="recap-grid" data-reveal data-reveal-delay="1">
+    <ul class="recap-grid cards3d" data-reveal data-reveal-delay="1">
 <!-- 카드 전체가 해당 섹션으로 가는 링크입니다. 아직 둘러보지 않은 칸이
            그냥 회색으로 비어 있기만 하면 막다른 길처럼 보이기 때문입니다. -->
-      <li class="recap-card" data-recap="pref">
-        <span class="recap-label">체험한 항목</span>
-        <strong>취향에서 챔피언 발견</strong>
-        <p class="recap-value" data-recap-value>아직 둘러보지 않았어요</p>
+      <li class="recap-card" data-card3d data-recap="pref">
+        <span class="recap-label" data-z="12">체험한 항목</span>
+        <strong data-z="26">취향에서 챔피언 발견</strong>
+        <p class="recap-value" data-z="40" data-recap-value>아직 둘러보지 않았어요</p>
         <span class="recap-desc">원하는 플레이를 기준으로 탐색해요.</span>
-        <a class="recap-go" href="#preference" data-nav data-recap-go>취향 고르러 가기 <span aria-hidden="true">→</span></a>
+        <a class="recap-go" data-z="28" href="#preference" data-nav data-recap-go>취향 고르러 가기 <span aria-hidden="true">→</span></a>
       </li>
-      <li class="recap-card" data-recap="metric">
-        <span class="recap-label">체험한 항목</span>
-        <strong>숫자에서 의미 발견</strong>
-        <p class="recap-value" data-recap-value>아직 둘러보지 않았어요</p>
+      <li class="recap-card" data-card3d data-recap="metric">
+        <span class="recap-label" data-z="12">체험한 항목</span>
+        <strong data-z="26">숫자에서 의미 발견</strong>
+        <p class="recap-value" data-z="40" data-recap-value>아직 둘러보지 않았어요</p>
         <span class="recap-desc">전적의 기준과 의미를 함께 읽어요.</span>
-        <a class="recap-go" href="#records" data-nav data-recap-go>전적 보러 가기 <span aria-hidden="true">→</span></a>
+        <a class="recap-go" data-z="28" href="#records" data-nav data-recap-go>전적 보러 가기 <span aria-hidden="true">→</span></a>
       </li>
-      <li class="recap-card" data-recap="question">
-        <span class="recap-label">체험한 항목</span>
-        <strong>질문에서 시작점 발견</strong>
-        <p class="recap-value" data-recap-value>아직 둘러보지 않았어요</p>
+      <li class="recap-card" data-card3d data-recap="question">
+        <span class="recap-label" data-z="12">체험한 항목</span>
+        <strong data-z="26">질문에서 시작점 발견</strong>
+        <p class="recap-value" data-z="40" data-recap-value>아직 둘러보지 않았어요</p>
         <span class="recap-desc">모르는 내용은 쉬운 질문으로 시작해요.</span>
-        <a class="recap-go" href="#guide" data-nav data-recap-go>질문 골라보기 <span aria-hidden="true">→</span></a>
+        <a class="recap-go" data-z="28" href="#guide" data-nav data-recap-go>질문 골라보기 <span aria-hidden="true">→</span></a>
       </li>
     </ul>
 
@@ -506,7 +536,7 @@
   </div>
 </section>
 
-<!-- ===== 08 전환 · 실제 서비스로 이동 ===== -->
+<!-- ===== 09 전환 · 실제 서비스로 이동 ===== -->
 <section id="start" class="section section-soft" aria-labelledby="start-title">
   <div class="inner">
     <div class="start-box" data-reveal>
@@ -543,9 +573,10 @@
   </div>
 </footer>
 
-<script src="./js/main.js?v=20261208a" defer></script>
-<script src="./js/hero.js?v=20261208a" defer></script>
-<script src="./js/cursor.js?v=20261208a" defer></script>
+<script src="./js/video.js?v=20261208b" defer></script>
+<script src="./js/main.js?v=20261208b" defer></script>
+<script src="./js/hero.js?v=20261208b" defer></script>
+<script src="./js/cursor.js?v=20261208b" defer></script>
 <!-- 마우스 포인터. 장식이라 aria 에서 숨깁니다.
      JS 가 <html data-cursor="on"> 을 붙여야 보이고, 마우스가 있는 기기에서만 켜집니다. -->
 <div class="cursor" data-cursor-el aria-hidden="true"></div>

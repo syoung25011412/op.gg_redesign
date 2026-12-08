@@ -397,6 +397,14 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 .portrait-initial{
   font-size:150px;font-weight:900;color:rgba(255,255,255,.92);letter-spacing:-.06em;line-height:1;
 }
+/* 움직이는 원화. 아리에만 있고, 올라오면 정지 원화까지 덮습니다.
+   못 불러오거나 동작 줄이기이면 JS 가 숨겨 정지 원화로 돌아갑니다. */
+.portrait-video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center top;
+  opacity:0;transition:opacity 700ms var(--ease);
+}
+.portrait-video.is-on{opacity:1}
 /* 원화가 올라오면 글자 판을 덮습니다. 못 불러오면 hidden 이 되어 글자 판이 그대로 보입니다. */
 .portrait-art{
   position:absolute;inset:0;width:100%;height:100%;
@@ -821,8 +829,22 @@ html[data-intro="active"] .intro{
   background:
     radial-gradient(900px 620px at 50% 44%, #123A7E 0%, #0A214C 48%, #050F28 100%);
 }
+/* 배경 영상. 격자·문구 띠보다 뒤에 깔립니다.
+   못 불러오면 위 radial-gradient 가 그대로 남습니다(fail open). */
+.intro-video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;opacity:0;
+  transition:opacity 900ms var(--ease);
+  filter:saturate(1.05) contrast(1.02);
+}
+.intro-video.is-on{opacity:.62}
+/* 가운데 로고가 영상에 묻히지 않도록 중앙만 눌러 둡니다. */
+.intro-bg::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:radial-gradient(760px 520px at 50% 46%, rgb(5 15 40 / .72), rgb(5 15 40 / .18) 62%, rgb(5 15 40 / .55) 100%);
+}
 .intro-bg::after{      /* 옅은 격자 */
-  content:"";position:absolute;inset:0;opacity:.16;
+  content:"";position:absolute;inset:0;z-index:2;opacity:.16;
   background-image:
     linear-gradient(#78B5FF33 1px, transparent 1px),
     linear-gradient(90deg, #78B5FF33 1px, transparent 1px);
@@ -1084,7 +1106,36 @@ html[data-scrub="on"] .theme-figure img{
    화면 한가운데 오는 줄만 진하고, 멀어질수록 흐려집니다.
    --f(진하기)와 --s(크기)를 JS 가 꽂습니다.
    CSS 기본값이 1 이라 JS 가 꺼져 있으면 전부 또렷하게 보입니다. */
-.knowledge .inner{padding-top:0;padding-bottom:0}
+/* 게임 화면을 깔면서 이 카드만 어두운 면이 됩니다.
+   어두운 영상 위에 진한 글씨를 올릴 수는 없기 때문입니다. */
+.knowledge .inner{
+  padding-top:0;padding-bottom:0;
+  position:relative;isolation:isolate;
+  background:#061530;
+}
+/* overflow:hidden 을 쓰면 안쪽의 sticky 가 '카드 안'에 갇혀 영상이 따라오지 않습니다.
+   모서리만 잘라 내는 clip-path 는 스크롤 상자를 만들지 않아 sticky 가 살아 있고,
+   카드 바깥 그림자도 그대로 남습니다. */
+.kn-bg{position:absolute;inset:0;z-index:0;pointer-events:none;
+  clip-path:inset(0 round var(--card-radius));}
+/* 목록이 아주 길어서, 안쪽 틀을 화면에 붙여 두고 영상만 계속 보이게 합니다. */
+.kn-bg-hold{position:sticky;top:0;height:100vh;overflow:hidden}
+.kn-video{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 900ms var(--ease)}
+.kn-video.is-on{opacity:1}
+/* 글자가 먼저 읽혀야 합니다. 위아래를 더 짙게 눌러 제목과 꼬리말을 보호합니다. */
+.kn-bg-hold::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(180deg, rgb(6 21 48 / .92) 0%, rgb(6 21 48 / .62) 26%,
+                            rgb(6 21 48 / .62) 74%, rgb(6 21 48 / .92) 100%),
+    radial-gradient(120% 70% at 50% 50%, rgb(6 21 48 / .30), rgb(6 21 48 / .80));
+}
+.knowledge .kn-head,
+.knowledge .kn-list,
+.knowledge .kn-note{position:relative;z-index:1}
+.knowledge .kn-head h2{color:#F3F8FF}
+.knowledge .badge{color:#CFE2FF;background:rgb(143 195 255 / .18)}
+.knowledge .kn-line{color:#EDF4FF;text-shadow:0 2px 14px rgb(4 12 30 / .55)}
 .kn-head{padding:var(--card-pad) 0 0}
 .kn-list{
   display:flex;flex-direction:column;align-items:center;
@@ -1109,7 +1160,7 @@ html[data-scrub="on"] .theme-figure img{
   transition:opacity 190ms linear,transform 190ms var(--ease);
   will-change:opacity,transform;
 }
-.kn-line b{font-weight:900;color:var(--blue)}
+.knowledge .kn-line b{font-weight:900;color:#8FC3FF}
 .kn-ic{flex:none;width:1.2em;height:1.2em;display:block;
   filter:drop-shadow(0 2px 4px rgb(21 35 63 / .20));}
 .kn-a{transform-box:fill-box;transform-origin:center}
@@ -1135,7 +1186,46 @@ html[data-scrub="on"] .theme-figure img{
 @keyframes knRise {0%,100%{transform:translate(0,0)}50%{transform:translate(.6px,-1.6px)}}
 .kn-note{
   padding:0 0 var(--card-pad);
-  font-size:14px;color:var(--ink-3);text-align:center;
+  font-size:14px;color:#9FB4D8;text-align:center;
+}
+
+/* ---------- 23-2. 카드 입체감 (경로 · 취향 · 요약) ----------
+   히어로 카드와 같은 문법입니다.
+     .cards3d       묶음이 원근을 가집니다.
+     [data-card3d]  각 카드가 마우스를 따라 기울어집니다(JS 가 --rx/--ry 를 넣습니다).
+     [data-z]       카드 안 줄이 앞으로 뜨는 거리. 기울일 때 줄마다 다르게 밀립니다.
+   JS 가 없으면 --rx/--ry 가 0 이라 평범한 카드로 남습니다. */
+.cards3d{perspective:900px;perspective-origin:50% 50%}
+.cards3d [data-card3d]{
+  transform-style:preserve-3d;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(var(--lift,0px));
+}
+.cards3d [data-card3d][data-settle]{transition:transform 560ms var(--ease)}
+.cards3d [data-card3d] [data-z]{
+  transform:translateZ(calc(var(--z,0) * var(--on,0) * 1px));
+  transition:transform 320ms var(--ease);
+}
+/* 안쪽 면도 3D 를 이어받아야 data-z 가 먹습니다. */
+.cards3d .route-cards a,
+.cards3d a,
+.cards3d .recap-card,
+.cards3d .choice{transform-style:preserve-3d}
+/* 기울어진 쪽이 살짝 뜬 것처럼 보이도록 그림자를 같이 키웁니다. */
+.cards3d [data-card3d]{box-shadow:0 calc(var(--on,0) * 18px) calc(var(--on,0) * 38px) rgb(15 35 63 / calc(var(--on,0) * .16))}
+/* 이미 translateY 로 뜨는 hover 는 3D 와 겹치므로 끕니다. */
+.cards3d .route-cards a:hover,
+.cards3d .recap-card:hover,
+.cards3d .choice:hover{transform:none}
+.cards3d .recap-card:hover{box-shadow:none}
+
+@media (max-width:899px), (prefers-reduced-motion:reduce), (pointer:coarse){
+  .cards3d{perspective:none}
+  .cards3d [data-card3d],
+  .cards3d [data-card3d] [data-z]{transform:none}
+  .cards3d [data-card3d]{box-shadow:none}
+  .cards3d .route-cards a:hover,
+  .cards3d .choice:hover{transform:translateY(-3px)}
+  .cards3d .recap-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgb(15 35 63 / .1)}
 }
 
 /* ---------- 24. 마우스 포인터 ----------
