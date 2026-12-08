@@ -31,13 +31,13 @@
       document.querySelectorAll("[data-intro-inert]").forEach(el => {
         el.inert = false; el.removeAttribute("data-intro-inert");
       });
-    }, 6000);
+    }, 9000);
   }
 })();
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="./css/style.css?v=20261208e">
+<link rel="stylesheet" href="./css/style.css?v=20261208f">
 </head>
 <body>
 
@@ -49,7 +49,7 @@
     <!-- 배경 영상. 소리 없음·자동 재생·반복이며 장식이라 aria 에서 숨깁니다.
          못 불러오거나 동작 줄이기이면 poster 그림이 그대로 남습니다. -->
     <video class="intro-video" data-bgvideo poster="./video/intro.jpg"
-           muted loop playsinline preload="none" disablepictureinpicture
+           muted loop playsinline preload="auto" disablepictureinpicture
            aria-hidden="true" tabindex="-1">
       <source src="./video/intro.mp4" type="video/mp4">
     </video>
@@ -78,7 +78,7 @@
 
   <p class="intro-logo"><span>OP.GG</span></p>
 
-  <button type="button" class="intro-skip" data-intro-skip>건너뛰기</button>
+  <button type="button" class="intro-skip" data-intro-skip><span>건너뛰기</span></button>
 </div>
 
 <a class="skip-link" href="#intro">본문으로 바로가기</a>
@@ -234,14 +234,14 @@
     </div>
 
     <ul class="kn-list">
-        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ki1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF4FF"/><stop offset="1" stop-color="#BFD3F5"/></linearGradient></defs><rect x="2" y="2.6" width="20" height="20" rx="5.5" fill="#15233F" opacity=".16"/><rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#ki1)"/><path d="M7.5 2h9a5.5 5.5 0 0 1 5.5 5.5v1H2v-1A5.5 5.5 0 0 1 7.5 2Z" fill="#fff" opacity=".5"/><path d="M6 18 18 6" stroke="#5383E8" stroke-width="2.2" stroke-linecap="round"/><path d="M6 12h12" stroke="#6FA8FF" stroke-width="2.2" stroke-linecap="round"/><circle class="kn-a kn-pulse" cx="17.6" cy="17.6" r="2.3" fill="#12C2A8"/></svg><span>한 판은 <b>5대5</b>, 라인 셋과 정글 하나로 나뉘어요</span></li>
-        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ki2" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#FFE999"/><stop offset=".52" stop-color="#F2BE46"/><stop offset="1" stop-color="#BE8A13"/></linearGradient></defs><ellipse cx="12" cy="21.2" rx="6.6" ry="1.5" fill="#15233F" opacity=".16"/><g class="kn-a kn-flip"><circle cx="12" cy="11.6" r="8.8" fill="url(#ki2)"/><circle cx="12" cy="11.6" r="5.3" fill="none" stroke="#95690A" stroke-width="1.8" opacity=".75"/><path d="M6.6 7.6A7.4 7.4 0 0 1 11.8 4.6" stroke="#fff" stroke-width="1.9" stroke-linecap="round" fill="none" opacity=".7"/></g></svg><span>미니언은 <b>마지막 타격</b>을 넣어야 골드가 들어와요</span></li>
-        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ki3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6FCFF"/><stop offset="1" stop-color="#C4E4F7"/></linearGradient></defs><path d="M2.4 12S6 5.7 12 5.7 21.6 12 21.6 12 18 18.3 12 18.3 2.4 12 2.4 12Z" fill="url(#ki3)" stroke="#2E9BD6" stroke-width="1.7" stroke-linejoin="round"/><circle class="kn-a kn-blink" cx="12" cy="12" r="3.1" fill="#2E9BD6"/><circle cx="13.2" cy="10.8" r="1" fill="#fff" opacity=".85"/></svg><span><b>와드</b>를 설치하면 안 보이던 곳이 보여요</span></li>
-        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ki4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFB4FF"/><stop offset="1" stop-color="#6E42CE"/></linearGradient></defs><ellipse cx="12" cy="21.4" rx="5.4" ry="1.3" fill="#15233F" opacity=".16"/><g class="kn-a kn-spin"><path d="M12 2.4 21.6 12 12 21.1 2.4 12Z" fill="url(#ki4)"/><path d="M12 2.4 21.6 12 12 12Z" fill="#fff" opacity=".32"/></g></svg><span><b>드래곤과 바론</b>은 팀 전체를 강하게 만들어요</span></li>
-        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ki5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF7F9"/><stop offset="1" stop-color="#FBD9E1"/></linearGradient></defs><circle cx="12" cy="12" r="8.9" fill="url(#ki5)" stroke="#E2577A" stroke-width="1.7"/><path class="kn-a kn-tick" d="M12 12V6.6" stroke="#E2577A" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="12" r="1.35" fill="#E2577A"/></svg><span>죽으면 <b>부활까지 기다리는 시간</b>이 점점 길어져요</span></li>
-        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ki6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43557A"/><stop offset="1" stop-color="#15233F"/></linearGradient></defs><rect x="3" y="5.4" width="18" height="16.6" rx="5" fill="#15233F" opacity=".34"/><g class="kn-a kn-press"><rect x="3" y="2.6" width="18" height="17" rx="5" fill="url(#ki6)"/><rect x="4.6" y="4.1" width="14.8" height="5" rx="2.6" fill="#fff" opacity=".14"/><path d="M9.5 15.9V7.2h3.4c1.8 0 2.9 1 2.9 2.5 0 1.2-.7 2-1.8 2.3l2.1 3.9h-2.2l-1.8-3.7h-.8v3.7z" fill="#fff"/></g></svg><span>스킬은 Q·W·E·R, 그중 <b>R이 궁극기</b>예요</span></li>
-        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ki7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1D4"/><stop offset="1" stop-color="#F0BC6A"/></linearGradient></defs><ellipse cx="12" cy="20.6" rx="7.6" ry="1.4" fill="#15233F" opacity=".16"/><path d="M12 2.8 20.8 19.4H3.2Z" fill="url(#ki7)" stroke="#D1820F" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 2.8 16.4 11H7.6Z" fill="#fff" opacity=".42"/><circle class="kn-a kn-glow" cx="12" cy="14.4" r="2.5" fill="#D1820F"/></svg><span>상대 <b>넥서스</b>를 부수면 그 판이 끝나요</span></li>
-        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ki8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0FBF5"/><stop offset="1" stop-color="#C8EDD9"/></linearGradient></defs><circle cx="12" cy="12" r="8.9" fill="url(#ki8)"/><path class="kn-a kn-rise" d="M7.4 14.9 10.8 10.9l2.6 2.3L16.8 8.9" stroke="#0E9F6E" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>라인전에서 시작해 <b>교전과 오브젝트</b>로 커져요</span></li>
+        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 21.2 12 12 21.2 2.8 12Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity=".45"/><path class="kn-a kn-lane" style="--i:0" pathLength="1" d="M5.6 9.6 14.4 18.4" stroke="#8FC3FF" stroke-width="1.7" stroke-linecap="round"/><path class="kn-a kn-lane" style="--i:1" pathLength="1" d="M7.6 7.6 16.4 16.4" stroke="#8FC3FF" stroke-width="1.7" stroke-linecap="round"/><path class="kn-a kn-lane" style="--i:2" pathLength="1" d="M9.6 5.6 18.4 14.4" stroke="#8FC3FF" stroke-width="1.7" stroke-linecap="round"/></svg><span>한 판은 <b>5대5</b>, 라인 셋과 정글 하나로 나뉘어요</span></li>
+        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="kn-a kn-flip"><circle cx="12" cy="12" r="8.4" stroke="#FFD166" stroke-width="1.8"/><circle cx="12" cy="12" r="4.7" stroke="#FFD166" stroke-width="1.4" opacity=".55"/><path d="M12 8.6v6.8" stroke="#FFD166" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></g></svg><span>미니언은 <b>마지막 타격</b>을 넣어야 골드가 들어와요</span></li>
+        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.6 12S6.4 6.4 12 6.4 21.4 12 21.4 12 17.6 17.6 12 17.6 2.6 12 2.6 12Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity=".55"/><circle class="kn-a kn-ward" cx="12" cy="12" r="3.4" stroke="#7DE2D1" stroke-width="1.5"/><circle class="kn-a kn-scan" cx="12" cy="12" r="2.1" fill="#7DE2D1"/></svg><span><b>와드</b>를 설치하면 안 보이던 곳이 보여요</span></li>
+        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="kn-a kn-orbit" d="M12 3 19.8 7.5v9L12 21l-7.8-4.5v-9Z" stroke="#C3A6FF" stroke-width="1.7" stroke-linejoin="round"/><circle class="kn-a kn-core" cx="12" cy="12" r="2.7" fill="#C3A6FF"/></svg><span><b>드래곤과 바론</b>은 팀 전체를 강하게 만들어요</span></li>
+        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="#FF9FB4" stroke-width="1.6" opacity=".7"/><path class="kn-a kn-hand" d="M12 12V6.2" stroke="#FF9FB4" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.2" fill="#FF9FB4"/></svg><span>죽으면 <b>부활까지 기다리는 시간</b>이 점점 길어져요</span></li>
+        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.6" y="6.4" width="16.8" height="14.4" rx="4.4" stroke="currentColor" stroke-width="1.5" opacity=".3"/><g class="kn-a kn-press"><rect x="3.6" y="3.2" width="16.8" height="14.4" rx="4.4" fill="#0C1A32" stroke="currentColor" stroke-width="1.6"/><path d="M9.6 14.4V6.5h3.2c1.7 0 2.7.9 2.7 2.3 0 1.1-.6 1.9-1.7 2.2l2 3.4h-2l-1.7-3.2h-.7v3.2z" fill="#8FC3FF"/></g></svg><span>스킬은 Q·W·E·R, 그중 <b>R이 궁극기</b>예요</span></li>
+        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle class="kn-a kn-burst" cx="12" cy="12" r="5.6" stroke="#FFC978" stroke-width="1.5"/><path d="M12 3.2 19.2 12 12 20.8 4.8 12Z" stroke="#FFC978" stroke-width="1.7" stroke-linejoin="round"/><path d="M4.8 12h14.4" stroke="#FFC978" stroke-width="1.1" opacity=".45"/></svg><span>상대 <b>넥서스</b>를 부수면 그 판이 끝나요</span></li>
+        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.2 3.8v16h15.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".38"/><path class="kn-a kn-draw" pathLength="1" d="M6.4 16.4 10.4 12l2.8 2.6 5-6.2" stroke="#6EE7B7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>라인전에서 시작해 <b>교전과 오브젝트</b>로 커져요</span></li>
     </ul>
 
     <p class="kn-note">게임을 한 번도 안 해봤어도 괜찮아요. 여기까지만 알면 다음 내용이 따라옵니다.</p>
@@ -580,10 +580,10 @@
   </div>
 </footer>
 
-<script src="./js/video.js?v=20261208e" defer></script>
-<script src="./js/main.js?v=20261208e" defer></script>
-<script src="./js/hero.js?v=20261208e" defer></script>
-<script src="./js/cursor.js?v=20261208e" defer></script>
+<script src="./js/video.js?v=20261208f" defer></script>
+<script src="./js/main.js?v=20261208f" defer></script>
+<script src="./js/hero.js?v=20261208f" defer></script>
+<script src="./js/cursor.js?v=20261208f" defer></script>
 <!-- 마우스 포인터. 장식이라 aria 에서 숨깁니다.
      JS 가 <html data-cursor="on"> 을 붙여야 보이고, 마우스가 있는 기기에서만 켜집니다. -->
 <div class="cursor" data-cursor-el aria-hidden="true"></div>

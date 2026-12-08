@@ -31,6 +31,11 @@
   };
 
   list.forEach(el => {
+    /* 인트로 영상은 preload="auto" 라, 이 스크립트(defer)가 돌기 전에 이미
+       loadeddata 가 지나가 있을 수 있습니다. 그러면 once 리스너는 영영
+       불리지 않고 .is-on 이 안 붙어, 다 받아 둔 영상이 poster 뒤에 숨습니다.
+       그래서 지금 상태를 먼저 확인합니다(HAVE_CURRENT_DATA = 2). */
+    if (el.readyState >= 2) el.classList.add('is-on');
     el.addEventListener('loadeddata', () => el.classList.add('is-on'), { once: true });
     /* 한 번 실패하면 더 조르지 않습니다. 느린 회선에서 같은 파일을 반복해 받게 됩니다. */
     el.addEventListener('error', () => {

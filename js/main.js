@@ -792,7 +792,11 @@
     const box = $('#intro-overlay');
     if (!box || !cfg || !cfg.show) return;
 
-    const AUTO_MS = 2900;          /* 자동으로 사라지기까지 */
+    /* 배경 영상은 11초짜리입니다. 예전 2.9초는 preload="none" 으로 받기 시작한
+       영상이 겨우 첫 장면을 띄울 무렵 닫히는 길이였습니다. 5.6초로 늘려
+       띠가 한 바퀴 돌고 영상도 흐르는 것이 보이게 합니다.
+       대신 건너뛰기 버튼에 남은 시간을 띠로 그려, 기다림이 끝이 보이게 합니다. */
+    const AUTO_MS = 5600;          /* 자동으로 사라지기까지 */
     const OUT_MS = 520;            /* 퇴장 연출 길이 (CSS introOut 과 맞춤) */
     const root = document.documentElement;
     const skip = $('[data-intro-skip]');
@@ -843,6 +847,8 @@
     if (skip) skip.addEventListener('click', close);
     document.addEventListener('keydown', onKey);
     autoTimer = setTimeout(close, AUTO_MS);
+    /* 남은 시간을 버튼 테두리에 띠로 그립니다. CSS 가 --introDur 만큼 돌립니다. */
+    if (skip) skip.style.setProperty('--dur', AUTO_MS + 'ms');
 
     /* 건너뛰기 버튼에 포커스를 두어, 탭 이동이 인트로 안에서 시작되게 합니다. */
     if (skip) skip.focus({ preventScroll: true });
