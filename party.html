@@ -12,8 +12,14 @@
 <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
 <link rel="preconnect" href="https://ddragon.leagueoflegends.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="./css/event.css?v=20261208b">
-<link rel="stylesheet" href="./css/theme-party.css?v=20261208b">
+<link rel="stylesheet" href="./css/event.css?v=20261208c">
+<link rel="stylesheet" href="./css/theme-party.css?v=20261208c">
+
+<!-- Three.js 는 레포 안에 넣어 두었습니다. CDN 이 막힌 곳에서도 그대로 돌아갑니다.
+     importmap 을 못 읽는 브라우저에서는 모듈이 실행되지 않고 CSS 배경만 남습니다. -->
+<script type="importmap">
+{ "imports": { "three": "./js/vendor/three.module.min.js" } }
+</script>
 </head>
 <body class="hall">
 
@@ -21,6 +27,8 @@
 
 <!-- 배경 빛 -->
 <div class="hall-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<!-- 떠다니는 유리 조각 (Three.js). 좁은 화면·터치·모션 축소에서는 만들지 않습니다. -->
+<canvas class="glass-canvas" data-glass aria-hidden="true"></canvas>
 <div class="particles" aria-hidden="true" data-particles="18" data-colors="#C9A6FF,#FFD166,#6D5CF5,#F3EDFF"></div>
 
 <!-- ===== 상단 바 ===== -->
@@ -45,6 +53,17 @@
   <ul class="pane-grid" data-panes></ul>
 
   <p class="hall-note" data-pane-count></p>
+
+  <!-- ===== 소환사의 컵 연표 =====
+       내용은 js/party.js 아래쪽 ERAS 배열에서 관리합니다. -->
+  <section class="era" aria-labelledby="era-title">
+    <h2 class="era-title" id="era-title">
+      열여섯 번의 가을
+      <span>2011년부터 지금까지, 소환사의 컵을 든 팀들이에요.</span>
+    </h2>
+    <ol class="era-list" data-era></ol>
+    <p class="era-note">결승 결과만 간추린 표입니다. 각 해의 자세한 내용은 위 유리 패널에서 볼 수 있어요.</p>
+  </section>
 
   <footer class="hall-foot">
     <p>OP.GG · 학생 제작 체험형 소개 페이지 / 비공식 · 시각디자인학과 2601110267 조서영<br>
@@ -93,9 +112,10 @@
   </div>
 </dialog>
 
-<script src="./js/event.js?v=20261208b" defer></script>
+<script src="./js/event.js?v=20261208c" defer></script>
 <div class="cursor" data-cursor-el aria-hidden="true"></div>
-<script src="./js/party.js?v=20261208b" defer></script>
-<script src="./js/cursor.js?v=20261208b" defer></script>
+<script src="./js/party.js?v=20261208c" defer></script>
+<script type="module" src="./js/glass.js?v=20261208c"></script>
+<script src="./js/cursor.js?v=20261208c" defer></script>
 </body>
 </html>

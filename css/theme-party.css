@@ -323,3 +323,164 @@
   .pane,.pane-shot img{transition:none}
   .moment[open]{animation:none}
 }
+
+/* ============================================================
+   유리 배경 (Three.js 캔버스)
+   화면 맨 뒤에 고정으로 깔립니다. 글과 패널은 모두 그 위의 HTML 입니다.
+   스크립트가 안 돌면 .is-on 이 안 붙어 투명하게 남고, 단색 바탕만 보입니다.
+   ============================================================ */
+.glass-canvas{
+  position:fixed;inset:0;z-index:0;
+  width:100%;height:100%;
+  pointer-events:none;
+  opacity:0;transition:opacity 1400ms var(--ease);
+}
+.glass-canvas.is-on{opacity:.85}
+.hall-main{position:relative;z-index:1}
+.hall-bar{z-index:5}
+
+/* ============================================================
+   유리 질감 강화
+   한 겹이 아니라 네 겹을 겹칩니다.
+     1) 배경 흐림 (backdrop-filter)  — 뒤가 비치는 느낌
+     2) 표면 그라데이션              — 유리판의 두께
+     3) 가장자리 림 라이트           — 모서리가 빛을 받는 선
+     4) 커서를 따라 도는 반사         — JS 가 --mx/--my 를 넣습니다
+   ============================================================ */
+.pane{
+  background:
+    linear-gradient(152deg, rgba(36,21,82,.46), rgba(12,6,34,.40) 46%, rgba(28,18,72,.50));
+  backdrop-filter:blur(22px) saturate(1.65) brightness(1.06);
+  -webkit-backdrop-filter:blur(22px) saturate(1.65) brightness(1.06);
+  box-shadow:
+    0 30px 64px rgba(6,2,22,.58),
+    0 3px 12px rgba(6,2,22,.40),
+    inset 0 1.5px 0 rgba(255,255,255,.50),
+    inset 0 -1px 0 rgba(255,255,255,.12),
+    inset 1px 0 0 rgba(255,255,255,.13),
+    inset -1px 0 0 rgba(255,255,255,.13),
+    0 0 0 1px rgba(255,255,255,.07);
+}
+.pane:hover,.pane:focus-visible{
+  box-shadow:
+    0 40px 84px rgba(6,2,22,.66),
+    0 3px 12px rgba(6,2,22,.44),
+    inset 0 1.5px 0 rgba(255,255,255,.62),
+    inset 0 -1px 0 rgba(255,255,255,.16),
+    inset 1px 0 0 rgba(255,255,255,.18),
+    inset -1px 0 0 rgba(255,255,255,.18),
+    0 0 0 1px rgba(255,255,255,.12);
+}
+
+/* 표면 — 커서를 따라 도는 반사 한 점을 더합니다.
+   --mx/--my 가 없으면 위쪽 가운데에 가만히 있습니다. */
+.pane-glass{
+  background:
+    radial-gradient(180px 150px at var(--mx,50%) var(--my,4%),
+                    rgba(255,255,255,.26), rgba(255,255,255,0) 68%),
+    linear-gradient(158deg, rgba(255,255,255,.10), rgba(255,255,255,0) 46%, rgba(255,255,255,.055));
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.15),
+    inset 0 1.5px 0 rgba(255,255,255,.46),
+    inset 0 -1px 0 rgba(255,255,255,.10);
+  transition:background 240ms linear;
+}
+
+/* 유리 두께 — 가장자리만 더 세게 흐려 굴절처럼 보이게 합니다. */
+@supports ((-webkit-mask-composite: xor) or (mask-composite: exclude)){
+  .pane-rim{
+    backdrop-filter:blur(12px) saturate(1.4) brightness(1.08);
+    -webkit-backdrop-filter:blur(12px) saturate(1.4) brightness(1.08);
+  }
+}
+
+/* 아주 옅은 알갱이 — 매끈한 면이 플라스틱처럼 보이는 걸 막아 줍니다. */
+.pane::after{
+  content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;
+  opacity:.055;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 글자 띠도 같은 문법으로 맞춥니다. */
+.pane-info{
+  background:rgba(12,6,34,.40);
+  backdrop-filter:blur(20px) saturate(1.4);
+  -webkit-backdrop-filter:blur(20px) saturate(1.4);
+  border-top:1px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+}
+
+/* 장면 그림이 없는 패널 — 빈 칸이 아니라 '맑은 유리판'으로 읽히게 둡니다. */
+.pane.is-blank{
+  background:linear-gradient(152deg, rgba(44,27,96,.44), rgba(16,8,44,.36) 48%, rgba(34,21,80,.48));
+}
+.pane.is-blank .pane-glass{
+  background:
+    radial-gradient(200px 170px at var(--mx,50%) var(--my,4%),
+                    rgba(255,255,255,.30), rgba(255,255,255,0) 70%),
+    linear-gradient(158deg, rgba(255,255,255,.12), rgba(255,255,255,0) 48%, rgba(255,255,255,.07));
+}
+
+/* ============================================================
+   소환사의 컵 연표
+   ============================================================ */
+.era{max-width:1000px;margin:clamp(52px,7vw,104px) auto 0;padding:0 clamp(14px,2.4vw,24px)}
+.era-title{
+  margin:0 0 clamp(18px,2.4vw,30px);
+  font-size:clamp(24px,3.4vw,40px);font-weight:900;letter-spacing:-.035em;
+  color:var(--ink);text-align:center;
+}
+.era-title span{
+  display:block;margin-top:10px;
+  font-size:clamp(13px,1.3vw,15px);font-weight:500;letter-spacing:-.01em;
+  color:#B3A2DC;
+}
+.era-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.era-list li{
+  display:grid;grid-template-columns:62px 1fr;gap:3px clamp(14px,2vw,22px);align-items:baseline;
+  padding:clamp(13px,1.6vw,18px) clamp(16px,2vw,24px);
+  border-radius:16px;
+  background:linear-gradient(152deg, rgba(36,21,82,.52), rgba(12,6,34,.44) 50%, rgba(28,18,72,.54));
+  backdrop-filter:blur(18px) saturate(1.5);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.34),
+    inset 0 -1px 0 rgba(255,255,255,.08),
+    0 0 0 1px rgba(255,255,255,.06),
+    0 12px 28px rgba(6,2,22,.32);
+  transition:transform 320ms var(--ease), box-shadow 320ms var(--ease);
+}
+.era-list li:hover{
+  transform:translateX(4px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.48),
+    inset 0 -1px 0 rgba(255,255,255,.12),
+    0 0 0 1px rgba(255,255,255,.12),
+    0 16px 34px rgba(6,2,22,.4);
+}
+.era-list li b{
+  grid-row:span 2;align-self:center;
+  font-size:clamp(17px,1.9vw,22px);font-weight:900;letter-spacing:-.02em;
+  color:#DCC6FF;font-variant-numeric:tabular-nums;
+}
+.era-list li div{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.era-list li strong{font-size:clamp(15px,1.6vw,18px);font-weight:800;color:#fff;letter-spacing:-.02em}
+.era-list li span{
+  font-size:12px;font-weight:700;color:var(--point);
+  padding:3px 9px;border-radius:999px;background:rgba(255,209,102,.12);
+  font-variant-numeric:tabular-nums;
+}
+.era-list li p{grid-column:2;margin:0;font-size:13px;line-height:1.6;color:#BCA9E8}
+.era-note{
+  margin:clamp(16px,2vw,22px) 0 0;text-align:center;
+  font-size:12px;line-height:1.7;color:#A795CE;
+}
+
+@media (max-width:620px){
+  .era-list li{grid-template-columns:52px 1fr}
+  .era-list li b{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .glass-canvas{transition:none}
+  .era-list li,.pane-glass{transition:none}
+}
