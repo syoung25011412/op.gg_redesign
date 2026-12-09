@@ -73,9 +73,36 @@
   document.addEventListener('mouseleave', () => flag('data-out', true));
   window.addEventListener('blur', () => flag('data-out', true));
 
+  /* ── 모달이 열려 있는 동안은 그림 커서를 비킵니다 ──────────────
+     <dialog>.showModal() 로 연 창은 브라우저의 top layer 에 올라갑니다.
+     top layer 는 z-index 와 상관없이 언제나 가장 위에 그려지므로,
+     z-index:10000 인 그림 커서가 모달 뒤로 숨습니다.
+     게다가 cursor:none 이 걸려 있어 네이티브 커서도 없습니다.
+     결과는 「모달을 열면 마우스가 아예 사라진다」입니다.
+     (party.html 의 명장면 창에서 그랬습니다.)
+
+     top layer 에 같이 올라갈 방법이 없으니, 모달이 열린 동안에는
+     그림 커서를 끄고 네이티브 커서를 돌려줍니다. 네이티브 커서는
+     운영체제가 그리므로 top layer 보다도 위에 있습니다.
+     그림은 CSS 의 cursor:url() 이 그대로 쓰므로 모양은 유지됩니다. */
+  const modalIsOpen = () => !!document.querySelector('dialog[open]');
+
+  const syncCursor = () => {
+    if (!finePointer.matches) { root.removeAttribute('data-cursor'); return; }
+    if (modalIsOpen()) root.removeAttribute('data-cursor');
+    else root.setAttribute('data-cursor', 'on');
+  };
+
+  /* dialog 는 열릴 때 알려 주는 이벤트가 없습니다. open 속성이 붙고 떨어지는 것을 봅니다.
+     details 의 open 도 같이 걸리지만, 확인은 dialog[open] 만 보므로 결과는 같습니다. */
+  if ('MutationObserver' in window) {
+    new MutationObserver(syncCursor).observe(document.documentElement, {
+      subtree: true, attributes: true, attributeFilter: ['open']
+    });
+  }
+  /* close 는 거품이 일지 않습니다. 캡처 단계에서 받습니다. */
+  document.addEventListener('close', syncCursor, true);
+
   /* 마우스를 빼고 터치로 넘어가면 커서를 끕니다. */
-  finePointer.addEventListener('change', mq => {
-    if (mq.matches) root.setAttribute('data-cursor', 'on');
-    else root.removeAttribute('data-cursor');
-  });
+  finePointer.addEventListener('change', syncCursor);
 })();
