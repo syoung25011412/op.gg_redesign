@@ -421,7 +421,7 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 .portrait-initial{
   font-size:150px;font-weight:900;color:rgba(255,255,255,.92);letter-spacing:-.06em;line-height:1;
 }
-/* 움직이는 원화. 아리에만 있고, 올라오면 정지 원화까지 덮습니다.
+/* 움직이는 원화. 챔피언마다 하나씩 있고, 올라오면 정지 원화까지 덮습니다.
    못 불러오거나 동작 줄이기이면 JS 가 숨겨 정지 원화로 돌아갑니다. */
 .portrait-video{
   position:absolute;inset:0;width:100%;height:100%;
@@ -1570,4 +1570,79 @@ html[data-cursor="on"] .cursor[data-down]{filter:brightness(1.18) drop-shadow(0 
   .cursor{display:none}
   .kn-line{opacity:1;transform:none}
   .section .inner{box-shadow:none;border:1px solid var(--line)}
+}
+
+/* ---------- 20. 2026-12-09 추가: 취향 4칸 · 챔피언 전환 · 뉴비 출구 ---------- */
+
+/* 취향이 셋에서 넷으로 늘었습니다. 넓으면 네 칸, 중간은 2x2, 좁으면 한 줄.
+   위쪽 @media(max-width:900px) 의 1fr 규칙과 특정도가 같은데 이 블록이 파일
+   뒤쪽이라 순서로 이쪽이 이깁니다. 그래서 세 구간을 전부 직접 끊어 둡니다. */
+@media (min-width:1181px){
+  .choice-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:1180px) and (min-width:901px){
+  .choice-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  .choice-grid{grid-template-columns:1fr}
+}
+
+/* 소환사 이름 위의 작은 이름표. 「SAMPLE#KR1」 이 뭔지 모르는 사람을 위한 줄입니다. */
+.preview-who{
+  font-size:11.5px;font-weight:700;letter-spacing:.04em;
+  color:var(--ink-3);margin-bottom:5px;
+}
+
+/* 한 취향에 챔피언이 둘 — 둘 사이를 오가는 단추 */
+.champ-switch{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.champ-switch:empty{display:none}
+.champ-swap{
+  padding:9px 16px;min-height:40px;border-radius:999px;
+  border:1.5px solid var(--line-strong);background:#fff;
+  font-size:14px;font-weight:700;color:var(--ink-2);
+  transition:border-color var(--t-tap) var(--ease),color var(--t-tap) var(--ease),background-color var(--t-tap) var(--ease);
+}
+.champ-swap:hover{border-color:var(--blue);color:var(--blue)}
+.champ-swap[aria-pressed="true"]{
+  border-color:var(--blue);background:var(--blue);color:#fff;
+}
+
+/* 챔피언을 보고 가장 먼저 알고 싶은 셋 — 자리 · 한 줄 · 난이도 */
+.champ-facts{
+  margin:26px 0 0;padding:0;
+  display:grid;gap:14px 26px;grid-template-columns:repeat(2,minmax(0,auto));
+}
+.champ-facts > div{min-width:0}
+.champ-facts dt{
+  font-size:11.5px;font-weight:700;letter-spacing:.04em;
+  color:var(--ink-3);margin-bottom:5px;
+}
+.champ-facts dd{margin:0;font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.5}
+.champ-level{
+  display:inline-block;padding:4px 11px;border-radius:999px;
+  font-size:13px;font-weight:800;
+  background:#EAF1FF;color:var(--blue);
+}
+.champ-level[data-level="쉬움"]{background:#E6F6EC;color:#1A7F43}
+.champ-level[data-level="보통"]{background:#FFF4E0;color:#9A6400}
+.champ-level[data-level="어려움"]{background:#FDECEC;color:#B3322F}
+
+/* 게임을 한 번도 안 해본 사람을 위한 출구 */
+.start-sub{display:block}
+.start-sub-note{
+  margin:7px 0 0;font-size:14px;line-height:1.7;color:var(--ink-3);
+  max-width:46ch;
+}
+.start-sub-actions{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+
+@media (max-width:760px){
+  .champ-facts{margin-top:20px;gap:12px 18px}
+  .champ-facts dd{font-size:14.5px}
+  .champ-switch{margin-top:13px}
+  .champ-swap{padding:8px 14px;font-size:13.5px}
+  .start-sub-note{font-size:13px}
+}
+.record-who{
+  display:block;font-size:11.5px;font-weight:700;letter-spacing:.04em;
+  color:var(--ink-3);margin-bottom:4px;
 }

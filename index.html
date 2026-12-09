@@ -37,7 +37,7 @@
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="./css/style.css?v=20261209b">
+<link rel="stylesheet" href="./css/style.css?v=20261209d">
 </head>
 <body>
 
@@ -181,13 +181,14 @@
           <div class="tilt-inner" data-tilt-inner>
             <span class="tilt-shadow" aria-hidden="true"></span>
 
-            <div class="preview" role="img" aria-label="OP.GG 전적 요약 화면 예시. 승률 60퍼센트, 최근 20게임.">
+            <div class="preview" role="img" aria-label="OP.GG 전적 요약 화면 예시. 소환사 이름 SAMPLE#KR1, 승률 60퍼센트, 최근 20게임.">
               <!-- 홀로그램 포일. WebGL 이 되면 셰이더가, 안 되면 CSS 그라데이션이 그립니다. -->
               <canvas class="preview-foil" data-foil aria-hidden="true"></canvas>
               <div class="preview-bar" data-z="12"><i></i><i></i><i></i></div>
               <div class="preview-body">
+                <p class="preview-who" data-z="28">소환사 이름</p>
                 <p class="preview-id" data-z="26">SAMPLE#KR1</p>
-                <p class="preview-sub" data-z="22">최근 20게임 · 개인/2인 랭크</p>
+                <p class="preview-sub" data-z="22">최근 20게임 · 혼자나 둘이 하는 순위 경기</p>
                 <div class="preview-stat" data-z="44">
                   <strong data-hero-count>60<small>%</small></strong>
                   <span>승률<br><b>12승 8패</b></span>
@@ -198,7 +199,7 @@
                   <i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
                 </div>
                 <div class="preview-chips" data-z="54">
-                  <span class="chip">기동성</span><span class="chip">아리</span><span class="chip">KDA 4.0</span>
+                  <span class="chip">기동성</span><span class="chip">에코</span><span class="chip">KDA 4.0</span>
                 </div>
               </div>
             </div>
@@ -259,7 +260,7 @@
         <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="#FF9FB4" stroke-width="1.6" opacity=".7"/><path class="kn-a kn-hand" d="M12 12V6.2" stroke="#FF9FB4" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.2" fill="#FF9FB4"/></svg><span>죽으면 <b>부활까지 기다리는 시간</b>이 점점 길어져요</span></li>
         <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.6" y="6.4" width="16.8" height="14.4" rx="4.4" stroke="currentColor" stroke-width="1.5" opacity=".3"/><g class="kn-a kn-press"><rect x="3.6" y="3.2" width="16.8" height="14.4" rx="4.4" fill="#0C1A32" stroke="currentColor" stroke-width="1.6"/><path d="M9.6 14.4V6.5h3.2c1.7 0 2.7.9 2.7 2.3 0 1.1-.6 1.9-1.7 2.2l2 3.4h-2l-1.7-3.2h-.7v3.2z" fill="#8FC3FF"/></g></svg><span>스킬은 Q·W·E·R, 그중 <b>R이 궁극기</b>예요</span></li>
         <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle class="kn-a kn-burst" cx="12" cy="12" r="5.6" stroke="#FFC978" stroke-width="1.5"/><path d="M12 3.2 19.2 12 12 20.8 4.8 12Z" stroke="#FFC978" stroke-width="1.7" stroke-linejoin="round"/><path d="M4.8 12h14.4" stroke="#FFC978" stroke-width="1.1" opacity=".45"/></svg><span>상대 <b>넥서스</b>를 부수면 그 판이 끝나요</span></li>
-        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.2 3.8v16h15.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".38"/><path class="kn-a kn-draw" pathLength="1" d="M6.4 16.4 10.4 12l2.8 2.6 5-6.2" stroke="#6EE7B7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>라인전에서 시작해 <b>교전과 오브젝트</b>로 커져요</span></li>
+        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.2 3.8v16h15.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".38"/><path class="kn-a kn-draw" pathLength="1" d="M6.4 16.4 10.4 12l2.8 2.6 5-6.2" stroke="#6EE7B7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>처음엔 <b>각자 자리에서</b> 싸우다, 나중엔 <b>다 같이 모여</b> 싸워요</span></li>
     </ul>
 
     <p class="kn-note">게임을 한 번도 안 해봤어도 괜찮아요. 여기까지만 알면 다음 내용이 따라옵니다.</p>
@@ -293,6 +294,15 @@
         <span class="choice-desc" data-z="22">복잡한 조작보다 기본부터 익히고 싶어요.</span>
       </button>
 
+      <button type="button" class="choice" role="radio" aria-checked="false" data-card3d data-choice="ranged">
+        <span class="choice-icon" data-z="46" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" stroke="currentColor" stroke-width="3.4"/><circle cx="24" cy="24" r="6" stroke="currentColor" stroke-width="3.4"/><path d="M24 3v8M24 37v8M3 24h8M37 24h8" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
+        </span>
+        <span class="choice-check" data-z="54" aria-hidden="true">선택됨</span>
+        <strong data-z="34">멀리서 공격</strong>
+        <span class="choice-desc" data-z="22">안전한 거리에서 맞히며 싸우고 싶어요.</span>
+      </button>
+
       <button type="button" class="choice" role="radio" aria-checked="false" data-card3d data-choice="support">
         <span class="choice-icon" data-z="46" aria-hidden="true">
           <svg viewBox="0 0 48 48" fill="none"><circle cx="17" cy="18" r="6" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="20" r="5" stroke="currentColor" stroke-width="4"/><path d="M7 38c0-5.5 4.5-9 10-9s10 3.5 10 9M29 38c0-4.2 2.4-7 6-7s6 2.8 6 7" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
@@ -323,29 +333,38 @@
            불러오지 못하면 아래 글자 판이 그대로 보입니다. -->
       <figure class="champ-figure" data-reveal>
         <div class="portrait" data-champ-portrait>
-          <span class="portrait-initial" data-champ-initial>A</span>
+          <span class="portrait-initial" data-champ-initial>E</span>
           <img class="portrait-art" data-champ-art src="" alt="" loading="lazy" decoding="async">
-          <!-- 아리에만 움직이는 원화가 있습니다. 다른 챔피언을 고르면 JS 가 이걸 숨기고
-               위의 정지 원화로 돌아갑니다. -->
-          <video class="portrait-video" data-champ-video data-bgvideo poster="./video/ahri.jpg"
+          <!-- 챔피언마다 제 영상이 있습니다. src 는 JS 가 갈아 끼웁니다.
+               JS 가 꺼져 있으면 hidden 인 채로 남고, 위의 정지 원화가 그대로 보입니다. -->
+          <video class="portrait-video" data-champ-video data-bgvideo poster="./video/champ/ekko.jpg"
                  muted loop playsinline preload="none" disablepictureinpicture
-                 aria-hidden="true" tabindex="-1" hidden>
-            <source src="./video/ahri.mp4" type="video/mp4">
-          </video>
+                 aria-hidden="true" tabindex="-1" hidden></video>
           <span class="portrait-tag" data-champ-credit>이미지 · Riot Games</span>
         </div>
         <figcaption>
-          <strong data-champ-label>AHRI / 아리</strong>
+          <strong data-champ-label>EKKO / 에코</strong>
           <span>소개를 위한 예시 챔피언</span>
         </figcaption>
+        <!-- 한 취향에 챔피언이 둘입니다. JS 가 단추 두 개를 그립니다. -->
+        <div class="champ-switch" data-champ-switch role="group" aria-label="같은 취향의 다른 챔피언 보기"></div>
       </figure>
 
       <div data-reveal data-reveal-delay="1">
         <!-- 아직 아무것도 고르지 않았을 때 '선택한 취향'이라고 쓰면 거짓말이 됩니다.
              고르기 전에는 '추천 예시', 고른 뒤에는 '선택한 취향'으로 바뀝니다. -->
         <p class="chip chip-soft"><span data-champ-pref-label>추천 예시</span>: <b data-champ-pref>기동성</b></p>
-        <h2 id="champion-title" data-champ-title>움직임으로<br>기회를 만드는 아리.</h2>
-        <p class="lead" data-champ-lead>마법과 이동을 활용하는 챔피언을<br>쉬운 설명부터 만나보세요.</p>
+        <h2 id="champion-title" data-champ-title>시간을 되감아<br>다시 덤비는 에코.</h2>
+
+        <!-- 초심자가 챔피언을 보고 가장 먼저 알고 싶어 하는 셋 —
+             어느 자리에서 뛰는지 · 뭘 하는 애인지 · 어려운지. -->
+        <dl class="champ-facts" data-reveal>
+          <div><dt>주로 서는 자리</dt><dd data-champ-role>가운데(미드) · 정글</dd></div>
+          <div><dt>한 줄로 말하면</dt><dd data-champ-one>시간을 되감아 위험에서 빠져나와요</dd></div>
+          <div><dt>처음 배우기</dt><dd><span class="champ-level" data-champ-level data-level="어려움">어려움</span></dd></div>
+        </dl>
+
+        <p class="lead" data-champ-lead>잘못 들어가도 되돌릴 수 있는 챔피언을<br>쉬운 설명부터 만나보세요.</p>
 
         <div class="tabs" role="tablist" aria-label="챔피언 설명 보기">
           <button type="button" role="tab" id="tab-trait" aria-controls="panel-champ" aria-selected="true" data-tab="trait">특징</button>
@@ -387,8 +406,9 @@
       <div class="record-card" data-reveal data-reveal-delay="1">
         <div class="record-head">
           <div>
+            <span class="record-who">소환사 이름</span>
             <strong>SAMPLE#KR1</strong>
-            <span>최근 20게임 · 개인/2인 랭크 · 고정 예시</span>
+            <span>최근 20게임 · 혼자나 둘이 하는 순위 경기 · 고정 예시</span>
           </div>
           <span class="chip chip-soft">예시 데이터</span>
         </div>
@@ -428,7 +448,7 @@
 
         <div class="q-list" role="group" aria-labelledby="guide-title">
           <button type="button" class="q-item" data-question="champ" aria-pressed="false">
-            <span data-question-label>아리는 어떤 챔피언인가요?</span>
+            <span data-question-label>에코는 어떤 챔피언인가요?</span>
           </button>
           <button type="button" class="q-item" data-question="record" aria-pressed="false">
             <span>전적은 어떻게 읽나요?</span>
@@ -578,9 +598,16 @@
         <p class="note" data-search-note>실제 OP.GG로 이동해 내 전적을 검색할 수 있어요.</p>
       </form>
 
+      <!-- 게임을 한 번도 안 해본 사람에게는 검색할 전적이 없습니다.
+           예전에는 「챔피언부터 둘러보기」로 페이지 안으로 되돌아가는 고리뿐이어서,
+           끝까지 읽어도 다음에 할 일이 없었습니다. 밖으로 나가는 길을 하나 둡니다. -->
       <div class="start-sub">
-        <strong>아직 내 계정이 없다면?</strong>
-        <a class="btn btn-line btn-sm" href="#champion" data-nav>챔피언부터 둘러보기</a>
+        <strong>게임을 아직 안 해봤다면?</strong>
+        <p class="start-sub-note">전적은 한 판을 해야 생겨요. 먼저 한 판을 해 보고 다시 오면, 위 칸에서 내 기록을 볼 수 있어요.</p>
+        <div class="start-sub-actions">
+          <a class="btn btn-line btn-sm" href="https://www.leagueoflegends.com/ko-kr/" target="_blank" rel="noopener noreferrer">리그 오브 레전드 공식 사이트 <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-text btn-sm" href="#basics" data-nav>롤 기초 다시 보기</a>
+        </div>
       </div>
     </div>
   </div>
@@ -598,10 +625,10 @@
   </div>
 </footer>
 
-<script src="./js/video.js?v=20261209b" defer></script>
-<script src="./js/main.js?v=20261209b" defer></script>
-<script src="./js/hero.js?v=20261209b" defer></script>
-<script src="./js/cursor.js?v=20261209c" defer></script>
+<script src="./js/video.js?v=20261209d" defer></script>
+<script src="./js/main.js?v=20261209d" defer></script>
+<script src="./js/hero.js?v=20261209d" defer></script>
+<script src="./js/cursor.js?v=20261209d" defer></script>
 <!-- 마우스 포인터. 장식이라 aria 에서 숨깁니다.
      JS 가 <html data-cursor="on"> 을 붙여야 보이고, 마우스가 있는 기기에서만 켜집니다. -->
 <div class="cursor" data-cursor-el aria-hidden="true"></div>

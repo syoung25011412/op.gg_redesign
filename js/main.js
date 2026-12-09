@@ -21,31 +21,73 @@
   }
 
   /* ---------- 데이터 : 챔피언 ---------- */
+  /* ---------- 데이터 : 챔피언 ----------
+     취향 네 가지에 챔피언을 둘씩 붙였습니다.
+
+     role 과 level 을 새로 넣은 이유 — 초심자가 챔피언을 보고 가장 먼저 알고 싶은 것은
+     「어느 자리에서 뛰는지 · 뭘 하는 애인지 · 어려운지」 셋입니다. 예전에는 분위기 문장만
+     있어서 그 셋이 다 없었습니다.
+
+     자리 이름은 패치와 메타에 따라 달라집니다. 여기 적은 것은 보통 서는 자리이고,
+     「정답」이 아닙니다. 그래서 문구에도 「주로」를 넣었습니다.
+     전문용어를 그냥 쓰지 않고 쉬운 말 뒤에 괄호로 붙였습니다 — 윗길(탑) 처럼. */
   const CHAMPIONS = {
-    agility: {
-      pref: '기동성', tone: 'agility', initial: 'A', label: 'AHRI / 아리', name: '아리', key: 'Ahri',
-      summary: '마법과 이동을 활용해 전투의 기회를 만드는',
-      title: '움직임으로<br>기회를 만드는 아리.',
-      lead: '마법과 이동을 활용하는 챔피언을<br>쉬운 설명부터 만나보세요.',
+    ekko: {
+      name: '에코', key: 'Ekko', label: 'EKKO / 에코', initial: 'E', tone: 'agility',
+      role: '가운데(미드) · 정글', level: '어려움',
+      one: '시간을 되감아 위험에서 빠져나와요',
+      summary: '빠르게 치고 빠지며 기회를 만드는',
+      title: '시간을 되감아<br>다시 덤비는 에코.',
+      lead: '잘못 들어가도 되돌릴 수 있는 챔피언을<br>쉬운 설명부터 만나보세요.',
       panels: {
-        trait: ['이동하며 전투의 기회를 만들어요.', '궁극기의 이동 능력처럼, 챔피언의 특징을 하나씩 살펴볼 수 있어요.'],
-        skill: ['맞히는 스킬과 빠져나오는 이동을 함께 써요.', '스킬을 맞혀 상대를 붙잡고, 이동으로 안전하게 빠져나오는 순서를 익히면 돼요.'],
-        use:   ['기회를 만든 뒤 한 번에 들어가요.', '팀원이 상대를 붙잡았을 때 들어가면 가장 안전하게 기회를 살릴 수 있어요.']
+        trait: ['위험해지면 조금 전으로 돌아가요.', '궁극기를 쓰면 몇 초 전 자리로 돌아가며 체력도 함께 돌아옵니다.'],
+        skill: ['치고 들어갔다가 되감아 나와요.', '먼저 붙어서 때리고, 위험해지는 순간 궁극기로 빠져나오는 순서예요.'],
+        use:   ['먼저 들어가도 괜찮은 챔피언이에요.', '되돌릴 수단이 있어서, 실수해도 만회할 여지가 있는 편이에요.']
       }
     },
-    easy: {
-      pref: '쉬운 조작', tone: 'easy', initial: 'G', label: 'GAREN / 가렌', name: '가렌', key: 'Garen',
-      summary: '간단한 조작으로 앞에서 버티며 싸우는',
-      title: '기본에 충실해<br>단단하게 버티는 가렌.',
+    tristana: {
+      name: '트리스타나', key: 'Tristana', label: 'TRISTANA / 트리스타나', initial: 'T', tone: 'agility',
+      role: '아랫길 원거리 딜러(바텀)', level: '보통',
+      one: '대포로 뛰어들고 뛰어나와요',
+      summary: '거리를 좁혔다 벌렸다 하며 싸우는',
+      title: '뛰어들고 빠지며<br>거리를 다루는 트리스타나.',
+      lead: '먼 거리에서 공격하는 챔피언을<br>쉬운 설명부터 만나보세요.',
+      panels: {
+        trait: ['레벨이 오를수록 공격 거리가 길어져요.', '시간이 지날수록 더 먼 곳에서 안전하게 때릴 수 있게 됩니다.'],
+        skill: ['점프로 들어가고, 밀쳐서 나와요.', '대포로 뛰어들어 공격하고, 상대를 밀어내며 거리를 다시 벌리는 순서예요.'],
+        use:   ['한 명을 집중해서 노려요.', '팀이 붙잡아 준 상대에게 들어가 빠르게 정리하는 역할이 잘 맞아요.']
+      }
+    },
+    sett: {
+      name: '세트', key: 'Sett', label: 'SETT / 세트', initial: 'S', tone: 'easy',
+      role: '윗길(탑)', level: '쉬움',
+      one: '맨주먹으로 정면에서 버텨요',
+      summary: '앞에서 버티며 주먹으로 밀어붙이는',
+      title: '정면에서 버티며<br>밀어붙이는 세트.',
       lead: '조작이 간단한 챔피언으로<br>게임의 기본기를 먼저 익혀보세요.',
       panels: {
-        trait: ['버티면서 싸움을 길게 끌어요.', '복잡한 조작 없이도 체력과 방어력으로 교전을 버틸 수 있어요.'],
-        skill: ['누르는 순서만 익히면 돼요.', '달려들기 → 공격 → 마무리. 세 가지 순서만 기억하면 충분해요.'],
-        use:   ['먼저 앞에 서서 길을 열어요.', '팀보다 조금 앞에 서서 상대의 시선을 끌어주는 역할이 잘 맞아요.']
+        trait: ['맞을수록 더 세게 돌려줘요.', '받은 피해를 모았다가 한 번에 돌려주는 방식이라, 버티는 것 자체가 공격이 돼요.'],
+        skill: ['왼손 오른손, 번갈아 치면 돼요.', '평타를 번갈아 내는 것이 기본이고, 복잡한 조준이 필요 없어요.'],
+        use:   ['앞에 서서 길을 열어요.', '팀보다 조금 앞에 서서 상대의 시선을 끌어주는 역할이 잘 맞아요.']
       }
     },
-    support: {
-      pref: '팀 지원', tone: 'support', initial: 'L', label: 'LEONA / 레오나', name: '레오나', key: 'Leona',
+    volibear: {
+      name: '볼리베어', key: 'Volibear', label: 'VOLIBEAR / 볼리베어', initial: 'V', tone: 'easy',
+      role: '윗길(탑) · 정글', level: '쉬움',
+      one: '그냥 달려들어 두들겨요',
+      summary: '달려들어 단단하게 밀어붙이는',
+      title: '달려들어<br>그대로 밀어붙이는 볼리베어.',
+      lead: '생각할 것이 적은 챔피언으로<br>싸우는 감각을 먼저 익혀보세요.',
+      panels: {
+        trait: ['튼튼해서 쉽게 죽지 않아요.', '체력이 많아 실수를 해도 바로 무너지지 않는 편이에요.'],
+        skill: ['달려가서 때리는 것이 전부예요.', '복잡한 조준이 없어서, 누르는 순서만 익히면 바로 쓸 수 있어요.'],
+        use:   ['싸움이 났을 때 뛰어들어요.', '팀이 싸우기 시작하면 그 한가운데로 들어가는 역할이 잘 맞아요.']
+      }
+    },
+    leona: {
+      name: '레오나', key: 'Leona', label: 'LEONA / 레오나', initial: 'L', tone: 'support',
+      role: '아랫길 보조(서포터)', level: '쉬움',
+      one: '먼저 들어가 상대를 묶어 둬요',
       summary: '팀이 먼저 싸움을 열 수 있게 돕는',
       title: '팀과 함께<br>싸움을 여는 레오나.',
       lead: '혼자보다 함께일 때 강한 챔피언을<br>쉬운 설명부터 만나보세요.',
@@ -54,8 +96,60 @@
         skill: ['붙잡는 스킬을 이어서 써요.', '다가가서 묶고, 주변을 함께 멈추는 순서로 쓰면 효과가 가장 커요.'],
         use:   ['시작 신호를 팀에게 알려요.', '내가 먼저 들어가는 순간이 팀 전체의 공격 신호가 돼요.']
       }
+    },
+    ashe: {
+      name: '애쉬', key: 'Ashe', label: 'ASHE / 애쉬', initial: 'A', tone: 'support',
+      role: '아랫길 원거리 딜러(바텀)', level: '쉬움',
+      one: '화살로 상대를 묶고 시야를 밝혀요',
+      summary: '상대를 느리게 만들고 팀을 돕는',
+      title: '화살 한 발로<br>싸움을 여는 애쉬.',
+      lead: '멀리서 팀을 돕는 챔피언을<br>쉬운 설명부터 만나보세요.',
+      panels: {
+        trait: ['때리기만 해도 상대가 느려져요.', '특별한 조작 없이 평타만 넣어도 상대가 도망가기 어려워집니다.'],
+        skill: ['화살을 맞히면 싸움이 시작돼요.', '먼 거리에서 궁극기를 맞히면 상대가 멈추고, 그때 팀이 들어갑니다.'],
+        use:   ['안전한 거리에서 팀을 도와요.', '앞에 나서지 않아도 팀 싸움을 열 수 있어, 처음 배우기 좋은 편이에요.']
+      }
+    },
+    lux: {
+      name: '럭스', key: 'Lux', label: 'LUX / 럭스', initial: 'L', tone: 'ranged',
+      role: '가운데(미드) · 아랫길 보조(서포터)', level: '보통',
+      one: '빛줄기를 멀리서 쏘아 맞혀요',
+      summary: '먼 거리에서 마법을 맞혀 싸우는',
+      title: '멀리서 빛을 쏘아<br>싸움을 정리하는 럭스.',
+      lead: '안전한 거리에서 싸우는 챔피언을<br>쉬운 설명부터 만나보세요.',
+      panels: {
+        trait: ['멀리서 쏘기 때문에 안전해요.', '상대에게 다가가지 않아도 되니, 위험한 상황이 적은 편이에요.'],
+        skill: ['묶어 두고, 그다음 쏴요.', '먼저 상대를 묶는 스킬을 맞히고 나머지를 이어 넣으면 거의 다 맞습니다.'],
+        use:   ['조준을 연습하면 금방 늘어요.', '스킬이 직선이라, 맞히는 감만 익히면 실력이 눈에 띄게 올라와요.']
+      }
+    },
+    jhin: {
+      name: '진', key: 'Jhin', label: 'JHIN / 진', initial: 'J', tone: 'ranged',
+      role: '아랫길 원거리 딜러(바텀)', level: '보통',
+      one: '네 발만 쏘고 다시 장전해요',
+      summary: '한 발 한 발을 크게 넣는',
+      title: '네 발에<br>모든 것을 거는 진.',
+      lead: '한 번에 크게 넣는 챔피언을<br>쉬운 설명부터 만나보세요.',
+      panels: {
+        trait: ['총알이 네 발뿐이에요.', '네 발을 쏘면 다시 장전해야 해서, 쏘는 순간을 고르는 것이 중요해요.'],
+        skill: ['네 번째 발이 가장 세요.', '앞의 세 발로 준비하고 네 번째를 결정타로 넣는 리듬이에요.'],
+        use:   ['멀리서 마무리를 담당해요.', '팀이 열어 준 싸움을 먼 거리에서 끝내는 역할이 잘 맞아요.']
+      }
     }
   };
+
+  /* 취향 네 가지 ↔ 챔피언 둘씩.
+     챔피언은 8명인데 취향이 3개였습니다. 3으로는 8이 고르게 나뉘지 않아 4개로 늘렸습니다. */
+  const PREFS = {
+    agility: { name: '기동성',     champs: ['ekko', 'tristana'] },
+    easy:    { name: '쉬운 조작',   champs: ['sett', 'volibear'] },
+    support: { name: '팀 지원',     champs: ['leona', 'ashe'] },
+    ranged:  { name: '멀리서 공격', champs: ['lux', 'jhin'] }
+  };
+
+  /* 영상 파일 이름은 챔피언 id 와 같습니다 (video/champ/ekko.mp4 …).
+     하나하나 적지 않고 여기서 한 번에 붙입니다. 파일을 더 넣을 때 빠뜨릴 일이 없습니다. */
+  Object.keys(CHAMPIONS).forEach(id => { CHAMPIONS[id].id = id; CHAMPIONS[id].clip = id; });
 
   /* ---------- 데이터 : 전적 지표 ---------- */
   const METRICS = {
@@ -74,7 +168,7 @@
       viz: () => rows([['킬', 8, 8], ['데스', 4, 8], ['어시스트', 8, 8]])
     },
     games: {
-      value: '20게임', countTo: 20, suffix: '게임', sub: '개인/2인 랭크 · 최근 20경기',
+      value: '20게임', countTo: 20, suffix: '게임', sub: '혼자나 둘이 하는 순위 경기 · 최근 20경기',
       title: '20경기를 기준으로 계산한 기록이에요.',
       body: '게임 수가 적으면 승률이 크게 흔들려요. 기준을 함께 보는 습관이 중요해요.',
       recap: '게임 수',
@@ -141,13 +235,19 @@
 
   /* ---------- 상태 ---------- */
   const state = {
-    preference: null,     // 선택 전에는 null → 03 섹션은 기본 예시(아리)로 보여줌
+    preference: null,     // 선택 전에는 null → 04 섹션은 기본 예시(에코)로 보여줌
+    champIndex: 0,        // 고른 취향에 챔피언이 둘 있습니다. 그중 몇 번째를 보고 있는지
     metric: 'winrate',
     metricsSeen: new Set(),
     question: null,
     theme: 'winter'
   };
-  const currentChampion = () => CHAMPIONS[state.preference || 'agility'];
+  /* 고르기 전에는 기동성의 첫 챔피언을 예시로 보여 줍니다. */
+  const currentPref = () => PREFS[state.preference || 'agility'];
+  const currentChampion = () => {
+    const list = currentPref().champs;
+    return CHAMPIONS[list[state.champIndex] || list[0]];
+  };
 
   /* 내용 교체 시 아주 짧은 페이드 */
   function swap(el, apply) {
@@ -167,10 +267,14 @@
   choiceBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       state.preference = btn.dataset.choice;
+      /* 취향을 바꾸면 챔피언 목록도 바뀝니다. 번호를 그대로 두면
+         두 번째 챔피언이 선택된 채로 넘어가 어색합니다. */
+      state.champIndex = 0;
       choiceBtns.forEach(b => b.setAttribute('aria-checked', String(b === btn)));
 
       const champ = currentChampion();
-      choiceFeedback.textContent = `선택: ${champ.pref} · ${champ.name} 소개 예시로 이어집니다.`;
+      const names = currentPref().champs.map(k => CHAMPIONS[k].name).join(' · ');
+      choiceFeedback.textContent = `선택: ${currentPref().name} · ${names} 두 챔피언을 볼 수 있어요.`;
       choiceFeedback.classList.add('is-on');
 
       choiceNext.classList.remove('is-disabled');
@@ -211,16 +315,34 @@
     const art = $('[data-champ-art]');
     const credit = $('[data-champ-credit]');
 
-    /* 움직이는 원화는 아리에만 있습니다. 다른 챔피언을 고르면 숨기고
-       정지 원화로 돌아갑니다. 동작 줄이기면 아예 쓰지 않습니다. */
+    /* 이제 챔피언마다 제 영상이 있습니다 (video/champ/<id>.mp4).
+       챔피언이 바뀌면 src 를 갈아 끼웁니다. 동작 줄이기면 아예 쓰지 않고
+       정지 원화로 갑니다. 영상을 못 받으면 onerror 가 dead 를 달아 두고,
+       그다음부터는 시도하지 않습니다 — 없는 파일을 매번 다시 받지 않도록. */
     const clip = $('[data-champ-video]');
     if (clip) {
-      const want = c.key === 'Ahri' && !reduceMotion && !clip.dataset.dead;
+      const src = c.clip ? './video/champ/' + c.clip + '.mp4' : '';
+      /* dead 는 '지금 걸린 그 파일'이 안 왔다는 표시입니다. 다른 챔피언으로
+         갈아 끼울 때는 새 파일이니 지웁니다 — 하나가 없다고 나머지 일곱까지
+         포기할 이유가 없습니다. */
+      if (src && clip.dataset.src !== src) delete clip.dataset.dead;
+      const want = !!src && !reduceMotion && !clip.dataset.dead;
       clip.hidden = !want;
       if (want) {
+        if (clip.dataset.src !== src) {
+          clip.dataset.src = src;
+          clip.poster = './video/champ/' + c.clip + '.jpg';
+          clip.classList.remove('is-on');
+          clip.innerHTML = '';
+          const srcEl = document.createElement('source');
+          srcEl.src = src;
+          srcEl.type = 'video/mp4';
+          clip.appendChild(srcEl);
+          clip.load();
+        }
         if (window.__bgvideo) window.__bgvideo.start(clip);
-        /* loadeddata 는 한 번만 울립니다. 숨겼다 다시 켤 때는
-           이미 받아 둔 영상이므로 여기서 직접 되돌려 줍니다. */
+        /* 이미 받아 둔 영상을 숨겼다 다시 켤 때는 loadeddata 가 다시 울리지
+           않습니다. 그 경우만 여기서 직접 되돌려 줍니다. */
         if (clip.readyState >= 2) clip.classList.add('is-on');
       } else {
         clip.pause();
@@ -252,7 +374,14 @@
       $('[data-champ-initial]').textContent = c.initial;
       setChampArt(c);
       $('[data-champ-label]').textContent = c.label;
-      $('[data-champ-pref]').textContent = c.pref;
+      $('[data-champ-pref]').textContent = currentPref().name;
+      /* 초심자가 가장 먼저 알고 싶어 하는 세 가지를 제목 바로 위에 둡니다. */
+      const roleEl = $('[data-champ-role]');
+      const lvEl = $('[data-champ-level]');
+      const oneEl = $('[data-champ-one]');
+      if (roleEl) roleEl.textContent = c.role;
+      if (lvEl) { lvEl.textContent = c.level; lvEl.dataset.level = c.level; }
+      if (oneEl) oneEl.textContent = c.one;
       /* 02 에서 아직 고르지 않았으면 이 칩은 '추천 예시'입니다.
          고르지도 않은 것을 '선택한 취향'이라고 쓰면 02 의 안내문과 어긋납니다. */
       const prefLabel = $('[data-champ-pref-label]');
@@ -261,6 +390,30 @@
       $('[data-champ-lead]').innerHTML = c.lead;
     });
     renderChampPanel();
+    renderChampSwitch();
+  }
+
+  /* 한 취향에 챔피언이 둘입니다. 둘 사이를 오가는 단추를 그립니다. */
+  function renderChampSwitch() {
+    const box = $('[data-champ-switch]');
+    if (!box) return;
+    const list = currentPref().champs;
+    box.innerHTML = list.map((k, i) => {
+      const on = i === (state.champIndex || 0);
+      return '<button type="button" class="champ-swap" data-champ-pick="' + i + '"' +
+             ' aria-pressed="' + on + '">' + CHAMPIONS[k].name + '</button>';
+    }).join('');
+    $$('[data-champ-pick]', box).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.champPick);
+        if (i === state.champIndex) return;
+        state.champIndex = i;
+        renderChampion();
+        renderQuestionLabels();
+        if (state.question) renderAnswer(state.question);
+        renderRecap();
+      });
+    });
   }
 
   function renderChampPanel() {
@@ -487,7 +640,7 @@
   function renderRecap() {
     const map = {
       pref: state.preference
-        ? `${CHAMPIONS[state.preference].pref} → ${CHAMPIONS[state.preference].name}`
+        ? `${PREFS[state.preference].name} → ${currentChampion().name}`
         : null,
       metric: state.metricsSeen.size
         ? Array.from(state.metricsSeen).map(k => METRICS[k].recap).join(' · ')
