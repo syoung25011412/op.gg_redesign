@@ -345,3 +345,22 @@ html[data-cursor="on"] .cursor[data-down]{
   .section{padding:30px 0;break-inside:avoid}
   .js [data-reveal]{opacity:1;transform:none}
 }
+
+/* ---------- 2026-12-09 추가: 섹션 배너 그림 ---------- */
+.sec-banner{
+  display:block;width:100%;max-width:760px;height:auto;
+  aspect-ratio:3/2;object-fit:cover;
+  border-radius:20px;margin:0 0 32px;
+}
+.back-box .sec-banner{margin-inline:auto}
+
+/* 명예의전당 머리 트로피 */
+/* .hall-title 이 왼쪽 정렬이라 그림도 왼쪽에 맞춥니다. */
+.hall-art{
+  display:block;width:116px;height:116px;object-fit:contain;
+  margin:0 0 14px;
+}
+@media (max-width:760px){
+  .sec-banner{margin-bottom:24px;border-radius:16px}
+  .hall-art{width:86px;height:86px}
+}
