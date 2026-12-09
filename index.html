@@ -37,7 +37,7 @@
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="./css/style.css?v=20261209a">
+<link rel="stylesheet" href="./css/style.css?v=20261209b">
 </head>
 <body>
 
@@ -146,6 +146,24 @@
 
       <div class="hero-copy" data-reveal>
         <p class="badge">FIRST PLAY</p>
+        <!-- 한 줄 정의. 제목보다 먼저 옵니다.
+             OP.GG 는 고유명사라, 아는 사람에게만 뜻이 있습니다. 롤을 모르는 사람에게는
+             첫 화면의 모든 문장이 빈 말이 됩니다. 그래서 제일 먼저 일반명사로 한 번 풀어 주고,
+             들어오지 못하던 두 사람을 이름 불러 안으로 들입니다.
+
+             data-scrub-in 을 일부러 달지 않았습니다. 히어로의 나머지 글은 스크롤한 만큼
+             차례로 드러나는데, 그러면 이 정의도 스크롤하기 전에는 보이지 않습니다.
+             처음 온 사람이 가장 먼저 읽어야 할 문장이라, 처음부터 떠 있어야 합니다. -->
+        <div class="hero-def">
+          <p class="hero-def-line">
+            <b>OP.GG</b>는 리그 오브 레전드 <b>전적 검색 서비스</b>예요.
+            방금 끝난 한 판이 숫자로 남는 곳이죠.
+          </p>
+          <p class="hero-def-who">
+            롤을 아직 몰라도, OP.GG를 써 본 적 없어도 괜찮아요. 여기서 처음부터 같이 봅니다.
+          </p>
+        </div>
+
         <h1 id="intro-title"><span>한 번 둘러보면,</span><br><span data-scrub-in="0,0.18">다음 한 판이 달라져요.</span></h1>
         <p class="lead" data-scrub-in="0.14,0.34">챔피언을 만나고, 기록을 읽고,<br>궁금한 점을 해결해 보세요.</p>
         <div class="actions" data-scrub-in="0.20,0.40">
@@ -580,10 +598,10 @@
   </div>
 </footer>
 
-<script src="./js/video.js?v=20261209a" defer></script>
-<script src="./js/main.js?v=20261209a" defer></script>
-<script src="./js/hero.js?v=20261209a" defer></script>
-<script src="./js/cursor.js?v=20261209a" defer></script>
+<script src="./js/video.js?v=20261209b" defer></script>
+<script src="./js/main.js?v=20261209b" defer></script>
+<script src="./js/hero.js?v=20261209b" defer></script>
+<script src="./js/cursor.js?v=20261209b" defer></script>
 <!-- 마우스 포인터. 장식이라 aria 에서 숨깁니다.
      JS 가 <html data-cursor="on"> 을 붙여야 보이고, 마우스가 있는 기기에서만 켜집니다. -->
 <div class="cursor" data-cursor-el aria-hidden="true"></div>
