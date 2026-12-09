@@ -1,5 +1,5 @@
 /* ============================================================
-   HALL OF FAME — 유리 패널 갤러리
+   Party Night — 유리 패널 갤러리 (명예의전당)
    공통 동작(컨페티·스크롤 등장)은 js/event.js 에 있습니다.
 
    ───────────── 내용 추가·수정하는 법 ─────────────
@@ -13,18 +13,19 @@
      score:   'T1 3 - 2 KT 롤스터',
      desc:    '두세 줄 설명',
      player:  '구마유시 (이민형) · T1',
-     champion:'MissFortune',      // Data Dragon 영문 키
+     champion:'MissFortune',      // Data Dragon 영문 키. 패널 일러스트가 됩니다
      champKo: '미스 포츈',
+     champNote:'우승을 확정한 5경기',   // 그 챔피언을 왜 골랐는지 한 마디
+     picks:   '1경기 바루스 · 2경기 시비르 · …',  // 경기별 픽을 순서대로
      skinNum: 0,
-     skinKo:  '',
-     items:   [3031, 6676],
+     items:   [3031, 6676],      // Data Dragon 아이템 번호
      video:   'dQw4w9WgXcQ',      // ★ 유튜브 영상 ID
      start:   0,                  // 영상에서 시작할 초 (짧은 하이라이트 지점)
      thumb:   '',                 // 직접 캡처한 이미지 경로. 비우면 유튜브 썸네일 사용
      size:    '',                 // 'wide' | 'tall' | 비움(보통)
      status:  'verified',         // 경기 결과 자체: 'verified' | 'checking'
                                   //   checking 일 때만 패널에 노란 '확인 중' 표가 붙습니다.
-     details: 'pending',          // 챔피언·스킨·아이템 등 세부: 'ok' | 'pending'
+     details: 'pending',          // 챔피언·픽·아이템 등 세부: 'ok' | 'pending'
                                   //   pending 은 패널을 건드리지 않고 상세창에만 한 줄로 알립니다.
      sources: [{ label: '출처', url: 'https://...' }]
    }
@@ -38,13 +39,22 @@
    ■ 확실하지 않은 항목은 status 를 'checking' 으로 두면 '확인 중' 표가 붙습니다.
    ■ champion 을 비워 두면 일러스트를 띄우지 않고 빈 유리 패널로 둡니다.
      확인되지 않은 경기에 아무 챔피언 그림이나 넣으면 틀린 정보가 되기 때문입니다.
+
+   ■ 패널에 띄울 챔피언은 이 규칙으로 하나만 골랐습니다.
+     ① 그 시리즈에서 가장 많이 잡은 챔피언
+     ② 횟수가 같으면 더 많이 이긴 챔피언
+     ③ 그래도 같으면 시리즈를 끝낸 경기의 챔피언
+     한 명만 보여 주면 나머지 판이 가려지므로, 경기별 픽은 picks 에 전부 적어
+     상세창에 그대로 띄웁니다. champNote 는 ①~③ 중 어느 쪽인지 적는 자리입니다.
+     아이템은 그 챔피언으로 이긴 마지막 경기의 최종 아이템이고,
+     지금 Data Dragon 에 없는 옛 아이템이 섞인 경기는 비워 두었습니다.
    ============================================================ */
 (() => {
   'use strict';
   const { $, $$, reduceMotion } = window.EventPage;
 
   const DDRAGON = 'https://ddragon.leagueoflegends.com';
-  let ddVersion = '15.21.1';   /* 아이템 아이콘용 기본값. 실행 시 최신본으로 갱신합니다 */
+  let ddVersion = '16.24.1';   /* 아이템 아이콘용 기본값. 실행 시 최신본으로 갱신합니다 */
 
   /* ============================================================
      ▼▼▼ 내용 교체 지점 ▼▼▼
@@ -59,193 +69,259 @@
       desc: '플레이-인부터 올라온 팀이 결승에서 T1 을 잡았어요.\n데뷔 10년 차 데프트의 첫 우승이었습니다.',
       player: '킹겐 (황성훈) · DRX · 결승 MVP',
       champion: 'Aatrox', champKo: '아트록스', skinNum: 0,
-      skinKo: 'DRX 아트록스 (월즈 우승 스킨)',
-      items: [], video: '', start: 0, thumb: '', size: 'wide', status: 'verified',
+      champNote: '결승 5경기 중 3경기',
+      picks: '1경기 아트록스 · 2경기 카밀 · 3경기 오른 · 4경기 아트록스 · 5경기 아트록스',
+      items: [3156, 6692, 3047, 6333, 1057],
+      video: '', start: 0, thumb: '', size: 'wide', status: 'verified', details: 'ok',
       sources: [
         { label: '위키백과 · 2022 월즈 결승', url: 'https://en.wikipedia.org/wiki/2022_League_of_Legends_World_Championship_final' },
-        { label: 'esports.gg', url: 'https://esports.gg/news/league-of-legends/drx-win-the-2022-league-of-legends-world-championship' }
+        { label: '리그피디아 · 경기별 기록', url: 'https://lol.fandom.com/wiki/2022_Season_World_Championship/Main_Event' }
       ]
     },
     {
       id: 'w2023-final', year: 2023, event: '2023 월즈 결승',
       title: '홈에서 든 소환사의 컵',
       score: 'T1 3 - 0 WBG',
-      desc: '서울에서 열린 결승에서 T1 이 세 판을 내리 가져갔어요.\n제우스가 결승 MVP 를 받았습니다.',
+      desc: '서울 고척 스카이돔에서 열린 결승에서 T1 이 세 판을 내리 가져갔어요.\n제우스가 결승 MVP 를 받았습니다. 세 판 모두 다른 챔피언을 잡았어요.',
       player: '제우스 (최우제) · T1 · 결승 MVP',
-      champion: 'Jayce', champKo: '제이스', skinNum: 0,
-      skinKo: 'T1 제이스 (월즈 우승 스킨)',
-      items: [], video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
+      champion: 'Aatrox', champKo: '아트록스', skinNum: 0,
+      champNote: '우승을 확정한 3경기',
+      picks: '1경기 요네 · 2경기 그웬 · 3경기 아트록스',
+      items: [6691, 3814, 3156, 3035, 3111],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'ok',
       sources: [
         { label: '위키백과 · 2023 월즈 결승', url: 'https://en.wikipedia.org/wiki/2023_League_of_Legends_World_Championship_final' },
-        { label: 'esports.net · 월즈 스킨 정리', url: 'https://www.esports.net/wiki/guides/lol-worlds-skins' }
+        { label: '리그피디아 · 경기별 기록', url: 'https://lol.fandom.com/wiki/2023_Season_World_Championship/Main_Event' }
       ]
     },
     {
       id: 'w2024-final', year: 2024, event: '2024 월즈 결승',
       title: '다섯 번째 우승',
       score: 'T1 3 - 2 BLG',
-      desc: '다섯 판까지 간 결승이었어요.\n페이커가 다섯 번째 우승을 들어 올렸습니다.',
-      player: 'T1',
+      desc: '런던 O2 아레나에서 다섯 판까지 갔어요.\n페이커는 결승 MVP 를 두 번 받은 첫 선수가 되었습니다.',
+      player: '페이커 (이상혁) · T1 · 결승 MVP',
       champion: 'Sylas', champKo: '사일러스', skinNum: 0,
-      skinKo: 'T1 사일러스 (월즈 우승 스킨 · 프레스티지)',
-      items: [], video: '', start: 0, thumb: '', size: 'tall', status: 'verified', details: 'pending',
+      champNote: '결승 5경기 중 3경기',
+      picks: '1경기 요네 · 2경기 사일러스 · 3경기 사일러스 · 4경기 사일러스 · 5경기 갈리오',
+      items: [3152, 1082, 3157, 3100, 1058, 3020],
+      video: '', start: 0, thumb: '', size: 'tall', status: 'verified', details: 'ok',
       sources: [
         { label: '위키백과 · 2024 월즈 결승', url: 'https://en.wikipedia.org/wiki/2024_League_of_Legends_World_Championship_final' },
-        { label: 'esports.net · 월즈 스킨 정리', url: 'https://www.esports.net/wiki/guides/lol-worlds-skins' }
+        { label: '리그피디아 · 경기별 기록', url: 'https://lol.fandom.com/wiki/2024_Season_World_Championship/Main_Event' }
       ]
     },
     {
       id: 'w2025-final', year: 2025, event: '2025 월즈 결승',
       title: '사상 첫 3연패, 통신사 대전',
       score: 'T1 3 - 2 KT 롤스터',
-      desc: '같은 리그의 두 팀이 결승에서 만났어요.\n다섯 번째 판에서 구마유시의 미스 포츈이 경기를 끝냈습니다.',
+      desc: '청두에서 열린 결승이에요. T1 이 세 해 연속 우승했습니다.\nKT 롤스터와의 통신사 대전이었어요. 구마유시는 다섯 판에서 다섯 챔피언을 잡았습니다.',
       player: '구마유시 (이민형) · T1 · 결승 MVP',
-      champion: 'MissFortune', champKo: '미스 포츈', skinNum: 0, skinKo: '',
-      items: [], video: '', start: 0, thumb: '', size: 'wide', status: 'verified',
+      champion: 'MissFortune', champKo: '미스 포츈', skinNum: 0,
+      champNote: '우승을 확정한 5경기',
+      picks: '1경기 바루스 · 2경기 시비르 · 3경기 유나라 · 4경기 칼리스타 · 5경기 미스 포츈',
+      items: [3031, 6676, 1038, 3072, 3170, 3036],
+      video: '', start: 0, thumb: '', size: 'wide', status: 'verified', details: 'ok',
       sources: [
-        { label: 'Inven Global', url: 'https://www.invenglobal.com/articles/19880/t1-makes-esports-history-with-third-straight-lol-worlds-championship-win' },
-        { label: 'sheepesports', url: 'https://www.sheepesports.com/articles/lol-worlds-2025-t1-claim-their-sixth-title-after-winning-the-greatest-telecom-war-in-history/en' }
+        { label: '위키백과 · 월즈 역대 결과', url: 'https://en.wikipedia.org/wiki/League_of_Legends_World_Championship' },
+        { label: '리그피디아 · 경기별 기록', url: 'https://lol.fandom.com/wiki/2025_Season_World_Championship/Main_Event' }
       ]
     },
     {
       id: 'msi2026-final', year: 2026, event: '2026 MSI 결승',
       title: '한화생명의 첫 국제 우승',
       score: 'HLE 3 - 2 BLG',
-      desc: '패자조까지 내려갔다가 다시 올라와 다섯 판 접전 끝에 우승했어요.\n한화생명의 첫 MSI 우승입니다. (2026년 7월 12일 · 대전)',
-      player: '제우스 (최우제) · 한화생명 e스포츠 · 대회 MVP',
-      champion: '', champKo: '', skinNum: 0, skinKo: '',
-      items: [], video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
+      desc: '대전에서 열린 MSI 에서 한화생명이 첫 국제 대회 우승을 했어요.\n탑 라이너 제우스가 결승 MVP 를 받았고, 다섯 판에서 다섯 챔피언을 잡았습니다.',
+      player: '제우스 (최우제) · 한화생명 · 결승 MVP',
+      champion: 'DrMundo', champKo: '문도 박사', skinNum: 0,
+      champNote: '우승을 확정한 5경기',
+      picks: '1경기 암베사 · 2경기 요릭 · 3경기 올라프 · 4경기 스웨인 · 5경기 문도 박사',
+      items: [3084, 3083, 3143, 3076, 3065, 3009],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'ok',
       sources: [
-        { label: 'Dot Esports', url: 'https://dotesports.com/league-of-legends/news/hanwha-life-esports-win-msi-2026' },
-        { label: '코리아헤럴드', url: 'https://www.koreaherald.com/article/10806995' },
-        { label: 'sheepesports', url: 'https://www.sheepesports.com/us/lol/articles/hanwha-life-esports-crowned-msi-2026-champion-after-3-2-against-bilibili-gaming/en' }
+        { label: '위키백과 · 2026 MSI', url: 'https://en.wikipedia.org/wiki/2026_Mid-Season_Invitational' },
+        { label: '리그피디아 · 경기별 기록', url: 'https://lol.fandom.com/wiki/2026_Mid-Season_Invitational' }
       ]
     },
     {
       id: 'w2026-semi', year: 2026, event: '2026 월즈 4강',
       title: '왕조의 문이 닫힌 날',
       score: 'BLG 3 - 1 T1',
-      desc: '3연패를 이어 오던 팀이 4강에서 멈췄어요.\nBLG 는 이 승리로 결승에 올라갔습니다.',
-      player: 'Bilibili Gaming',
-      champion: '', champKo: '', skinNum: 0, skinKo: '',
-      items: [], video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
-      sources: [{ label: 'sheepesports', url: 'https://www.sheepesports.com/de/articles/bilibili-gaming-is-the-second-worlds-2026-finalist-after-defeating-t1-3-1/en' }]
+      desc: '3 연패 중이던 T1 이 4강에서 멈췄어요.\nLPL 팀을 상대로 이어 오던 13 연승이 끝났고, 2021 년 이후 처음으로 결승에 가지 못했습니다.',
+      player: '빈 (천쩌빈) · BLG 탑 · 4강 (11월 8일 · 댈러스)',
+      champion: 'Renekton', champKo: '레넥톤', skinNum: 0,
+      champNote: '시리즈를 끝낸 4경기',
+      picks: '1경기 크산테 · 2경기 카밀 · 3경기 나르 · 4경기 레넥톤',
+      items: [3053, 6631, 2019, 6333, 3047, 1033],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'ok',
+      sources: [
+        { label: '위키백과 · 2026 월즈', url: 'https://en.wikipedia.org/wiki/2026_League_of_Legends_World_Championship' },
+        { label: '리그피디아 · 경기별 기록', url: 'https://lol.fandom.com/wiki/2026_Season_World_Championship/Main_Event' }
+      ]
     },
     {
       id: 'w2026-final', year: 2026, event: '2026 월즈 결승',
       title: '소환사의 컵, 처음으로 BLG 에게',
       score: 'BLG 3 - 1 Gen.G',
-      desc: '젠지가 가져간 건 첫 판 하나였어요. BLG 가 이어서 세 판을 내리 가져왔습니다.\n'
-          + '4경기 33분, 바론을 가로채 그대로 본진까지 밀고 끝냈어요.\n\n'
-          + '나이트는 시리즈를 13킬 6데스 41어시스트로 마치고 결승 MVP 를 받았습니다.\n'
-          + '중국 국적 미드로는 처음 월즈를 들었고, 월즈와 MSI 결승 MVP 를 모두 가진 선수는\n'
-          + '페이커·제우스에 이어 세 번째입니다.\n\n'
-          + 'BLG 의 첫 우승이자 LPL 로서는 2021년 EDG 이후 5년 만입니다.\n'
-          + '같은 팀이 2024 월즈 결승과 2026 MSI 결승에서 2-1 로 앞서다 내준 적이 있어요.\n'
+      desc: 'BLG 가 첫 소환사의 컵을 들었어요. 2021 년 EDG 이후 LPL 의 첫 우승입니다.\n스위스 스테이지부터 결승까지 LCK 네 팀을 모두 꺾고 올라왔어요.\n\n'
+          + '1경기를 Gen.G 에게 내준 뒤 세 판을 내리 가져왔습니다.\n2경기는 53분 16초까지 갔어요.\n\n'
+          + '나이트는 결승 네 경기를 13킬 6데스 41어시스트로 마치고 결승 MVP 를 받았습니다.\n'
+          + '중국 국적 미드 라이너로는 처음 월즈를 들었어요.\n\n'
           + '(2026년 11월 14일 · 뉴욕 바클레이스 센터)',
-      player: '나이트 (쭤딩) · BLG · 결승 MVP',
-      /* 챔피언 그림은 비워 둡니다. 우승을 확정지은 4경기의 픽이 확인되지 않았습니다.
-         확인된 것은 2경기 카시오페아, 3경기 빅토르입니다.
-         우승 스킨은 아직 공개 전이라 skinKo 도 비웁니다. */
-      champion: '', champKo: '', skinNum: 0, skinKo: '',
-      items: [], video: '', start: 0, thumb: '', size: 'wide', status: 'verified', details: 'pending',
+      player: '나이트 (줘딩) · BLG · 결승 MVP',
+      /* 우승 스킨은 아직 공개 전이라 기본 일러스트(skinNum 0)를 씁니다. */
+      champion: 'TwistedFate', champKo: '트위스티드 페이트', skinNum: 0,
+      champNote: '우승을 확정한 4경기',
+      picks: '1경기 로크 · 2경기 카시오페아 · 3경기 빅토르 · 4경기 트위스티드 페이트',
+      items: [3089, 3100, 3157, 3094, 6657, 3173],
+      video: '', start: 0, thumb: '', size: 'wide', status: 'verified', details: 'ok',
       sources: [
-        { label: 'Inven Global', url: 'https://www.invenglobal.com/articles/28661/bilibili-gaming-win-worlds-2026-beating-geng-3-1-in-the-final' },
-        { label: 'Insider Gaming · 결승 MVP', url: 'https://insider-gaming.com/knight-crowned-lol-worlds-2026-mvp-after-blg-victory/' },
-        { label: 'MMOs.com · 기록', url: 'https://mmos.com/news/mmo-news/blg-win-lol-worlds-2026-knight-ends-13-year-korean-mid-laner-streak' },
-        { label: 'KeenGamer · 경기 내용', url: 'https://www.keengamer.com/articles/features/reportages/bilibili-gaming-beat-gen-g-3-1-to-win-worlds-2026/' },
-        { label: '위키백과 · 2026 월즈 결승', url: 'https://en.wikipedia.org/wiki/2026_League_of_Legends_World_Championship_final' }
+        { label: '위키백과 · 2026 월즈 결승', url: 'https://en.wikipedia.org/wiki/2026_League_of_Legends_World_Championship_final' },
+        { label: '리그피디아 · 경기별 기록', url: 'https://lol.fandom.com/wiki/2026_Season_World_Championship/Main_Event' }
       ]
     },
     {
       id: 'w2021-final', year: 2021, event: '2021 월즈 결승',
       title: '다섯 판 끝의 역전',
       score: 'EDG 3 - 2 담원 기아',
-      desc: '아이슬란드에서 열린 결승이 다섯 판까지 갔어요.\nEDG 가 마지막 판을 가져가며 첫 우승을 했습니다.',
-      player: 'EDward Gaming',
-      champion: '', champKo: '', skinNum: 0, skinKo: '',
-      items: [], video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
-      sources: [{ label: '위키백과 · 2021 월즈', url: 'https://en.wikipedia.org/wiki/2021_League_of_Legends_World_Championship' }]
+      desc: '아이슬란드에서 열린 결승이에요. 1 대 2 로 밀리다 두 판을 내리 가져왔습니다.\nEDG 의 첫 월즈 우승이에요. 스카웃은 마지막 두 판을 조이로 잡았습니다.',
+      player: '스카웃 (이예찬) · EDG · 결승 MVP',
+      champion: 'Zoe', champKo: '조이', skinNum: 0,
+      champNote: '결승 5경기 중 2경기',
+      picks: '1경기 라이즈 · 2경기 르블랑 · 3경기 트위스티드 페이트 · 4경기 조이 · 5경기 조이',
+      items: [3157, 4629, 3135, 3041, 3111],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'ok',
+      sources: [
+        { label: '위키백과 · 2021 월즈 결승', url: 'https://en.wikipedia.org/wiki/2021_League_of_Legends_World_Championship_final' },
+        { label: '리그피디아 · 경기별 기록', url: 'https://lol.fandom.com/wiki/2021_Season_World_Championship/Main_Event' }
+      ]
     },
     {
       id: 'w2020-final', year: 2020, event: '2020 월즈 결승',
       title: '무관중 결승, 담원의 해',
       score: '담원 게이밍 3 - 1 쑤닝',
-      desc: '상하이에서 열린 결승이었어요.\n한국 팀이 2017년 이후 3년 만에 컵을 가져왔습니다.',
-      player: 'DAMWON Gaming',
-      champion: '', champKo: '', skinNum: 0, skinKo: '',
-      items: [], video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
-      sources: [{ label: '위키백과 · 2020 월즈', url: 'https://en.wikipedia.org/wiki/2020_League_of_Legends_World_Championship' }]
+      desc: '코로나로 관중 없이 치른 상하이 결승이에요.\n담원이 한국에 컵을 다시 가져왔습니다.',
+      player: '캐니언 (김건부) · 담원 게이밍 · 결승 MVP',
+      champion: 'Graves', champKo: '그레이브즈', skinNum: 0,
+      champNote: '결승 4경기 중 2경기',
+      picks: '1경기 그레이브즈 · 2경기 이블린 · 3경기 그레이브즈 · 4경기 킨드레드',
+      items: [],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'ok',
+      sources: [
+        { label: '위키백과 · 월즈 역대 결과', url: 'https://en.wikipedia.org/wiki/League_of_Legends_World_Championship' },
+        { label: '리그피디아 · 경기별 기록', url: 'https://lol.fandom.com/wiki/2020_Season_World_Championship/Main_Event' }
+      ]
     },
     {
       id: 'w2019-final', year: 2019, event: '2019 월즈 결승',
       title: '유럽의 꿈이 멈춘 자리',
       score: 'FPX 3 - 0 G2',
-      desc: '한 해 내내 강했던 G2 가 결승에서 세 판을 내리 내줬어요.\nFPX 의 첫 우승이자 LPL 의 두 번째 우승입니다.',
-      player: 'FunPlus Phoenix',
-      champion: '', champKo: '', skinNum: 0, skinKo: '',
-      items: [], video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
-      sources: [{ label: '위키백과 · 2019 월즈', url: 'https://en.wikipedia.org/wiki/2019_League_of_Legends_World_Championship' }]
+      desc: '파리에서 유럽 팀 G2 가 결승에 올랐지만 세 판을 내리 내줬어요.\nFPX 의 정글러 티안이 세 판 모두 리 신을 잡고 결승 MVP 를 받았습니다.',
+      player: '티안 (가오톈량) · FPX · 결승 MVP',
+      champion: 'LeeSin', champKo: '리 신', skinNum: 0,
+      champNote: '결승 3경기 전부',
+      picks: '1경기 리 신 · 2경기 리 신 · 3경기 리 신',
+      items: [],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'ok',
+      sources: [
+        { label: '위키백과 · 2019 월즈 결승', url: 'https://en.wikipedia.org/wiki/2019_League_of_Legends_World_Championship_final' },
+        { label: '리그피디아 · 경기별 기록', url: 'https://lol.fandom.com/wiki/2019_Season_World_Championship/Main_Event' }
+      ]
     },
     {
       id: 'w2018-final', year: 2018, event: '2018 월즈 결승',
       title: 'LPL 의 첫 컵',
       score: 'IG 3 - 0 프나틱',
-      desc: '인천에서 열린 결승에서 IG 가 세 판을 내리 가져갔어요.\n중국 리그의 첫 월즈 우승입니다.',
-      player: 'Invictus Gaming',
-      champion: '', champKo: '', skinNum: 0, skinKo: '',
-      items: [], video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
-      sources: [{ label: '위키백과 · 2018 월즈', url: 'https://en.wikipedia.org/wiki/2018_League_of_Legends_World_Championship' }]
+      desc: '인천 문학경기장에서 열린 결승이에요. LPL 의 첫 우승입니다.\n정글러가 결승 MVP 를 받은 첫 사례였어요.',
+      player: '닝 (가오전닝) · IG · 결승 MVP',
+      champion: 'Camille', champKo: '카밀', skinNum: 0,
+      champNote: '결승 3경기 중 2경기',
+      picks: '1경기 카밀 · 2경기 그라가스 · 3경기 카밀',
+      items: [],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'ok',
+      sources: [
+        { label: '위키백과 · 2018 월즈', url: 'https://en.wikipedia.org/wiki/2018_League_of_Legends_World_Championship' },
+        { label: '리그피디아 · 경기별 기록', url: 'https://lol.fandom.com/wiki/2018_Season_World_Championship/Main_Event' }
+      ]
     },
     {
       id: 'w2017-final', year: 2017, event: '2017 월즈 결승',
       title: '한 해 전의 결승을 되갚다',
       score: '삼성 갤럭시 3 - 0 SKT T1',
-      desc: '2016년 결승에서 졌던 팀이 같은 상대를 다시 만나 세 판을 내리 가져갔어요.\n베이징 국가체육장에서 열린 결승이었습니다.',
-      player: 'Samsung Galaxy',
-      champion: '', champKo: '', skinNum: 0, skinKo: '',
-      items: [], video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
-      sources: [{ label: '위키백과 · 2017 월즈', url: 'https://en.wikipedia.org/wiki/2017_League_of_Legends_World_Championship' }]
+      desc: '베이징 국가체육장에서 한 해 전 결승 상대를 그대로 되갚았어요.\n삼성의 원거리 딜러 룰러가 결승 MVP 를 받았습니다.',
+      player: '룰러 (박재혁) · 삼성 갤럭시 · 결승 MVP',
+      champion: 'Xayah', champKo: '자야', skinNum: 0,
+      champNote: '결승 3경기 중 2경기',
+      picks: '1경기 자야 · 2경기 자야 · 3경기 바루스',
+      items: [3140, 3031, 3508, 3094],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'ok',
+      sources: [
+        { label: '위키백과 · 2017 월즈', url: 'https://en.wikipedia.org/wiki/2017_League_of_Legends_World_Championship' },
+        { label: '리그피디아 · 경기별 기록', url: 'https://lol.fandom.com/wiki/2017_Season_World_Championship/Main_Event' }
+      ]
     },
     {
       id: 'w2016-final', year: 2016, event: '2016 월즈 결승',
       title: '다섯 판까지 간 삼연패 도전',
       score: 'SKT T1 3 - 2 삼성 갤럭시',
-      desc: '로스앤젤레스에서 열린 결승이 다섯 판까지 갔어요.\nSKT 가 세 번째이자 2연패를 완성했습니다.',
-      player: 'SK Telecom T1',
-      champion: '', champKo: '', skinNum: 0, skinKo: '',
-      items: [], video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
-      sources: [{ label: '위키백과 · 2016 월즈', url: 'https://en.wikipedia.org/wiki/2016_League_of_Legends_World_Championship' }]
+      desc: '로스앤젤레스 스테이플스 센터에서 다섯 판까지 갔어요.\nSKT 의 2 연패이자 통산 세 번째 우승입니다.',
+      player: '페이커 (이상혁) · SKT T1 · 결승 MVP',
+      champion: 'Orianna', champKo: '오리아나', skinNum: 0,
+      champNote: '결승 5경기 중 3경기',
+      picks: '1경기 오리아나 · 2경기 라이즈 · 3경기 오리아나 · 4경기 오리아나 · 5경기 빅토르',
+      items: [3157, 3165, 3020, 3089, 3135],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'ok',
+      sources: [
+        { label: '위키백과 · 2016 월즈', url: 'https://en.wikipedia.org/wiki/2016_League_of_Legends_World_Championship' },
+        { label: '리그피디아 · 경기별 기록', url: 'https://lol.fandom.com/wiki/2016_Season_World_Championship' }
+      ]
     },
     {
       id: 'w2015-final', year: 2015, event: '2015 월즈 결승',
       title: '같은 리그 두 팀의 결승',
       score: 'SKT T1 3 - 1 KOO 타이거즈',
-      desc: '베를린에서 한국 두 팀이 결승에서 만났어요.\nSKT 가 두 번째 우승을 했습니다.',
-      player: 'SK Telecom T1',
-      champion: '', champKo: '', skinNum: 0, skinKo: '',
-      items: [], video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
-      sources: [{ label: '위키백과 · 2015 월즈', url: 'https://en.wikipedia.org/wiki/2015_League_of_Legends_World_Championship' }]
+      desc: '베를린에서 열린 결승이에요. 한국 두 팀이 결승에서 만났습니다.\nSKT 의 탑 라이너 마린이 결승 MVP 를 받았어요. 앞의 세 판을 럼블로 잡았습니다.',
+      player: '마린 (장경환) · SKT T1 · 결승 MVP',
+      champion: 'Rumble', champKo: '럼블', skinNum: 0,
+      champNote: '결승 4경기 중 3경기',
+      picks: '1경기 럼블 · 2경기 럼블 · 3경기 럼블 · 4경기 나르',
+      items: [],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'ok',
+      sources: [
+        { label: '위키백과 · 2015 월즈', url: 'https://en.wikipedia.org/wiki/2015_League_of_Legends_World_Championship' },
+        { label: '리그피디아 · 경기별 기록', url: 'https://lol.fandom.com/wiki/2015_Season_World_Championship' }
+      ]
     },
     {
       id: 'w2014-final', year: 2014, event: '2014 월즈 결승',
       title: '서울 상암, 가장 강했던 팀',
       score: '삼성 화이트 3 - 1 스타혼 로얄 클럽',
-      desc: '서울 상암 월드컵경기장에서 열린 결승이에요.\n그해 삼성 화이트는 역대 최강 팀으로 자주 꼽힙니다.',
-      player: 'Samsung White',
-      champion: '', champKo: '', skinNum: 0, skinKo: '',
-      items: [], video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
-      sources: [{ label: '위키백과 · 2014 월즈', url: 'https://en.wikipedia.org/wiki/2014_League_of_Legends_World_Championship' }]
+      desc: '서울월드컵경기장에 4 만 5 천 석이 찼어요.\n서포터가 결승 MVP 를 받은 해입니다. 쓰레쉬와 잔나를 번갈아 잡았어요.',
+      player: '마타 (조세형) · 삼성 화이트 · 결승 MVP',
+      champion: 'Janna', champKo: '잔나', skinNum: 0,
+      champNote: '우승을 확정한 4경기',
+      picks: '1경기 쓰레쉬 · 2경기 잔나 · 3경기 쓰레쉬 · 4경기 잔나',
+      items: [],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'ok',
+      sources: [
+        { label: '위키백과 · 2014 월즈', url: 'https://en.wikipedia.org/wiki/2014_League_of_Legends_World_Championship' },
+        { label: '리그피디아 · 경기별 기록', url: 'https://lol.fandom.com/wiki/2014_Season_World_Championship' }
+      ]
     },
     {
       id: 'w2013-final', year: 2013, event: '2013 월즈 결승',
       title: '열일곱 살의 첫 컵',
       score: 'SKT T1 3 - 0 로얄 클럽',
-      desc: '로스앤젤레스 스테이플스 센터에서 열린 결승이에요.\n데뷔한 해에 월즈를 든 페이커의 첫 우승입니다.',
-      player: 'SK Telecom T1',
-      champion: '', champKo: '', skinNum: 0, skinKo: '',
-      items: [], video: '', start: 0, thumb: '', size: 'tall', status: 'verified', details: 'pending',
-      sources: [{ label: '위키백과 · 2013 월즈', url: 'https://en.wikipedia.org/wiki/2013_League_of_Legends_World_Championship' }]
+      desc: '로스앤젤레스 스테이플스 센터에서 열린 결승이에요.\n데뷔한 해에 월즈를 든 페이커의 첫 우승입니다. 이 해까지는 결승 MVP 를 뽑지 않았어요.',
+      player: '페이커 (이상혁) · SK텔레콤 T1 미드 (이 해는 결승 MVP 없음)',
+      champion: 'Gragas', champKo: '그라가스', skinNum: 0,
+      champNote: '결승 3경기 중 2경기',
+      picks: '1경기 그라가스 · 2경기 제드 · 3경기 그라가스',
+      items: [],
+      video: '', start: 0, thumb: '', size: 'tall', status: 'verified', details: 'ok',
+      sources: [
+        { label: '위키백과 · 월즈 역대 결과', url: 'https://en.wikipedia.org/wiki/League_of_Legends_World_Championship' },
+        { label: '리그피디아 · 경기별 기록', url: 'https://lol.fandom.com/wiki/Season_3_World_Championship' }
+      ]
     },
   ];
   /* ▲▲▲ 내용 교체 지점 끝 ▲▲▲ */
@@ -316,7 +392,7 @@
       const pending = list.filter(m => m.details === 'pending').length;
       note.textContent = `${list.length}개의 장면`
         + (checking ? ` · 그중 ${checking}개는 경기 내용을 확인하는 중이에요.` : '')
-        + (pending ? ` · ${pending}개는 경기 결과는 확인했고 챔피언·아이템을 채우는 중이에요.` : '');
+        + (pending ? ` · ${pending}개는 경기 결과는 확인했고 챔피언·픽을 채우는 중이에요.` : '');
     }
   }
 
@@ -377,8 +453,11 @@
     $('[data-moment-score]').textContent = m.score || '';
     $('[data-moment-desc]').textContent = m.desc || '';
     $('[data-moment-player]').textContent = m.player || '확인 중';
-    $('[data-moment-champ]').textContent = m.champKo || m.champion || '확인 중';
-    $('[data-moment-skin]').textContent = m.skinKo || '확인 중';
+    const champName = m.champKo || m.champion;
+    $('[data-moment-champ]').textContent = champName
+      ? champName + (m.champNote ? ' · ' + m.champNote : '')
+      : '확인 중';
+    $('[data-moment-picks]').textContent = m.picks || '확인 중';
 
     /* 경기 결과는 출처로 확인했지만 세부 기록은 아직인 경우를 따로 알립니다 */
     const detailNote = $('[data-moment-detail-note]');
@@ -386,7 +465,7 @@
       const pending = m.details === 'pending';
       detailNote.hidden = !pending;
       detailNote.textContent = pending
-        ? '경기 결과와 날짜는 아래 출처로 확인했어요. 챔피언·스킨·아이템은 매체마다 기록이 달라 대조하는 중입니다.'
+        ? '경기 결과와 날짜는 아래 출처로 확인했어요. 챔피언·픽·아이템은 아직 대조하는 중입니다.'
         : '';
     }
 
@@ -403,7 +482,9 @@
       }));
     } else {
       items.className = 'moment-pending';
-      items.textContent = '확인 중이에요. 경기별 기록을 대조한 뒤 채웁니다.';
+      /* 2020년 이전 경기는 최종 아이템이 지금 Data Dragon 에 없는 옛 아이템이라
+         아이콘을 띄울 수 없습니다. 틀린 아이콘을 대신 넣지 않고 사정을 적습니다. */
+      items.textContent = '그 시절 아이템이 지금은 게임에서 빠져 아이콘을 띄울 수 없어요.';
     }
 
     const src = $('[data-moment-sources]');

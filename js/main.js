@@ -229,7 +229,7 @@
     },
     party:  {
       name: 'Party Night', desc: '유리 구슬 속 명장면을 모은 명예의전당', image: false,
-      cta: { href: './party.html', label: '명예의전당 열어보기 ↗' }
+      cta: { href: './party.html', label: 'Party Night 열어보기 ↗' }
     }
   };
 
