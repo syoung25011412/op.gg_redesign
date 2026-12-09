@@ -545,6 +545,48 @@
   }
 
   /* ============================================================
+     등장 위계 — 라벨 · 제목 줄 · 카드
+     피드백 「내용 구조화 / 위계 설정」에 대한 조치입니다.
+     한 덩어리로 같이 떠오르면 무엇부터 읽을지 눈이 고르지 못합니다.
+     읽어야 할 순서대로 시간차를 둡니다.
+     ============================================================ */
+
+  /* 세 칸 카드에 순번을 매겨 둡니다. CSS 가 --n 만큼 늦게 띄웁니다. */
+  $$('.route-cards[data-reveal], .recap-grid[data-reveal], .choice-grid[data-reveal]')
+    .forEach(box => Array.from(box.children).forEach((kid, n) => kid.style.setProperty('--n', n)));
+
+  /* 제목을 <br> 기준으로 줄마다 감쌉니다.
+     챔피언 제목과 인트로 제목은 다른 코드가 innerHTML 을 통째로 바꾸므로 건드리지 않습니다.
+     여기서 쪼개 두면 그쪽에서 덮어쓸 때 구조가 사라져 아무 효과도 남지 않습니다. */
+  const splitTargets = $$('h2:not([data-champ-title])').filter(h => h.id !== 'intro-title');
+  splitTargets.forEach(h => {
+    const lines = h.innerHTML.split(/<br\s*\/?>/i);
+    if (lines.length < 2) return;
+    h.innerHTML = lines
+      .map((ln, i) => '<span class="hl" style="--i:' + i + '"><span>' + ln + '</span></span>')
+      .join('');
+    h.style.setProperty('--lines', lines.length);
+    h.classList.add('is-split');
+  });
+
+  /* 제목이 화면에 들어오면 줄을 올리고, 같은 섹션 머리의 라벨에 빛을 한 번 지나가게 합니다.
+     한 번 보여 준 뒤에는 관찰을 끊어, 오르내릴 때마다 다시 튀지 않게 합니다. */
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const headIO = new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        /* 라벨은 제목과 따로 봅니다. 히어로의 라벨처럼 쪼갠 제목이 곁에 없는 것도 있어서,
+           제목에 딸려 보내면 그 하나만 빛이 지나가지 않습니다. */
+        e.target.classList.add(e.target.classList.contains('badge') ? 'is-sheen' : 'lines-in');
+        obs.unobserve(e.target);
+      });
+    }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
+    $$('h2.is-split, .badge').forEach(el => headIO.observe(el));
+  } else {
+    $$('h2.is-split').forEach(h => h.classList.add('lines-in'));
+  }
+
+  /* ============================================================
      스크롤 등장 (선택 항목만)
      ============================================================ */
   let revealPending = $$('[data-reveal]');

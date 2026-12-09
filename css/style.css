@@ -690,6 +690,56 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 .js [data-reveal].is-in{opacity:1;transform:none}
 .js [data-reveal][data-reveal-delay="1"]{transition-delay:90ms}
 .js [data-reveal][data-reveal-delay="2"]{transition-delay:180ms}
+
+/* ── 제목 · 라벨 · 카드의 등장 위계 ───────────────────────────────
+   피드백: 「내용 구조화 / 위계 설정」. 한 덩어리로 같이 떠오르면
+   무엇을 먼저 읽어야 하는지 눈이 못 고릅니다. 라벨 → 첫 줄 → 둘째 줄
+   → 밑줄 → 카드 순으로 시간차를 두어, 읽는 순서를 눈에 쥐여 줍니다. */
+
+/* 제목: <br> 로 나뉜 줄이 아래에서 한 줄씩 올라옵니다.
+   overflow:hidden 으로 줄 바깥을 가려, 글자가 제 줄 밑에서 솟는 것처럼 보입니다.
+   받침과 마침표가 잘리지 않도록 아래쪽에 조금 여유를 두고 그만큼 당겨 둡니다. */
+h2.is-split .hl{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+h2.is-split .hl > span{
+  display:block;transform:translateY(106%);opacity:0;
+  transition:transform 640ms var(--ease),opacity 460ms var(--ease);
+  transition-delay:calc(var(--i,0) * 120ms);
+}
+h2.is-split.lines-in .hl > span{transform:none;opacity:1}
+
+/* 제목 아래 가는 선이 왼쪽에서 그어집니다 — 섹션이 여기서 시작한다는 표시입니다. */
+h2.is-split::after{
+  content:'';display:block;width:74px;height:2px;margin-top:20px;
+  background:linear-gradient(90deg,var(--accent),transparent);
+  transform:scaleX(0);transform-origin:left center;
+  transition:transform 700ms var(--ease);
+  transition-delay:calc(var(--lines,2) * 120ms + 180ms);
+}
+h2.is-split.lines-in::after{transform:scaleX(1)}
+
+/* 섹션 머리의 작은 라벨 — 처음 보일 때 빛이 한 번 지나갑니다. */
+.badge{position:relative;overflow:hidden}
+.badge::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent 38%,rgb(255 255 255 / .6) 50%,transparent 62%);
+  transform:translateX(-130%);
+}
+.badge.is-sheen::after{animation:badgeSheen 900ms var(--ease) 160ms forwards}
+@keyframes badgeSheen{to{transform:translateX(130%)}}
+
+/* 세 칸 카드는 한꺼번에 뜨면 어느 것부터 볼지 알 수 없습니다. 왼쪽부터 차례로 옵니다.
+   카드 자체의 transform 은 손대지 않습니다 — 그 자리는 마우스를 올렸을 때의
+   기울기(.cards3d [data-card3d]) 가 쓰고 있어서, 여기서 덮으면 기울기가 죽습니다. */
+.js .route-cards[data-reveal] > li,
+.js .recap-grid[data-reveal] > li,
+.js .choice-grid[data-reveal] > *{
+  opacity:0;
+  transition:opacity 560ms var(--ease);
+  transition-delay:calc(var(--n,0) * 110ms);
+}
+.js .route-cards[data-reveal].is-in > li,
+.js .recap-grid[data-reveal].is-in > li,
+.js .choice-grid[data-reveal].is-in > *{opacity:1}
 /* JS가 꺼져 있으면 .js 클래스가 없으므로 내용이 항상 보입니다 (fail open) */
 
 /* ---------- 17. 반응형 ---------- */
@@ -762,6 +812,13 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
     transition-duration:.01ms!important;
   }
   .js [data-reveal]{opacity:1!important;transform:none!important}
+  /* 전환을 0으로 눌러도 시작값이 남으면 글이 잘린 채 멈춥니다. 제자리로 되돌려 둡니다. */
+  h2.is-split .hl > span{transform:none!important;opacity:1!important}
+  h2.is-split::after{transform:scaleX(1)!important}
+  .badge::after{display:none}
+  .js .route-cards[data-reveal] > li,
+  .js .recap-grid[data-reveal] > li,
+  .js .choice-grid[data-reveal] > *{opacity:1!important}
 }
 
 /* ---------- 19. 인쇄 ---------- */
