@@ -1,0 +1,29 @@
+[
+  {
+    "file": "img/skins/Anivia_5.jpg",
+    "champion": "Anivia",
+    "skin": 5,
+    "name": "어둠서리 애니비아",
+    "source": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Anivia_5.jpg",
+    "metadata": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/ko_KR/champion/Anivia.json",
+    "credit": "Riot Games / Data Dragon"
+  },
+  {
+    "file": "img/skins/Nunu_2.jpg",
+    "champion": "Nunu",
+    "skin": 2,
+    "name": "산타작업실 누누와 윌럼프",
+    "source": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nunu_2.jpg",
+    "metadata": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/ko_KR/champion/Nunu.json",
+    "credit": "Riot Games / Data Dragon"
+  },
+  {
+    "file": "img/skins/Sejuani_5.jpg",
+    "champion": "Sejuani",
+    "skin": 5,
+    "name": "포로를 탄 세주아니",
+    "source": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Sejuani_5.jpg",
+    "metadata": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/ko_KR/champion/Sejuani.json",
+    "credit": "Riot Games / Data Dragon"
+  }
+]
