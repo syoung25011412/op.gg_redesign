@@ -304,7 +304,7 @@
 @media (max-width:900px){
   .hall-bar{gap:12px}
   .hall-back{order:2;margin-left:auto}
-  .hall-filters{order:3;width:100%;overflow-x:auto;padding-bottom:2px}
+  .hall-filters{order:3;width:100%;min-width:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
   .hall-filters button{flex:none}
   .moment-facts{grid-template-columns:1fr}
 }

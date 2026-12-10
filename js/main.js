@@ -242,6 +242,32 @@
     question: null,
     theme: 'winter'
   };
+  /* 같은 탭에서 캠페인을 둘러보고 돌아와도 체험을 이어갑니다.
+     저장이 차단되거나 예전/손상된 값이 있으면 기본 상태로 시작합니다. */
+  const STATE_KEY = 'opgg:experience:v1';
+  const hasKey = (map, key) => typeof key === 'string' && Object.hasOwn(map, key);
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(STATE_KEY));
+    if (saved && typeof saved === 'object') {
+      if (hasKey(PREFS, saved.preference)) state.preference = saved.preference;
+      const champs = PREFS[state.preference || 'agility'].champs;
+      if (Number.isInteger(saved.champIndex) && saved.champIndex >= 0 && saved.champIndex < champs.length) {
+        state.champIndex = saved.champIndex;
+      }
+      if (hasKey(METRICS, saved.metric)) state.metric = saved.metric;
+      if (Array.isArray(saved.metricsSeen)) {
+        state.metricsSeen = new Set(saved.metricsSeen.filter(key => hasKey(METRICS, key)));
+      }
+      if (hasKey(QUESTIONS, saved.question)) state.question = saved.question;
+      if (hasKey(THEMES, saved.theme)) state.theme = saved.theme;
+    }
+  } catch (_) {}
+
+  function saveState() {
+    try {
+      sessionStorage.setItem(STATE_KEY, JSON.stringify({ ...state, metricsSeen: [...state.metricsSeen] }));
+    } catch (_) {}
+  }
   /* 고르기 전에는 기동성의 첫 챔피언을 예시로 보여 줍니다. */
   const currentPref = () => PREFS[state.preference || 'agility'];
   const currentChampion = () => {
@@ -264,22 +290,23 @@
   const choiceFeedback = $('[data-choice-feedback]');
   const choiceNext = $('[data-choice-next]');
 
+  function renderPreference() {
+    choiceBtns.forEach(b => b.setAttribute('aria-checked', String(b.dataset.choice === state.preference)));
+    if (!state.preference) return;
+    const names = currentPref().champs.map(k => CHAMPIONS[k].name).join(' · ');
+    choiceFeedback.textContent = `선택: ${currentPref().name} · ${names} 두 챔피언을 볼 수 있어요.`;
+    choiceFeedback.classList.add('is-on');
+    choiceNext.classList.remove('is-disabled');
+    choiceNext.removeAttribute('aria-disabled');
+  }
+
   choiceBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       state.preference = btn.dataset.choice;
       /* 취향을 바꾸면 챔피언 목록도 바뀝니다. 번호를 그대로 두면
          두 번째 챔피언이 선택된 채로 넘어가 어색합니다. */
       state.champIndex = 0;
-      choiceBtns.forEach(b => b.setAttribute('aria-checked', String(b === btn)));
-
-      const champ = currentChampion();
-      const names = currentPref().champs.map(k => CHAMPIONS[k].name).join(' · ');
-      choiceFeedback.textContent = `선택: ${currentPref().name} · ${names} 두 챔피언을 볼 수 있어요.`;
-      choiceFeedback.classList.add('is-on');
-
-      choiceNext.classList.remove('is-disabled');
-      choiceNext.removeAttribute('aria-disabled');
-
+      renderPreference();
       renderChampion();
       renderQuestionLabels();
       if (state.question) renderAnswer(state.question);
@@ -398,10 +425,16 @@
     const box = $('[data-champ-switch]');
     if (!box) return;
     const list = currentPref().champs;
+    const buttons = $$('[data-champ-pick]', box);
+    /* 같은 두 챔피언 사이에서는 버튼을 유지해 키보드 포커스를 보존합니다. */
+    if (buttons.length === list.length && buttons.every((b, i) => b.dataset.champId === list[i])) {
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === state.champIndex)));
+      return;
+    }
     box.innerHTML = list.map((k, i) => {
       const on = i === (state.champIndex || 0);
       return '<button type="button" class="champ-swap" data-champ-pick="' + i + '"' +
-             ' aria-pressed="' + on + '">' + CHAMPIONS[k].name + '</button>';
+             ' data-champ-id="' + k + '" aria-pressed="' + on + '">' + CHAMPIONS[k].name + '</button>';
     }).join('');
     $$('[data-champ-pick]', box).forEach(btn => {
       btn.addEventListener('click', () => {
@@ -610,27 +643,32 @@
      ============================================================ */
   const themeBtns = $$('[data-theme]');
 
+  function renderTheme() {
+    themeBtns.forEach(b => b.setAttribute('aria-checked', String(b.dataset.theme === state.theme)));
+
+    const t = THEMES[state.theme];
+    $('[data-theme-img]').hidden = !t.image;
+    $('[data-theme-alt]').hidden = t.image;
+    $('[data-theme-alt] span').textContent = t.name;
+    $('[data-theme-caption]').textContent = `선택한 시즌 테마 비주얼 · ${t.name}`;
+
+    const fb = $('[data-theme-feedback]');
+    fb.textContent = `선택한 테마: ${t.name} · ${t.desc}`;
+    fb.classList.add('is-on');
+
+    /* 두 테마 모두 해당 캠페인 페이지로 연결합니다. */
+    const cta = $('[data-theme-cta]');
+    if (cta) {
+      cta.setAttribute('href', t.cta.href);
+      cta.textContent = t.cta.label;
+    }
+  }
+
   themeBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       state.theme = btn.dataset.theme;
-      themeBtns.forEach(b => b.setAttribute('aria-checked', String(b === btn)));
-
-      const t = THEMES[state.theme];
-      $('[data-theme-img]').hidden = !t.image;
-      $('[data-theme-alt]').hidden = t.image;
-      $('[data-theme-alt] span').textContent = t.name;
-      $('[data-theme-caption]').textContent = `선택한 시즌 테마 비주얼 · ${t.name}`;
-
-      const fb = $('[data-theme-feedback]');
-      fb.textContent = `선택한 테마: ${t.name} · ${t.desc}`;
-      fb.classList.add('is-on');
-
-      /* Winter Blue 는 별도 캠페인 페이지로, Party Night 는 체험 정리로 이어집니다. */
-      const cta = $('[data-theme-cta]');
-      if (cta) {
-        cta.setAttribute('href', t.cta.href);
-        cta.textContent = t.cta.label;
-      }
+      renderTheme();
+      saveState();
     });
   });
 
@@ -638,6 +676,7 @@
      07 체험 요약
      ============================================================ */
   function renderRecap() {
+    saveState();
     const map = {
       pref: state.preference
         ? `${PREFS[state.preference].name} → ${currentChampion().name}`
@@ -1097,9 +1136,19 @@
      어떤 그림을 쓸지는 css/style.css 24번 절이 정합니다. */
 
   /* ---------- 초기 렌더 ---------- */
+  renderPreference();
   renderChampion();
   renderQuestionLabels();
+  metricTabs.forEach(btn => {
+    const on = btn.dataset.metric === state.metric;
+    btn.setAttribute('aria-selected', String(on));
+    btn.tabIndex = on ? 0 : -1;
+    if (on) $('#panel-record').setAttribute('aria-labelledby', btn.id);
+  });
   renderMetric(false, false);
+  qBtns.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.question === state.question)));
+  if (state.question) renderAnswer(state.question);
+  renderTheme();
   renderRecap();
   paintKnowledge();
   onScroll();

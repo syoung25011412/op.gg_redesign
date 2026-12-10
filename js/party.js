@@ -360,7 +360,7 @@
         <span class="pane-glass" aria-hidden="true"></span>
         <span class="pane-year">${m.year}</span>
         ${unsure ? '<span class="pane-flag">확인 중</span>' : ''}
-        <span class="pane-play" aria-hidden="true">▶</span>
+        ${m.video ? '<span class="pane-play" aria-hidden="true">▶</span>' : ''}
         <span class="pane-info">
           <span class="pane-event">${m.event}</span>
           <span class="pane-name">${m.title}</span>
