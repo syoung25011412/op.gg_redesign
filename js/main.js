@@ -342,49 +342,23 @@
     const art = $('[data-champ-art]');
     const credit = $('[data-champ-credit]');
 
-    /* 이제 챔피언마다 제 영상이 있습니다 (video/champ/<id>.mp4).
-       챔피언이 바뀌면 src 를 갈아 끼웁니다. 동작 줄이기면 아예 쓰지 않고
-       정지 원화로 갑니다. 영상을 못 받으면 onerror 가 dead 를 달아 두고,
-       그다음부터는 시도하지 않습니다 — 없는 파일을 매번 다시 받지 않도록. */
+    /* 시네마틱은 동작 줄이기에서도 포스터와 수동 재생을 제공합니다. */
     const clip = $('[data-champ-video]');
-    if (clip) {
-      const src = c.clip ? './video/champ/' + c.clip + '.mp4' : '';
-      /* dead 는 '지금 걸린 그 파일'이 안 왔다는 표시입니다. 다른 챔피언으로
-         갈아 끼울 때는 새 파일이니 지웁니다 — 하나가 없다고 나머지 일곱까지
-         포기할 이유가 없습니다. */
-      if (src && clip.dataset.src !== src) delete clip.dataset.dead;
-      const want = !!src && !reduceMotion && !clip.dataset.dead;
-      clip.hidden = !want;
-      if (want) {
-        if (clip.dataset.src !== src) {
-          clip.dataset.src = src;
-          clip.poster = './video/champ/' + c.clip + '.jpg';
-          clip.classList.remove('is-on');
-          clip.innerHTML = '';
-          const srcEl = document.createElement('source');
-          srcEl.src = src;
-          srcEl.type = 'video/mp4';
-          clip.appendChild(srcEl);
-          clip.load();
-        }
-        if (window.__bgvideo) window.__bgvideo.start(clip);
-        /* 이미 받아 둔 영상을 숨겼다 다시 켤 때는 loadeddata 가 다시 울리지
-           않습니다. 그 경우만 여기서 직접 되돌려 줍니다. */
-        if (clip.readyState >= 2) clip.classList.add('is-on');
-      } else {
-        clip.pause();
-        clip.classList.remove('is-on');
-      }
+    if (window.__champVideo) window.__champVideo.set(c);
+    const hasClip = !!clip && !clip.hidden;
+    if (credit) {
+      credit.textContent = hasClip ? '시네마틱 · Riot Games / YouTube' : '이미지 · Riot Games';
+      credit.hidden = false;
     }
 
     if (!art) return;
-    if (!c.key) { art.hidden = true; if (credit) credit.hidden = true; return; }
+    if (!c.key) { art.hidden = true; if (credit) credit.hidden = !hasClip; return; }
     art.hidden = false;
     if (credit) credit.hidden = false;
     art.alt = `${c.name} 원화`;
     art.onerror = () => {
       art.hidden = true;
-      if (credit) credit.hidden = true;
+      if (credit) credit.hidden = !hasClip;
     };
     art.src = `${DDRAGON_ART}${c.key}_0.jpg`;
   }

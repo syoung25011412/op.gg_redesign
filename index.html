@@ -37,7 +37,7 @@
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="./css/style.css?v=20261209f">
+<link rel="stylesheet" href="./css/style.css?v=20261210b">
 </head>
 <body>
 
@@ -337,9 +337,10 @@
         <div class="portrait" data-champ-portrait>
           <span class="portrait-initial" data-champ-initial>E</span>
           <img class="portrait-art" data-champ-art src="" alt="" loading="lazy" decoding="async">
-          <!-- 챔피언마다 제 영상이 있습니다. src 는 JS 가 갈아 끼웁니다.
+          <!-- 취향별 챔피언 영상은 YouTube에서 가져온 Riot Games 시네마틱 발췌본입니다.
+               src 는 JS 가 갈아 끼웁니다.
                JS 가 꺼져 있으면 hidden 인 채로 남고, 위의 정지 원화가 그대로 보입니다. -->
-          <video class="portrait-video" data-champ-video data-bgvideo poster="./video/champ/ekko.jpg"
+          <video class="portrait-video" data-champ-video poster="./video/champ/ekko.jpg"
                  muted loop playsinline preload="none" disablepictureinpicture
                  aria-hidden="true" tabindex="-1" hidden></video>
           <span class="portrait-tag" data-champ-credit>이미지 · Riot Games</span>
@@ -348,6 +349,10 @@
           <strong data-champ-label>EKKO / 에코</strong>
           <span>소개를 위한 예시 챔피언</span>
         </figcaption>
+        <div class="champ-video-actions" data-champ-video-actions hidden>
+          <button type="button" class="btn btn-line btn-sm" data-champ-video-toggle>영상 재생</button>
+          <span data-champ-video-status role="status"></span>
+        </div>
         <!-- 한 취향에 챔피언이 둘입니다. JS 가 단추 두 개를 그립니다. -->
         <div class="champ-switch" data-champ-switch role="group" aria-label="같은 취향의 다른 챔피언 보기"></div>
       </figure>
@@ -632,13 +637,14 @@
     <p>OP.GG · 학생 제작 체험형 소개 페이지 / 비공식<br>
       <small>시각디자인학과 2601110267 조서영 · 웹페이지 제작 응용실습 과제<br>
       챔피언 원화는 Riot Games 의 공개 자료(Data Dragon)이며, 시즌 이벤트 일러스트는 직접 제작한 생성 이미지입니다.<br>
+      취향에 따라 표시되는 챔피언 영상은 YouTube에서 가져온 Riot Games 시네마틱 발췌본입니다.<br>
       League of Legends 의 권리는 Riot Games 에 있고, 이 페이지는 Riot Games 의 승인이나 후원을 받지 않았습니다.</small></p>
     <a class="btn btn-text" href="#intro" data-nav>맨 위로 <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
 
-<script src="./js/video.js?v=20261209f" defer></script>
-<script src="./js/main.js?v=20261210a" defer></script>
+<script src="./js/video.js?v=20261210b" defer></script>
+<script src="./js/main.js?v=20261210b" defer></script>
 <script src="./js/hero.js?v=20261209f" defer></script>
 <script src="./js/cursor.js?v=20261209f" defer></script>
 <!-- 마우스 포인터. 장식이라 aria 에서 숨깁니다.

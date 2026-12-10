@@ -421,12 +421,11 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 .portrait-initial{
   font-size:150px;font-weight:900;color:rgba(255,255,255,.92);letter-spacing:-.06em;line-height:1;
 }
-/* 움직이는 원화. 챔피언마다 하나씩 있고, 올라오면 정지 원화까지 덮습니다.
-   못 불러오거나 동작 줄이기이면 JS 가 숨겨 정지 원화로 돌아갑니다. */
+/* 동작 줄이기나 자동재생 제한에서도 로컬 영상의 포스터는 표시합니다. */
 .portrait-video{
   position:absolute;inset:0;width:100%;height:100%;
   object-fit:cover;object-position:center top;
-  opacity:0;transition:opacity 700ms var(--ease);
+  opacity:1;
 }
 .portrait-video.is-on{opacity:1}
 /* 원화가 올라오면 글자 판을 덮습니다. 못 불러오면 hidden 이 되어 글자 판이 그대로 보입니다. */
@@ -443,6 +442,8 @@ h3{font-size:var(--fs-h3);line-height:1.45;letter-spacing:-.025em;font-weight:70
 .champ-figure figcaption{margin-top:20px}
 .champ-figure figcaption strong{display:block;font-size:22px;font-weight:800}
 .champ-figure figcaption span{display:block;font-size:14px;color:var(--ink-3);margin-top:4px}
+.champ-video-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:16px}
+.champ-video-actions [role="status"]{font-size:13px;color:var(--ink-3)}
 
 .tabs{display:flex;gap:10px;margin-top:34px}
 .tabs button{
