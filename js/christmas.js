@@ -37,7 +37,15 @@
     if (openBtn) openBtn.textContent = '다시 열기';
   });
 
-  [gift, openBtn].forEach(el => el && el.addEventListener('click', pick));
+  /* JS 로 그린 상자가 있으면 그 애니메이션에 맞춰 문구를 꺼냅니다. 없으면 예전처럼 바로 꺼냅니다. */
+  const box = window.GiftBox ? window.GiftBox.mount($('.gift-box', gift)) : null;
+  const onClick = () => {
+    if (!box) { pick(); return; }
+    if (box.busy()) return;
+    box.open(pick);
+  };
+
+  [gift, openBtn].forEach(el => el && el.addEventListener('click', onClick));
 })();
 
 
@@ -334,11 +342,107 @@
     )).join('');
   }
 
+  /* 열여섯 유형 카드 — 누르면 그 줄 바로 아래에 설명이 펼쳐집니다.
+     같은 카드를 다시 누르거나 ESC 를 누르면 접힙니다. */
   const all = $('[data-quiz-all]');
   if (all) {
-    all.innerHTML = Object.keys(TYPES).map(code => {
+    const codes = Object.keys(TYPES);
+    all.innerHTML = codes.map(code => {
       const t = TYPES[code];
-      return '<li><b>' + code + '</b><span>' + t.name + '</span><em>' + t.ko + '</em></li>';
+      return '<li data-code="' + code + '"><button type="button" class="qa-card" aria-expanded="false" aria-controls="qa-detail">' +
+        '<b>' + code + '</b><span>' + t.name + '</span><em>' + t.ko + '</em>' +
+        '<i class="qa-more" aria-hidden="true">+</i></button></li>';
     }).join('');
+
+    const detail = document.createElement('li');
+    detail.className = 'qa-detail';
+    detail.id = 'qa-detail';
+    detail.setAttribute('role', 'region');
+    detail.hidden = true;
+
+    let openCode = null;
+
+    const fill = code => {
+      const t = TYPES[code];
+      const letters = code.split('');
+      detail.setAttribute('aria-label', code + ' ' + t.name + ' 설명');
+      detail.innerHTML =
+        '<div class="qa-art"><img src="' + art(t.key, 0) + '" alt="' + t.ko + ' 일러스트" loading="lazy" decoding="async"' +
+          ' onerror="this.parentNode.classList.add(\'is-empty\');this.remove()"></div>' +
+        '<div class="qa-body">' +
+          '<p class="chip">' + code + '</p>' +
+          '<h4>' + t.name + '</h4>' +
+          '<strong>' + t.ko + '</strong>' +
+          '<p class="qa-desc">' + t.desc.replace(/\n/g, '<br>') + '</p>' +
+          '<ul class="qa-axes">' + AXES.map((ax, i) =>
+            '<li><span>' + ax.t + '</span><b>' + letters[i] + '</b>' +
+            (letters[i] === ax.a ? ax.la : ax.lb) + '</li>').join('') + '</ul>' +
+          '<button type="button" class="qa-close">접기</button>' +
+        '</div>';
+    };
+
+    /* 같은 줄의 마지막 카드 뒤에 붙여, 펼친 설명이 줄 전체 폭을 씁니다. */
+    const place = li => {
+      const top = li.offsetTop;
+      let last = li;
+      let n = li.nextElementSibling;
+      while (n) {
+        if (n !== detail) {
+          if (n.offsetTop !== top) break;
+          last = n;
+        }
+        n = n.nextElementSibling;
+      }
+      last.after(detail);
+    };
+
+    const close = (focusBack) => {
+      if (!openCode) return;
+      const li = $('li[data-code="' + openCode + '"]', all);
+      const btn = li && $('.qa-card', li);
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (li) li.classList.remove('is-on');
+      detail.hidden = true;
+      detail.remove();
+      openCode = null;
+      if (focusBack && btn) btn.focus();
+    };
+
+    const openOne = code => {
+      close(false);
+      const li = $('li[data-code="' + code + '"]', all);
+      if (!li) return;
+      fill(code);
+      place(li);
+      detail.hidden = false;
+      li.classList.add('is-on');
+      $('.qa-card', li).setAttribute('aria-expanded', 'true');
+      openCode = code;
+      detail.style.animation = 'none';
+      void detail.offsetWidth;
+      detail.style.animation = '';
+      const r = detail.getBoundingClientRect();
+      if (r.bottom > window.innerHeight) {
+        detail.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+      }
+    };
+
+    all.addEventListener('click', ev => {
+      if (ev.target.closest('.qa-close')) { close(true); return; }
+      const btn = ev.target.closest('.qa-card');
+      if (!btn) return;
+      const code = btn.parentNode.dataset.code;
+      if (code === openCode) close(false); else openOne(code);
+    });
+    all.addEventListener('keydown', ev => {
+      if (ev.key === 'Escape' && openCode) close(true);
+    });
+    /* 화면 폭이 바뀌면 한 줄의 카드 수가 바뀌므로 자리를 다시 잡습니다. */
+    window.addEventListener('resize', () => {
+      if (!openCode) return;
+      const li = $('li[data-code="' + openCode + '"]', all);
+      detail.remove();
+      if (li) place(li);
+    });
   }
 })();
