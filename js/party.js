@@ -330,12 +330,14 @@
       title: '모든 것의 시작, 드림핵',
       score: 'Fnatic 2 - 1 aAa',
       venue: '스웨덴 옌셰핑 · 드림핵 서머 2011',
-      desc: '첫 번째 월즈는 스웨덴의 게임 축제 드림핵 안에서 열렸어요.\n유럽 팀 프나틱이 같은 유럽 팀 aAa 를 꺾고 첫 우승 팀이 되었습니다.\n대회 MVP 는 프나틱의 슈세이가 받았어요.',
+      desc: '첫 번째 월즈는 스웨덴의 게임 축제 드림핵 안에서 열렸어요.\n프랑스 팀 aAa 에 1경기를 내준 뒤 프나틱이 뒤집었습니다.\n\n프나틱 · xPeke(탑) · Cyanide(정글) · Shushei(미드) · LaMiaZit(원딜) · Mellisan(서포터)\n대회 MVP 슈세이는 이 상을 받은 첫 선수예요.',
       player: '슈세이 · Fnatic · 대회 MVP',
-      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      mvp: '슈세이',
+      champion: 'Karthus', champKo: '카서스', skinNum: 0, champNote: '프나틱이 이긴 2경기 조합 중 하나', picks: '1경기 aAa 승 · 2경기 프나틱 승 — 카서스 · 워윅 · 브랜드 · 애쉬 · 소나 · 3경기 기록은 확인 중',
       items: [],
       video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
       sources: [
+        { label: '위키백과 · 시즌 1 월즈 결승', url: 'https://en.wikipedia.org/wiki/League_of_Legends:_Season_1_World_Championship_final' },
         { label: '위키백과 · 월즈 역대 결과', url: 'https://en.wikipedia.org/wiki/League_of_Legends_World_Championship' }
       ]
     },
@@ -350,6 +352,7 @@
       items: [],
       video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
       sources: [
+        { label: '위키백과 · 시즌 2 월즈', url: 'https://en.wikipedia.org/wiki/League_of_Legends:_Season_2_World_Championship' },
         { label: '위키백과 · 월즈 역대 결과', url: 'https://en.wikipedia.org/wiki/League_of_Legends_World_Championship' }
       ]
     },
@@ -362,7 +365,8 @@
       score: 'EDward Gaming 3 - 2 SK텔레콤 T1',
       venue: '미국 탤러해시 · 도널드 L. 터커 시빅 센터',
       desc: '처음 열린 MSI 결승이 다섯 판까지 갔어요.\n중국의 EDG 가 SKT 를 꺾고 첫 MSI 우승 팀이 되었습니다.',
-      player: '우승 · EDward Gaming',
+      player: '클리어러브 (밍카이) · EDG 정글 · 대회 MVP',
+      mvp: '클리어러브',
       champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
       items: [],
       video: '', start: 0, thumb: '', size: 'wide', status: 'verified', details: 'pending',
@@ -377,8 +381,9 @@
       score: 'SK텔레콤 T1 3 - 0 Counter Logic Gaming',
       venue: '중국 상하이 · 상하이 동방체육센터',
       desc: '북미의 CLG 를 세 판 만에 꺾었어요.\nSKT 가 처음으로 MSI 컵을 들었습니다.',
-      player: '우승 · SK텔레콤 T1',
-      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      player: '페이커 (이상혁) · SKT 미드 · 대회 MVP',
+      mvp: '페이커',
+      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '경기 흐름 · 1·2·3경기 모두 SKT 승 (챔피언 기록은 확인 중)',
       items: [],
       video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
       sources: [
@@ -392,7 +397,8 @@
       score: 'SK텔레콤 T1 3 - 1 G2 Esports',
       venue: '브라질 리우데자네이루 · 제우네스 아레나',
       desc: '본선은 상파울루와 리우데자네이루 두 도시에서 나눠 열렸어요.\nSKT 가 유럽의 G2 를 꺾고 MSI 를 두 해 연속 가져갔습니다.',
-      player: '우승 · SK텔레콤 T1',
+      player: '울프 (이재완) · SKT 서포터 · 대회 MVP',
+      mvp: '울프',
       champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
       items: [],
       video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
@@ -407,7 +413,8 @@
       score: 'Royal Never Give Up 3 - 1 킹존 드래곤X',
       venue: '프랑스 파리 · 제니트 파리',
       desc: '조별 경기는 베를린, 결승은 파리에서 열렸어요.\n한국 대표 킹존을 꺾은 RNG 의 첫 MSI 우승입니다.',
-      player: '우승 · Royal Never Give Up',
+      player: '우지 (젠쯔하오) · RNG 원거리 딜러 · 대회 MVP',
+      mvp: '우지',
       champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
       items: [],
       video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
@@ -422,8 +429,9 @@
       score: 'G2 Esports 3 - 0 Team Liquid',
       venue: '대만 타이베이 · 허핑 농구체육관',
       desc: '유럽의 G2 가 북미의 팀 리퀴드를 세 판 만에 꺾었어요.\n유럽 팀이 MSI 컵을 든 건 이때가 처음입니다.',
-      player: '우승 · G2 Esports',
-      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      player: '캡스 · G2 미드 · 대회 MVP',
+      mvp: '캡스',
+      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '경기 흐름 · 1·2·3경기 모두 G2 승 (챔피언 기록은 확인 중)',
       items: [],
       video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
       sources: [
@@ -437,7 +445,8 @@
       score: 'Royal Never Give Up 3 - 2 담원 기아',
       venue: '아이슬란드 레이캬비크 · 라우가르달스횔',
       desc: '월즈 우승 팀 담원 기아와 다섯 판까지 갔어요.\nRNG 의 두 번째 MSI 우승입니다.',
-      player: '우승 · Royal Never Give Up',
+      player: '갈라 (천웨이) · RNG 원거리 딜러 · 대회 MVP',
+      mvp: '갈라',
       champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
       items: [],
       video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
@@ -452,7 +461,8 @@
       score: 'Royal Never Give Up 3 - 2 T1',
       venue: '한국 부산 · 벡스코',
       desc: '또 한 번 다섯 판 승부였어요.\nRNG 는 MSI 를 세 번 든 첫 팀이 되었습니다.',
-      player: '우승 · Royal Never Give Up',
+      player: '웨이 (옌양웨이) · RNG 정글 · 대회 MVP',
+      mvp: '웨이',
       champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
       items: [],
       video: '', start: 0, thumb: '', size: 'tall', status: 'verified', details: 'pending',
@@ -467,7 +477,8 @@
       score: 'JD Gaming 3 - 1 Bilibili Gaming',
       venue: '영국 런던 · 코퍼 박스 아레나',
       desc: '결승이 중국 팀끼리의 대결로 열렸어요.\nJDG 가 BLG 를 꺾고 첫 MSI 우승을 했습니다.',
-      player: '우승 · JD Gaming',
+      player: '나이트 (줘딩) · JDG 미드 · 대회 MVP',
+      mvp: '나이트',
       champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
       items: [],
       video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
@@ -482,7 +493,8 @@
       score: 'Gen.G 3 - 1 Bilibili Gaming',
       venue: '중국 청두 · 청두 금융성 공연예술센터',
       desc: '중국 청두에서 젠지가 BLG 를 꺾었어요.\n젠지라는 이름으로 든 첫 국제 대회 컵입니다.',
-      player: '우승 · Gen.G',
+      player: '리헨즈 (손시우) · 젠지 서포터 · 대회 MVP',
+      mvp: '리헨즈',
       champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
       items: [],
       video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
@@ -496,9 +508,10 @@
       title: '젠지의 2연패, 다시 만난 T1',
       score: 'Gen.G 3 - 2 T1',
       venue: '캐나다 밴쿠버 · 퍼시픽 콜리세움',
-      desc: '한국 두 팀이 다섯 판까지 갔어요.\n젠지가 MSI 를 두 해 연속 가져갔습니다.',
-      player: '우승 · Gen.G',
-      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      desc: '한국 두 팀이 다섯 판까지 갔어요. T1 이 2 대 1 로 앞서다\n젠지가 마지막 두 판을 가져와 MSI 를 두 해 연속 들었습니다.\n결승 MVP 는 미드 라이너 쵸비였어요.',
+      player: '쵸비 (정지훈) · 젠지 미드 · 결승 MVP',
+      mvp: '쵸비',
+      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '경기 흐름 · 1경기 T1 · 2경기 젠지 · 3경기 T1 · 4경기 젠지 · 5경기 젠지 (챔피언 기록은 확인 중)',
       items: [],
       video: '', start: 0, thumb: '', size: 'wide', status: 'verified', details: 'pending',
       sources: [
@@ -540,7 +553,9 @@
       <span class="pb-kind">${kind} FINAL</span>
       <span class="pb-row"><span class="pb-team is-win">${r[1]}</span><span class="pb-num is-win">${r[2]}</span></span>
       <span class="pb-row"><span class="pb-team">${r[4]}</span><span class="pb-num">${r[3]}</span></span>
+      ${m.mvp ? `<span class="pb-mvp"><i>MVP</i>${m.mvp}</span>` : ''}
       <span class="pb-cup">🏆</span>
+      <span class="pb-lights"></span>
     </span>`;
   }
 

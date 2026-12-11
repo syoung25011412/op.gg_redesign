@@ -224,11 +224,14 @@
   /* ---------- 데이터 : 시즌 테마 ---------- */
   const THEMES = {
     winter: {
-      name: 'Winter Blue', desc: '차분한 겨울 분위기의 캠페인 예시', image: true,
+      name: 'Winter Blue', desc: '차분한 겨울 분위기의 캠페인 예시',
+      image: { src: './img/Top.webp', alt: '눈 덮인 겨울 배경에서 선물 상자를 여는 포로 일러스트' },
       cta: { href: './christmas.html', label: 'Winter Blue 캠페인 열어보기 ↗' }
     },
     party:  {
-      name: 'Party Night', desc: '유리 구슬 속 명장면을 모은 명예의전당', image: false,
+      name: 'Party Night', desc: '유리 구슬 속 명장면을 모은 명예의전당',
+      /* 직접 만든 이미지 — 결승 무대로 걸어 들어가는 다섯 선수의 뒷모습 */
+      image: { src: './img/party-night.webp', alt: '보랏빛 조명이 비치는 경기장 입구로 걸어 들어가는 다섯 선수의 뒷모습', pos: 'center 38%' },
       cta: { href: './party.html', label: 'Party Night 열어보기 ↗' }
     }
   };
@@ -621,8 +624,15 @@
     themeBtns.forEach(b => b.setAttribute('aria-checked', String(b.dataset.theme === state.theme)));
 
     const t = THEMES[state.theme];
-    $('[data-theme-img]').hidden = !t.image;
-    $('[data-theme-alt]').hidden = t.image;
+    const img = $('[data-theme-img]');
+    img.hidden = !t.image;
+    if (t.image && img.getAttribute('src') !== t.image.src) {
+      img.src = t.image.src;
+      img.alt = t.image.alt;
+      /* 두 그림의 비율이 달라 같은 틀(2.4:1)에 넣으면 위아래가 잘립니다. 선수들 어깨가 보이게 맞춥니다. */
+      img.style.objectPosition = t.image.pos || '';
+    }
+    $('[data-theme-alt]').hidden = !!t.image;
     $('[data-theme-alt] span').textContent = t.name;
     $('[data-theme-caption]').textContent = `선택한 시즌 테마 비주얼 · ${t.name}`;
 

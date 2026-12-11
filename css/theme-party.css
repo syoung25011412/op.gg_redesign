@@ -596,3 +596,43 @@
   .hall-bar{flex-wrap:wrap}
   .hall-filters{flex:0 0 100%}
 }
+
+/* 경기 화면 HUD — 협곡 위, 본문 아래. 글을 가리지 않게 옅게 둡니다. */
+.rift-hud{
+  position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;
+  opacity:0;transition:opacity 1400ms var(--ease);
+}
+.rift-hud.is-on{opacity:.72}
+/* 지형이 생기면서 바탕이 밝아져, 위아래 막만 조금 더 진하게 둡니다. */
+.rift-veil{
+  background:
+    linear-gradient(180deg, rgba(18,10,46,.78) 0%, rgba(18,10,46,.28) 18%, rgba(18,10,46,.32) 72%, rgba(18,10,46,.7) 100%);
+}
+@media (max-width:560px){ .rift-hud{display:none} }
+
+/* 점수판 패널을 결승 무대처럼 — 위에서 떨어지는 조명 두 줄기, 아래 관중석 불빛, MVP 띠 */
+.pane-board{overflow:hidden}
+.pb-lights{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.pb-lights::before{
+  content:"";position:absolute;left:-10%;right:-10%;top:-20%;height:90%;
+  background:
+    conic-gradient(from 160deg at 22% 0%, transparent 0 8deg, rgba(201,166,255,.22) 12deg, transparent 22deg),
+    conic-gradient(from 178deg at 78% 0%, transparent 0 8deg, rgba(255,209,102,.16) 12deg, transparent 22deg);
+  animation:pbSweep 6s ease-in-out infinite alternate;
+}
+.pb-lights::after{
+  content:"";position:absolute;left:0;right:0;bottom:84px;height:34%;
+  background-image:radial-gradient(circle, rgba(255,255,255,.55) 0 1px, transparent 1.6px);
+  background-size:9px 7px;
+  -webkit-mask:linear-gradient(to top, #000, transparent);mask:linear-gradient(to top, #000, transparent);
+  opacity:.35;
+}
+@keyframes pbSweep{from{transform:translateX(-4%) rotate(-2deg)}to{transform:translateX(4%) rotate(2deg)}}
+.pane-board{isolation:isolate}
+.pb-mvp{
+  align-self:flex-start;margin-top:4px;
+  font-size:12px;font-weight:800;color:#fff;
+  padding:4px 10px 4px 4px;border-radius:999px;background:rgba(10,4,32,.55);border:1px solid rgba(255,209,102,.4);
+}
+.pb-mvp i{font-style:normal;font-size:10px;font-weight:900;color:#241552;background:var(--point);padding:2px 6px;border-radius:999px;margin-right:6px}
+@media (prefers-reduced-motion:reduce){ .pb-lights::before{animation:none} }
