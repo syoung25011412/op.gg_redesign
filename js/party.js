@@ -756,34 +756,138 @@
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   });
 
-  /* ---------- 커서를 따라 아주 살짝 기우는 유리 ---------- */
-  if (!reduceMotion && matchMedia('(hover: hover)').matches) {
-    grid.addEventListener('pointermove', e => {
-      const p = e.target.closest('.pane');
-      if (!p) return;
-      const r = p.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5;
-      const y = (e.clientY - r.top) / r.height - .5;
-      p.style.transform = `translateY(-8px) scale(1.015) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
-      /* 유리 표면의 반사 한 점을 커서 쪽으로 옮깁니다(css/theme-party.css 의 .pane-glass). */
-      p.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
-      p.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
-    });
-    grid.addEventListener('pointerleave', () => {
-      $$('.pane', grid).forEach(p => {
-        p.style.transform = '';
-        p.style.setProperty('--mx', '50%');
-        p.style.setProperty('--my', '4%');
+  /* ---------- 자유롭게 떠다니며 도는 유리 ----------
+     패널마다 위상이 다른 느린 흔들림으로 각자 떠다니고,
+     커서를 올리면 그쪽으로 크게 기울며, 끌면 손을 따라 돌다가 놓으면 튕기듯 제자리로 돌아옵니다.
+     모든 움직임은 스프링 하나로 섞어서 어느 쪽으로 넘어가도 끊기지 않습니다.
+     '동작 줄이기'를 켠 기기에서는 css 의 :hover 만 남깁니다. */
+  if (!reduceMotion) {
+    const canHover = matchMedia('(hover: hover)').matches;
+    const MAX = 38;                       /* 끌어서 돌릴 수 있는 최대 각도 — 더 돌리면 뒷면이 비쳐 보입니다 */
+    const state = new WeakMap();
+    const seen = new Set();               /* 화면 안에 있는 패널만 움직입니다 */
+    let hoverPane = null, px = 0, py = 0, drag = null, swallowClick = false;
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => en.isIntersecting ? seen.add(en.target) : seen.delete(en.target));
+    }, { rootMargin: '80px' });
+    const track = () => $$('.pane', grid).forEach(p => {
+      if (state.has(p)) return;
+      state.set(p, {
+        a: Math.random() * 6.28, b: Math.random() * 6.28, c: Math.random() * 6.28,
+        sp: .8 + Math.random() * .45,     /* 패널마다 조금씩 다른 속도 */
+        rx: 0, ry: 0, rz: 0, ty: 0, s: 1, vx: 0, vy: 0, vz: 0, vt: 0, vs: 0,
       });
-    }, true);
-    grid.addEventListener('pointerout', e => {
-      const p = e.target.closest('.pane');
-      if (p && !p.contains(e.relatedTarget)) {
-        p.style.transform = '';
-        p.style.setProperty('--mx', '50%');
-        p.style.setProperty('--my', '4%');
-      }
+      io.observe(p);
     });
+    track();
+    /* 연도·대회를 바꾸면 render() 가 패널을 새로 만듭니다. */
+    new MutationObserver(() => {
+      seen.forEach(p => { if (!p.isConnected) seen.delete(p); });
+      track();
+    }).observe(grid, { childList: true });
+    grid.classList.add('is-free');
+
+    if (canHover) {
+      grid.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        hoverPane = e.target.closest('.pane');
+        if (!hoverPane) return;
+        const r = hoverPane.getBoundingClientRect();
+        px = (e.clientX - r.left) / r.width - .5;
+        py = (e.clientY - r.top) / r.height - .5;
+      });
+      grid.addEventListener('pointerleave', () => { hoverPane = null; });
+    }
+
+    grid.addEventListener('pointerdown', e => {
+      const p = e.target.closest('.pane');
+      if (!p || e.button !== 0) return;
+      const st = state.get(p);
+      if (!st) return;
+      drag = { p, id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY,
+               t: performance.now(), rx: st.rx, ry: st.ry, moved: false, wx: 0, wy: 0 };
+    });
+    window.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) > 6) {
+        drag.moved = true;
+        try { drag.p.setPointerCapture(e.pointerId); } catch (_) {}
+        drag.p.classList.add('is-grabbed');
+      }
+      if (!drag.moved) return;
+      const now = performance.now(), dt = Math.max(8, now - drag.t);
+      /* 손 빠르기(px/ms)를 기억해 두었다가 놓는 순간 그만큼 더 돌게 합니다. */
+      drag.wy = drag.wy * .6 + ((e.clientX - drag.lx) / dt) * .4;
+      drag.wx = drag.wx * .6 + (-(e.clientY - drag.ly) / dt) * .4;
+      drag.lx = e.clientX; drag.ly = e.clientY; drag.t = now;
+    });
+    const endDrag = e => {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      const st = state.get(drag.p);
+      if (drag.moved && st) {
+        st.vy += drag.wy * 320;           /* 도/초 */
+        st.vx += drag.wx * 260;
+        swallowClick = true;              /* 끌어서 돌린 건 '열기' 클릭이 아닙니다 */
+        setTimeout(() => { swallowClick = false; }, 0);
+      }
+      drag.p.classList.remove('is-grabbed');
+      drag = null;
+    };
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+    grid.addEventListener('click', e => {
+      if (swallowClick) { e.stopImmediatePropagation(); e.preventDefault(); swallowClick = false; }
+    }, true);
+
+    const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+    let last = performance.now();
+    const tick = now => {
+      const dt = Math.min(.05, Math.max(0, now - last) / 1000); last = now;
+      const t = now / 1000;
+      seen.forEach(p => {
+        const st = state.get(p); if (!st) return;
+        const T = t * st.sp;
+        /* 1) 혼자 떠다니는 흔들림 */
+        let gx = Math.sin(T * .52 + st.a) * 5 + Math.sin(T * .23 + st.c) * 2.5;
+        let gy = Math.sin(T * .41 + st.b) * 7.5 + Math.sin(T * .17 + st.a) * 3;
+        let gz = Math.sin(T * .29 + st.c) * 1.4;
+        let gt = Math.sin(T * .63 + st.b) * 5;
+        let gs = 1;
+        /* 2) 커서 쪽으로 크게 기울기 */
+        if (p === hoverPane) {
+          gx = -py * 22; gy = px * 28; gz = px * 2; gt = -10; gs = 1.025;
+        } else if (p === document.activeElement && p.matches(':focus-visible')) {
+          gx *= .4; gy *= .4; gt = -10; gs = 1.025;
+        }
+        if (drag && drag.moved && drag.p === p) {
+          /* 3) 손으로 잡고 돌리기 — 끄는 거리만큼 바로 따라옵니다 */
+          st.ry = clamp(drag.ry + (drag.lx - drag.x) * .32, MAX);
+          st.rx = clamp(drag.rx - (drag.ly - drag.y) * .26, MAX * .8);
+          st.vx = st.vy = 0;
+          gt = -14; gs = 1.04;
+        } else {
+          /* 스프링: 목표 각도로 당기되 살짝 넘쳤다 돌아옵니다. */
+          const k = 70, d = 9;
+          st.vx += ((gx - st.rx) * k - st.vx * d) * dt;
+          st.vy += ((gy - st.ry) * k - st.vy * d) * dt;
+          st.rx = clamp(st.rx + st.vx * dt, MAX);
+          st.ry = clamp(st.ry + st.vy * dt, MAX);
+        }
+        st.vz += ((gz - st.rz) * 40 - st.vz * 8) * dt;  st.rz += st.vz * dt;
+        st.vt += ((gt - st.ty) * 90 - st.vt * 14) * dt; st.ty += st.vt * dt;
+        st.vs += ((gs - st.s) * 120 - st.vs * 16) * dt; st.s += st.vs * dt;
+        p.style.transform =
+          `translateY(${st.ty.toFixed(2)}px) scale(${st.s.toFixed(4)}) ` +
+          `rotateX(${st.rx.toFixed(2)}deg) rotateY(${st.ry.toFixed(2)}deg) rotateZ(${st.rz.toFixed(2)}deg)`;
+        /* 유리의 반사 한 점이 기운 쪽을 따라 미끄러집니다(css/theme-party.css 의 .pane-glass). */
+        p.style.setProperty('--mx', (50 + st.ry * 2.2).toFixed(1) + '%');
+        p.style.setProperty('--my', (6 - st.rx * 2.4).toFixed(1) + '%');
+      });
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   }
 
   /* ---------- 소환사의 컵 연표 ----------

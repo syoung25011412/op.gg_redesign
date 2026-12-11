@@ -639,3 +639,19 @@
 
 /* MVP 대표 이미지 배지 — 실제 픽이 아님을 패널에서 바로 알 수 있게 */
 .pane-repr{background:rgba(12,6,34,.72);color:#FFE3A3;border:1px solid rgba(255,209,102,.45);backdrop-filter:blur(4px)}
+
+/* ============================================================
+   2026-12-11 — 자유롭게 떠다니며 도는 유리 (js/party.js 가 is-free 를 붙입니다)
+   JS 가 매 프레임 transform 을 넣으므로 css 의 transform 전환은 끕니다.
+   남겨 두면 매 프레임 0.4초씩 뒤따라가며 흐물거립니다.
+   ============================================================ */
+.pane-grid.is-free .pane-cell{perspective:900px}
+.is-free .pane{
+  transition:box-shadow 420ms var(--ease);
+  cursor:grab;
+  touch-action:pan-y;              /* 휴대폰: 세로로는 스크롤, 가로로 끌면 돌립니다 */
+  -webkit-user-select:none;user-select:none;
+}
+.is-free .pane img{-webkit-user-drag:none;pointer-events:none}
+.is-free .pane.is-grabbed{cursor:grabbing}
+.is-free .pane-glass{transition:none}
