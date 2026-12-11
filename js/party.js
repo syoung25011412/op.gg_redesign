@@ -133,9 +133,9 @@
     },
     {
       id: 'msi2026-final', year: 2026, event: '2026 MSI 결승',
-      title: '한화생명의 첫 국제 우승',
+      title: '한화생명의 첫 MSI',
       score: 'HLE 3 - 2 BLG',
-      desc: '대전에서 열린 MSI 에서 한화생명이 첫 국제 대회 우승을 했어요.\n탑 라이너 제우스가 결승 MVP 를 받았고, 다섯 판에서 다섯 챔피언을 잡았습니다.',
+      desc: '대전에서 열린 MSI 에서 한화생명이 처음 MSI 우승을 했어요. 2025 퍼스트 스탠드에 이은 두 번째 국제 대회 우승이에요.\n탑 라이너 제우스가 결승 MVP 를 받았고, 다섯 판에서 다섯 챔피언을 잡았습니다.',
       player: '제우스 (최우제) · 한화생명 · 결승 MVP',
       champion: 'DrMundo', champKo: '문도 박사', skinNum: 0,
       champNote: '우승을 확정한 5경기',
@@ -527,6 +527,128 @@
   ];
   /* ▲▲▲ 내용 교체 지점 끝 ▲▲▲ */
 
+  /* [id, 연도, 팀, 선수, 챔피언 키, 스킨 번호, 스킨 이름, 게임 속 공식 설명]
+     Riot 게임 데이터(CommunityDragon skins.json, ko_kr) 의 설명문에서 연도·선수를 그대로 가져왔습니다.
+     그림은 Data Dragon 일러스트(챔피언 키 + 스킨 번호). */
+  const SKINS = [
+    [59006, 2011, "Fnatic", "Cyanide", "JarvanIV", 6, "Fnatic 자르반 4세", "2011 월드 챔피언십에서 자르반 4세를 플레이한 Cyanide의 우승 기념 스킨"],
+    [42007, 2011, "Fnatic", "LaMiaZeaLoT", "Corki", 7, "Fnatic 코르키", "2011 월드 챔피언십에서 코르키를 플레이한 LaMiaZeaLoT의 우승 기념 스킨"],
+    [40006, 2011, "Fnatic", "Mellisan", "Janna", 6, "Fnatic 잔나", "2011 월드 챔피언십에서 잔나를 플레이한 Mellisan의 우승 기념 스킨"],
+    [79008, 2011, "Fnatic", "Shushei", "Gragas", 8, "Fnatic 그라가스", "2011 월드 챔피언십에서 그라가스를 플레이한 Shushei의 우승 기념 스킨"],
+    [30005, 2011, "Fnatic", "xPeke", "Karthus", 5, "Fnatic 카서스", "2011 월드 챔피언십에서 카서스를 플레이한 xPeke의 우승 기념 스킨"],
+    [81006, 2012, "Taipei Assassins", "BeBe", "Ezreal", 6, "TPA 이즈리얼", "2012 월드 챔피언십에서 이즈리얼을 플레이한 BeBe의 우승 기념 스킨"],
+    [36007, 2012, "Taipei Assassins", "Lilballz", "DrMundo", 7, "TPA 문도", "2012 월드 챔피언십에서 문도를 플레이한 Lilballz의 우승 기념 스킨"],
+    [20006, 2012, "Taipei Assassins", "MiSTakE", "Nunu", 6, "TPA 누누와 윌럼프", "2012 월드 챔피언십에서 누누를 플레이한 MiSTakE의 우승 기념 스킨"],
+    [98006, 2012, "Taipei Assassins", "Stanley", "Shen", 6, "TPA 쉔", "2012 월드 챔피언십에서 쉔을 플레이한 Stanley의 우승 기념 스킨"],
+    [61004, 2012, "Taipei Assassins", "Toyz", "Orianna", 4, "TPA 오리아나", "2012 월드 챔피언십에서 오리아나를 플레이한 Toyz의 우승 기념 스킨"],
+    [64006, 2013, "SK텔레콤 T1", "Bengi", "LeeSin", 6, "SKT T1 리 신", "2013 월드 챔피언십에서 리신을 플레이한 Bengi의 우승 기념 스킨"],
+    [238002, 2013, "SK텔레콤 T1", "Faker", "Zed", 2, "SKT T1 제드", "2013 월드 챔피언십에서 제드를 플레이한 Faker의 우승 기념 스킨"],
+    [24008, 2013, "SK텔레콤 T1", "Impact", "Jax", 8, "SKT T1 잭스", "2013 월드 챔피언십에서 잭스를 플레이한 Impact의 우승 기념 스킨"],
+    [67005, 2013, "SK텔레콤 T1", "Piglet", "Vayne", 5, "SKT T1 베인", "2013 월드 챔피언십에서 베인을 플레이한 Piglet의 우승 기념 스킨"],
+    [143003, 2013, "SK텔레콤 T1", "PoohManDu", "Zyra", 3, "SKT T1 자이라", "2013 월드 챔피언십에서 자이라를 플레이한 PoohManDu의 우승 기념 스킨"],
+    [107003, 2014, "삼성 화이트", "DanDy", "Rengar", 3, "삼성 화이트 렝가", "2014 월드 챔피언십에서 렝가를 플레이한 DanDy의 우승 기념 스킨"],
+    [27007, 2014, "삼성 화이트", "Looper", "Singed", 7, "삼성 화이트 신지드", "2014 월드 챔피언십에서 신지드를 플레이한 Looper의 우승 기념 스킨"],
+    [412004, 2014, "삼성 화이트", "Mata", "Thresh", 4, "삼성 화이트 쓰레쉬", "2014 월드 챔피언십에서 쓰레쉬를 플레이한 Mata의 우승 기념 스킨"],
+    [91004, 2014, "삼성 화이트", "PawN", "Talon", 4, "삼성 화이트 탈론", "2014 월드 챔피언십에서 탈론을 플레이한 PawN의 우승 기념 스킨"],
+    [29007, 2014, "삼성 화이트", "imp", "Twitch", 7, "삼성 화이트 트위치", "2014 월드 챔피언십에서 트위치를 플레이한 imp의 우승 기념 스킨"],
+    [429003, 2015, "SK텔레콤 T1", "Bang", "Kalista", 3, "SKT T1 칼리스타", "2015 월드 챔피언십에서 칼리스타를 플레이한 Bang의 우승 기념 스킨"],
+    [60004, 2015, "SK텔레콤 T1", "Bengi", "Elise", 4, "SKT T1 엘리스", "2015 월드 챔피언십에서 엘리스를 플레이한 Bengi의 우승 기념 스킨. SKT 소속으로 2013 월드 챔피언십에서 우승한 데 이어 두 번째로 제작된 Bengi의  월드 챔피언십 우승 기념 스킨입니다."],
+    [268003, 2015, "SK텔레콤 T1", "Easyhoon", "Azir", 3, "SKT T1 아지르", "2015 월드 챔피언십에서 아지르를 플레이한 Easyhoon의 우승 기념 스킨"],
+    [13010, 2015, "SK텔레콤 T1", "Faker", "Ryze", 10, "SKT T1 라이즈", "2015 월드 챔피언십에서 라이즈를 플레이한 Faker의 우승 기념 스킨. SKT 소속으로 2013 월드 챔피언십에서 우승한 데 이어 두 번째로 제작된 Faker의 월드 챔피언십 우승 기념 스킨입니다."],
+    [58008, 2015, "SK텔레콤 T1", "MaRin", "Renekton", 8, "SKT T1 레넥톤", "2015 월드 챔피언십에서 레넥톤을 플레이한 MaRin의 우승 기념 스킨"],
+    [12009, 2015, "SK텔레콤 T1", "Wolf", "Alistar", 9, "SKT T1 알리스타", "2015 월드 챔피언십에서 알리스타를 플레이한 Wolf의 우승 기념 스킨"],
+    [202003, 2016, "SK텔레콤 T1", "Bang", "Jhin", 3, "SKT T1 진", "2016 월드 챔피언십에서 진을 플레이한 Bang의 우승 기념 스킨. SKT 소속으로 2015 월드 챔피언십에서 우승한 데 이어 두 번째로 제작된 Bang의 월드 챔피언십 우승 기념 스킨입니다."],
+    [2015, 2016, "SK텔레콤 T1", "Bengi", "Olaf", 15, "SKT T1 올라프", "2016 월드 챔피언십에서 올라프를 플레이한 Bengi의 우승 기념 스킨. SKT 소속으로 2013, 2015 월드 챔피언십에서 우승한 데 이어 세 번째로 제작된 Bengi의 월드 챔피언십 우승 기념 스킨입니다."],
+    [154006, 2016, "SK텔레콤 T1", "Blank", "Zac", 6, "SKT T1 자크", "2016 월드 챔피언십에서 자크를 플레이한 Blank의 우승 기념 스킨"],
+    [245011, 2016, "SK텔레콤 T1", "Duke", "Ekko", 11, "SKT T1 에코", "2016 월드 챔피언십에서 에코를 플레이한 Duke의 우승 기념 스킨"],
+    [134005, 2016, "SK텔레콤 T1", "Faker", "Syndra", 5, "SKT T1 신드라", "2016 월드 챔피언십에서 신드라를 플레이한 Faker의 우승 기념 스킨. SKT 소속으로 2013, 2015 월드 챔피언십에서 우승한 데 이어 세 번째로 제작된 Faker의 월드 챔피언십 우승 기념 스킨입니다."],
+    [267008, 2016, "SK텔레콤 T1", "Wolf", "Nami", 8, "SKT T1 나미", "2016 월드 챔피언십에서 나미를 플레이한 Wolf의 우승 기념 스킨. SKT 소속으로 2015 월드 챔피언십에서 우승한 데 이어 두 번째로 제작된 Wolf의 월드 챔피언십 우승 기념 스킨입니다."],
+    [59008, 2017, "삼성 갤럭시", "Ambition", "JarvanIV", 8, "삼성 갤럭시 자르반 4세", "2017 월드 챔피언십에서 자르반 4세를 플레이한 Ambition의 우승 기념 스킨"],
+    [497003, 2017, "삼성 갤럭시", "CoreJJ", "Rakan", 3, "삼성 갤럭시 라칸", "2017 월드 챔피언십에서 라칸을 플레이한 CoreJJ의 우승 기념 스킨"],
+    [163002, 2017, "삼성 갤럭시", "Crown", "Taliyah", 2, "삼성 갤럭시 탈리야", "2017 월드 챔피언십에서 탈리야를 플레이한 Crown의 우승 기념 스킨"],
+    [150014, 2017, "삼성 갤럭시", "CuVee", "Gnar", 14, "삼성 갤럭시 나르", "2017 월드 챔피언십에서 나르를 플레이한 CuVee의 우승 기념 스킨"],
+    [81019, 2017, "삼성 갤럭시", "Haru", "Ezreal", 19, "삼성 갤럭시 이즈리얼", "2017 월드 챔피언십에서 이즈리얼을 플레이한 Haru의 우승 기념 스킨"],
+    [498003, 2017, "삼성 갤럭시", "Ruler", "Xayah", 3, "삼성 갤럭시 자야", "2017 월드 챔피언십에서 자야를 플레이한 Ruler의 우승 기념 스킨"],
+    [497004, 2018, "Invictus Gaming", "Baolan", "Rakan", 4, "iG 라칸", "2018 월드 챔피언십에서 라칸을 플레이한 Baolan의 우승 기념 스킨"],
+    [39015, 2018, "Invictus Gaming", "Duke", "Irelia", 15, "iG 이렐리아", "2018 월드 챔피언십에서 이렐리아를 플레이한 Duke의 우승 기념 스킨. SKT 소속으로 2016 월드 챔피언십에서 우승한 데 이어 두 번째로 제작된 Duke의 월드 챔피언십 우승 기념 스킨입니다."],
+    [145016, 2018, "Invictus Gaming", "JackeyLove", "Kaisa", 16, "iG 카이사", "2018 월드 챔피언십에서 카이사를 플레이한 JackeyLove의 우승 기념 스킨"],
+    [164010, 2018, "Invictus Gaming", "Ning", "Camille", 10, "iG 카밀", "2018 월드 챔피언십에서 카밀을 플레이한 Ning의 우승 기념 스킨"],
+    [7019, 2018, "Invictus Gaming", "Rookie", "Leblanc", 19, "iG 르블랑", "2018 월드 챔피언십에서 르블랑을 플레이한 Rookie의 우승 기념 스킨"],
+    [114031, 2018, "Invictus Gaming", "TheShy", "Fiora", 31, "iG 피오라", "2018 월드 챔피언십에서 피오라를 플레이한 TheShy의 우승 기념 스킨"],
+    [412015, 2019, "FunPlus Phoenix", "Crisp", "Thresh", 15, "FPX 쓰레쉬", "2019 월드 챔피언십에서 쓰레쉬를 플레이한 Crisp의 우승 기념 스킨"],
+    [54025, 2019, "FunPlus Phoenix", "Doinb", "Malphite", 25, "FPX 말파이트", "2019 월드 챔피언십에서 말파이트를 플레이한 Doinb의 우승 기념 스킨"],
+    [41021, 2019, "FunPlus Phoenix", "GimGoon", "Gangplank", 21, "FPX 갱플랭크", "2019 월드 챔피언십에서 갱플랭크를 플레이한 GimGoon의 우승 기념 스킨"],
+    [67015, 2019, "FunPlus Phoenix", "LWX", "Vayne", 15, "FPX 베인", "2019 월드 챔피언십에서 Lil'Black, Lil'Orange, Firmiana, Lil'White의 도움으로 베인을 플레이한 LWX의 우승 기념 스킨"],
+    [64029, 2019, "FunPlus Phoenix", "Tian", "LeeSin", 29, "FPX 리 신", "2019 월드 챔피언십에서 리 신을 플레이한 Tian의 우승 기념 스킨"],
+    [89022, 2020, "담원 게이밍", "BeryL", "Leona", 22, "DWG 레오나", "2020 월드 챔피언십에서 레오나를 플레이한 BeryL의 우승 기념 스킨"],
+    [76027, 2020, "담원 게이밍", "Canyon", "Nidalee", 27, "DWG 니달리", "2020 월드 챔피언십에서 니달리를 플레이한 Canyon의 우승 기념 스킨"],
+    [202023, 2020, "담원 게이밍", "Ghost", "Jhin", 23, "DWG 진", "2020 월드 챔피언십에서 진을 플레이한 Ghost의 우승 기념 스킨"],
+    [85023, 2020, "담원 게이밍", "Nuguri", "Kennen", 23, "DWG 케넨", "2020 월드 챔피언십에서 케넨을 플레이한 Nuguri의 우승 기념 스킨"],
+    [4023, 2020, "담원 게이밍", "ShowMaker", "TwistedFate", 23, "DWG 트위스티드 페이트", "2020 월드 챔피언십에서 트위스티드 페이트를 플레이한 ShowMaker의 우승 기념 스킨"],
+    [104042, 2021, "EDward Gaming", "Flandre", "Graves", 42, "EDG 그레이브즈", "2021 월드 챔피언십에서 그레이브즈를 플레이한 Flandre의 우승 기념 스킨"],
+    [234019, 2021, "EDward Gaming", "Jiejie", "Viego", 19, "EDG 비에고", "2021 월드 챔피언십에서 비에고를 플레이한 Jiejie의 우승 기념 스킨"],
+    [350037, 2021, "EDward Gaming", "Meiko", "Yuumi", 37, "EDG 유미", "2021 월드 챔피언십에서 유미를 플레이한 Meiko의 우승 기념 스킨"],
+    [142020, 2021, "EDward Gaming", "Scout", "Zoe", 20, "EDG 조이", "2021 월드 챔피언십에서 조이를 플레이한 Scout의 우승 기념 스킨"],
+    [523018, 2021, "EDward Gaming", "Viper", "Aphelios", 18, "EDG 아펠리오스", "2021 월드 챔피언십에서 아펠리오스를 플레이한 Viper의 우승 기념 스킨"],
+    [22063, 2022, "DRX", "BeryL", "Ashe", 63, "DRX 애쉬", "2022 월드 챔피언십에서 애쉬를 플레이한 BeryL의 우승 기념 스킨"],
+    [51048, 2022, "DRX", "Deft", "Caitlyn", 48, "DRX 케이틀린", "2022 월드 챔피언십에서 케이틀린을 플레이한 Deft의 우승 기념 스킨"],
+    [57033, 2022, "DRX", "Juhan", "Maokai", 33, "DRX 마오카이", "2022 월드 챔피언십에서 마오카이를 플레이한 Juhan의 우승 기념 스킨"],
+    [266030, 2022, "DRX", "Kingen", "Aatrox", 30, "DRX 아트록스", "2022 월드 챔피언십에서 아트록스를 플레이한 Kingen의 우승 기념 스킨"],
+    [203023, 2022, "DRX", "Pyosik", "Kindred", 23, "DRX 킨드레드", "2022 월드 챔피언십에서 킨드레드를 플레이한 Pyosik의 우승 기념 스킨"],
+    [84068, 2022, "DRX", "Zeka", "Akali", 68, "DRX 아칼리", "2022 월드 챔피언십에서 아칼리를 플레이한 Zeka의 우승 기념 스킨"],
+    [61038, 2023, "T1", "Faker", "Orianna", 38, "T1 오리아나", "2023 월드 챔피언십에서 오리아나를 플레이한 Faker의 우승 기념 스킨"],
+    [222062, 2023, "T1", "Gumayusi", "Jinx", 62, "T1 징크스", "2023 월드 챔피언십에서 징크스를 플레이한 Gumayusi의 우승 기념 스킨"],
+    [432035, 2023, "T1", "Keria", "Bard", 35, "T1 바드", "2023 월드 챔피언십에서 바드를 플레이한 Keria의 우승 기념 스킨"],
+    [64068, 2023, "T1", "Oner", "LeeSin", 68, "T1 리 신", "2023 월드 챔피언십에서 리 신을 플레이한 Oner의 우승 기념 스킨"],
+    [126034, 2023, "T1", "Zeus", "Jayce", 34, "T1 제이스", "2023 월드 챔피언십에서 제이스를 플레이한 Zeus의 우승 기념 스킨"],
+    [777074, 2024, "T1", "Faker", "Yone", 74, "T1 요네", "2024 월드 챔피언십에서 요네를 플레이한 Faker 선수의 우승 기념 스킨"],
+    [110069, 2024, "T1", "Gumayusi", "Varus", 69, "T1 바루스", "2024 월드 챔피언십에서 바루스를 플레이한 Gumayusi 선수의 우승 기념 스킨"],
+    [555075, 2024, "T1", "Keria", "Pyke", 75, "T1 파이크", "2024 월드 챔피언십에서 파이크를 플레이한 Keria 선수의 우승 기념 스킨"],
+    [254049, 2024, "T1", "Oner", "Vi", 49, "T1 바이", "2024 월드 챔피언십에서 바이를 플레이한 Oner 선수의 우승 기념 스킨"],
+    [150041, 2024, "T1", "Zeus", "Gnar", 41, "T1 나르", "2024 월드 챔피언십에서 나르를 플레이한 Zeus 선수의 우승 기념 스킨"],
+    [799008, 2025, "T1", "Doran", "Ambessa", 8, "T1 암베사", "2025 월드 챔피언십에서 암베사를 플레이한 Doran 선수의 우승 기념 스킨"],
+    [3047, 2025, "T1", "Faker", "Galio", 47, "T1 갈리오", "2025 월드 챔피언십에서 갈리오를 플레이한 Faker 선수의 우승 기념 스킨"],
+    [804010, 2025, "T1", "Gumayusi", "Yunara", 10, "T1 유나라", "2025 월드 챔피언십에서 유나라를 플레이한 Gumayusi 선수의 우승 기념 스킨"],
+    [147068, 2025, "T1", "Keria", "Seraphine", 68, "T1 세라핀", "2025 월드 챔피언십에서 세라핀을 플레이한 Keria의 우승 기념 스킨"],
+    [5053, 2025, "T1", "Oner", "XinZhao", 53, "T1 신 짜오", "2025 월드 챔피언십에서 신 짜오를 플레이한 Oner 선수의 우승 기념 스킨"]
+  ];
+  /* 해마다 나오는 "월드 챔피언십 기념" 스킨 — 우승팀과 상관없이 그해 대회를 기념합니다. [id, 연도, 키, 번호, 이름, 설명] */
+  const EVENT_SKINS = [
+    [92004, 2012, "Riven", 4, "2012 월드 챔피언십 리븐", "북미에서 열린 2012 월드 챔피언십을 기념하는 스킨"],
+    [412002, 2013, "Thresh", 2, "2013 월드 챔피언십 쓰레쉬", "북미에서 열린 2013 월드 챔피언십을 기념하는 스킨"],
+    [102005, 2014, "Shyvana", 5, "2014 월드 챔피언십 쉬바나", "한국에서 열린 2014 월드 챔피언십을 기념하는 스킨"],
+    [429002, 2015, "Kalista", 2, "2015 월드 챔피언십 칼리스타", "유럽에서 열린 2015 월드 챔피언십을 기념하는 스킨"],
+    [238010, 2016, "Zed", 10, "2016 월드 챔피언십 제드", "북미에서 열린 2016 월드 챔피언십을 기념하는 스킨"],
+    [22009, 2017, "Ashe", 9, "2017 월드 챔피언십 애쉬", "중국에서 열린 2017 월드 챔피언십을 기념하는 스킨"],
+    [121011, 2018, "Khazix", 11, "2018 월드 챔피언십 카직스", "한국에서 열린 2018 월드 챔피언십을 기념하는 스킨"],
+    [13011, 2019, "Ryze", 11, "2019 월드 챔피언십 라이즈", "유럽에서 열린 2019 월드 챔피언십을 기념하는 스킨"],
+    [7029, 2020, "Leblanc", 29, "2020 월드 챔피언십 르블랑", "상하이에서 열리는 2020 월드 챔피언십을 기념하는 스킨"],
+    [59030, 2021, "JarvanIV", 30, "2021 월드 챔피언십 자르반 4세", "레이캬비크에서 열린 2021 월드 챔피언십을 기념하는 스킨"],
+    [268014, 2022, "Azir", 14, "2022 월드 챔피언십 아지르", "북미에서 열리는 2022 월드 챔피언십을 기념하는 스킨"],
+    [58042, 2023, "Renekton", 42, "2023 월드 챔피언십 레넥톤", "한국에서 열린 2023 월드 챔피언십을 기념하는 스킨"],
+    [234037, 2024, "Viego", 37, "2024 월드 챔피언십 비에고", "런던에서 열린 2024 월드 챔피언십을 기념하는 스킨"]
+  ];
+
+  /* 우승 스킨 일러스트를 카드 그림으로 씁니다. 결승 픽이 아니므로 배지와 상세창에 그 사실을 적습니다. */
+  function skinById(id) {
+    const s = SKINS.find(r => r[0] === id);
+    if (s) return { year: s[1], team: s[2], player: s[3], key: s[4], num: s[5], name: s[6], desc: s[7] };
+    const e = EVENT_SKINS.find(r => r[0] === id);
+    return e ? { year: e[1], key: e[2], num: e[3], name: e[4], desc: e[5], event: true } : null;
+  }
+  function withSkin(m, id, why, note) {
+    const s = m && skinById(id);
+    if (!s) return m;
+    return Object.assign(m, {
+      repr: true, champion: s.key, skinNum: s.num, champKo: s.name,
+      /* 2023 년부터 T1 우승 스킨은 다섯 명이 한 장에 담긴 단체 일러스트라 카드마다 같은 그림이 됩니다.
+         세로 카드에는 챔피언 한 명만 그린 로딩 화면 일러스트를 씁니다. 넓은 상세창은 원래 일러스트 그대로. */
+      cardArt: `${DDRAGON}/cdn/img/champion/loading/${s.key}_${s.num}.jpg`,
+      champNote: why + ' · ' + (note || '이 결승 픽이 아니에요'),
+      reprLabel: s.event ? `${s.year} 월즈 기념 스킨` : `우승 스킨 · ${s.player}`
+    });
+  }
+
   /* ---------- 우리나라 리그, LCK 결승 ----------
      [id 꼬리, 연도, 대회 이름, 우승, 점수, 준우승, 파이널 MVP(짧게), MVP 설명, 제목, 설명, 장소]
      우승·준우승·점수: 위키백과 LCK 문서(한국어판 역대 결과 표, 영어판 By season 표)를 맞대어 확인했습니다.
@@ -599,6 +721,44 @@
     ['2026', 2026, '2026 LCK 결승', 'Gen.G', '3 - 1', '한화생명e스포츠', '쵸비', '쵸비 (정지훈) · Gen.G 미드 · 파이널 MVP',
       'Gen.G, 컵과 시즌 모두', 'Gen.G 가 LCK컵에 이어 시즌 결승까지 우승했어요.\n2년 연속 같은 두 팀의 결승이었어요.', '한국 서울 · KSPO 돔']
   ];
+
+  /* LCK 카드 그림. 고르는 순서: ① 그 결승 MVP 본인의 월즈 우승 스킨 ② 같은 뿌리 팀의 우승 스킨
+     (MVP 오존·삼성 → 지금의 Gen.G, 롱주·킹존 → 지금의 DRX, 담원 → 지금의 DK. 한국어 위키백과 LCK 표의 팀 링크로 확인)
+     ③ 둘 다 없으면 그해 '월드 챔피언십 기념' 스킨. */
+  const LCK_SKIN = {
+    '2012s':   [92004,  '2012 월드 챔피언십 기념 스킨'],
+    '2012su':  [81006,  '그해 월즈 결승에서 아주부 프로스트를 꺾은 TPA 의 우승 스킨'],
+    '2013w':   [412002, '2013 월드 챔피언십 기념 스킨'],
+    '2013s':   [497003, '같은 뿌리 팀(뒤의 삼성 갤럭시, 지금의 Gen.G)의 2017 월즈 우승 스킨'],
+    '2013su':  [238002, '그해 가을 SKT 가 든 월즈 우승 스킨 · 페이커'],
+    '2014w':   [64006,  '이 팀이 2013 월즈에서 든 우승 스킨 · 벵기'],
+    '2014s':   [107003, '같은 삼성 형제 팀 화이트의 2014 월즈 우승 스킨'],
+    '2014su':  [102005, '2014 월드 챔피언십 기념 스킨'],
+    '2015s':   [268003, 'MVP 이지훈의 2015 월즈 우승 스킨'],
+    '2015su':  [13010,  'MVP 페이커의 2015 월즈 우승 스킨'],
+    '2016s':   [245011, 'MVP 듀크의 2016 월즈 우승 스킨'],
+    '2016su':  [238010, '2016 월드 챔피언십 기념 스킨'],
+    '2017s':   [154006, 'SKT 의 2016 월즈 우승 스킨 · 블랭크'],
+    '2017su':  [266030, '같은 뿌리 팀(지금의 DRX)의 2022 월즈 우승 스킨 · 탑 킹겐'],
+    '2018s':   [51048,  '같은 뿌리 팀(지금의 DRX)의 2022 월즈 우승 스킨 · 데프트'],
+    '2018su':  [121011, '2018 월드 챔피언십 기념 스킨'],
+    '2019s':   [202003, 'SKT 의 2016 월즈 우승 스킨 · 원거리 딜러 뱅'],
+    '2019su':  [2015,   'SKT 의 2016 월즈 우승 스킨 · 정글 벵기'],
+    '2020s':   [60004,  'SKT 의 2015 월즈 우승 스킨 · 정글 벵기'],
+    '2020su':  [85023,  'MVP 너구리의 그해 월즈 우승 스킨'],
+    '2021s':   [89022,  '담원의 2020 월즈 우승 스킨 · 서포터 베릴'],
+    '2021su':  [4023,   'MVP 쇼메이커의 2020 월즈 우승 스킨'],
+    '2022s':   [64068,  'MVP 오너의 2023 월즈 우승 스킨'],
+    '2022su':  [59008,  '같은 뿌리 팀(삼성 갤럭시)의 2017 월즈 우승 스킨 · 정글 앰비션'],
+    '2023s':   [81019,  '같은 뿌리 팀(삼성 갤럭시)의 2017 월즈 우승 스킨'],
+    '2023su':  [163002, '같은 뿌리 팀(삼성 갤럭시)의 2017 월즈 우승 스킨 · 미드 크라운'],
+    '2024s':   [150014, '같은 뿌리 팀(삼성 갤럭시)의 2017 월즈 우승 스킨 · 탑 큐베'],
+    '2024su':  [234037, '2024 월드 챔피언십 기념 스킨'],
+    '2025cup': [150041, 'MVP 제우스의 2024 월즈 우승 스킨(T1 시절)'],
+    '2025':    [498003, 'MVP 룰러의 2017 월즈 우승 스킨(삼성 갤럭시 시절)'],
+    '2026cup': [76027,  'MVP 캐니언의 2020 월즈 우승 스킨(담원 시절)'],
+    '2026':    [91004,  '같은 뿌리 팀(삼성 화이트)의 2014 월즈 우승 스킨 · 미드 폰']
+  };
   /* 점수판 빛 색 — 우승팀을 떠올리게 하는 색 한 가지씩. 로고나 공식 색표를 쓰지는 않습니다. */
   const teamTint = name =>
     /T1|SK/.test(name) ? '#ff4d5e' : /Gen\.G/.test(name) ? '#d8b25a' : /한화/.test(name) ? '#ff8a3d'
@@ -623,11 +783,54 @@
       video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
       sources: lckSrc(year)
     });
+    const sk = LCK_SKIN[key];
+    if (sk) withSkin(MOMENTS[MOMENTS.length - 1], sk[0], sk[1]);
+  });
+
+  /* 2012 월즈 결승 — 이긴 TPA 미드 Toyz 의 우승 스킨 */
+  withSkin(MOMENTS.find(m => m.id === 'w2012-final'), 61004,
+    '이 대회에서 우승한 TPA 의 스킨 · 미드 Toyz', '결승에서 쓴 챔피언인지는 확인 중이에요');
+
+  /* ---------- 그 밖의 결승 — 퍼스트 스탠드 · EWC ----------
+     퍼스트 스탠드: 2025 년에 새로 생긴, 한 해의 첫 국제 대회(3월).
+     EWC(e스포츠 월드컵): 여러 게임이 함께 열리는 대회의 롤 종목. 라이엇이 주최하지는 않지만 공식 승인 대회.
+     결과·장소·MVP 는 위키백과 각 대회 문서(인포박스·본문)로 확인했습니다. */
+  const MORE = [
+    ['fst2025', 2025, 'fst', '2025 퍼스트 스탠드 결승', '한화생명e스포츠', '3 - 1', 'Karmine Corp', '한국 서울 · LoL 파크',
+      '제카', '제카 (김건우) · 한화생명 미드 · 대회 MVP', '처음 열린 퍼스트 스탠드',
+      '2025 년에 새로 생긴 국제 대회의 첫 결승이에요.\n한화생명이 팀 역사에서 처음으로 국제 대회 우승을 했어요.',
+      84068, 'MVP 제카의 2022 월즈 우승 스킨(DRX 시절)', 'https://en.wikipedia.org/wiki/2025_First_Stand_Tournament'],
+    ['fst2026', 2026, 'fst', '2026 퍼스트 스탠드 결승', 'Bilibili Gaming', '3 - 1', 'G2 Esports', '브라질 상파울루',
+      'Bin', 'Bin (Chen Zebin) · BLG 탑 · 대회 MVP', 'BLG 의 첫 국제 우승',
+      'BLG 가 팀 역사에서 처음으로 국제 대회를 우승했어요.\n2023 월즈부터 이어진 LCK 의 국제 대회 6연속 우승도 여기서 멈췄어요.',
+      58042, '2023 월드 챔피언십 기념 스킨', 'https://en.wikipedia.org/wiki/2026_First_Stand_Tournament'],
+    ['ewc2024', 2024, 'ewc', 'EWC 2024 롤 결승', 'T1', '3 - 1', 'Top Esports', '사우디아라비아 리야드',
+      '페이커', '페이커 (이상혁) · T1 미드 · 대회 MVP', '첫 EWC 롤 챔피언',
+      'e스포츠 월드컵(EWC)에서 처음 열린 롤 종목이에요.\nT1 이 중국의 TES 를 꺾고 첫 우승팀이 됐어요.',
+      61038, 'MVP 페이커의 2023 월즈 우승 스킨', 'https://en.wikipedia.org/wiki/2024_Esports_World_Cup_%E2%80%93_League_of_Legends'],
+    ['ewc2025', 2025, 'ewc', 'EWC 2025 롤 결승', 'Gen.G', '3 - 2', 'AG.AL', '사우디아라비아 리야드',
+      '기인', '기인 (김기인) · Gen.G 탑 · 대회 MVP', 'MSI 에 이어 EWC 까지',
+      'Gen.G 가 그해 MSI 에 이어 EWC 도 우승했어요.\n결승 상대 AG.AL 은 중국 Anyone\'s Legend 가 이 대회에서 쓴 이름이에요.',
+      27007, '같은 뿌리 팀(삼성 화이트)의 2014 월즈 우승 스킨 · 탑 루퍼', 'https://en.wikipedia.org/wiki/2025_Esports_World_Cup_%E2%80%93_League_of_Legends'],
+    ['ewc2026', 2026, 'ewc', 'EWC 2026 롤 결승', 'Dplus KIA', '3 - 0', 'Karmine Corp', '프랑스 파리',
+      'Smash', 'Smash (신금재) · DK 원거리 딜러 · 대회 MVP', 'DK, 파리에서 든 컵',
+      '중동 정세로 사우디아라비아 대신 파리에서 열렸어요.\nDK 가 유럽의 Karmine Corp 를 세 판 만에 꺾었어요.',
+      202023, '같은 뿌리 팀(담원)의 2020 월즈 우승 스킨 · 원거리 딜러 고스트', 'https://en.wikipedia.org/wiki/2026_Esports_World_Cup_%E2%80%93_League_of_Legends']
+  ];
+  MORE.forEach(([id, year, kind, event, win, score, lose, venue, mvp, player, title, desc, skin, why, url]) => {
+    const m = {
+      id, year, kind, event, kindLabel: kind === 'fst' ? 'FIRST STAND' : 'EWC',
+      title, score: `${win} ${score} ${lose}`, venue, desc, player, mvp,
+      picks: '', items: [], video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
+      sources: [{ label: '위키백과 · ' + event.replace(/ 결승$/, ''), url }]
+    };
+    MOMENTS.push(m);
+    withSkin(m, skin, why);
   });
 
   /* 대회 종류. 적어 두지 않은 기존 항목은 event 이름으로 정합니다. */
   MOMENTS.forEach(m => { if (!m.kind) m.kind = /MSI/.test(m.event) ? 'msi' : 'worlds'; });
-  const KIND = { worlds: 'WORLDS', msi: 'MSI', lck: 'LCK' };
+  const KIND = { worlds: 'WORLDS', msi: 'MSI', lck: 'LCK', fst: 'FIRST STAND', ewc: 'EWC' };
   const kindOf = m => m.kindLabel || KIND[m.kind] || '';
 
   const grid = $('[data-panes]');
@@ -675,12 +878,12 @@
 
     li.innerHTML = `
       <button type="button" class="pane${shot ? '' : ' is-blank'}" data-open="${m.id}">
-        <span class="pane-shot">${shot ? `<img src="${shot}" alt="" loading="lazy" decoding="async">` : scoreBoard(m)}</span>
+        <span class="pane-shot${m.cardArt ? ' is-portrait' : ''}">${shot ? `<img src="${m.cardArt || shot}" alt="" loading="lazy" decoding="async">` : scoreBoard(m)}</span>
         <span class="pane-rim" aria-hidden="true"></span>
         <span class="pane-glass" aria-hidden="true"></span>
         <span class="pane-year">${m.year}<i>${kindOf(m)}</i></span>
         ${unsure ? '<span class="pane-flag">확인 중</span>' : ''}
-        ${m.repr ? `<span class="pane-flag pane-repr">MVP ${m.mvp} · 대표 이미지</span>` : ''}
+        ${m.repr ? `<span class="pane-flag pane-repr">${m.reprLabel || `MVP ${m.mvp} · 대표 이미지`}</span>` : ''}
         ${m.video ? '<span class="pane-play" aria-hidden="true">▶</span>' : ''}
         <span class="pane-info">
           <span class="pane-event">${m.event}</span>
@@ -777,7 +980,7 @@
     art.style.display = '';
     art.onerror = () => { art.style.display = 'none'; media.classList.add('is-empty'); };
     art.alt = m.video ? `${m.title} 하이라이트 장면`
-      : `${m.champKo || m.champion} 일러스트` + (m.repr ? ' (MVP 대표 이미지, 실제 결승 픽 아님)' : '');
+      : `${m.champKo || m.champion} 일러스트` + (m.repr ? ` (${m.champNote || 'MVP 대표 이미지 · 실제 결승 픽 아님'})` : '');
     art.src = shotOf(m);
     if (!art.getAttribute('src')) { art.style.display = 'none'; media.classList.add('is-empty'); }
 
@@ -1107,7 +1310,7 @@
   ];
 
   function venueOf(year, kind) {
-    if (kind === 'lck') return '';
+    if (kind !== 'msi' && kind !== 'worlds') return '';
     if (kind === 'msi') { const r = MSI_ERAS.find(e => e[0] === year); return r && r[3]; }
     const r = ERAS.find(e => e[0] === year); return r && r[4];
   }
@@ -1140,6 +1343,70 @@
       '<p class="era-meta"><i>대회</i>' + event.replace(/^\S+\s/, '').replace(/ 결승$/, '') +
       (mvp ? '<i>MVP</i>' + mvp : '') + '</p></li>'
     ).join('');
+  }
+
+  /* ---------- 한 해의 대회 달력 — 줄을 누르면 그 대회 결승만 둥근 갤러리에 모읍니다 ---------- */
+  const cal = $('[data-cal]');
+  if (cal) {
+    cal.addEventListener('click', e => {
+      const b = e.target.closest('[data-cal-kind]');
+      if (!b) return;
+      const k = $(`[data-kinds] button[data-kind="${b.dataset.calKind}"]`);
+      if (k) k.click();
+      const g = $('[data-kinds]');
+      if (g) g.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    });
+  }
+
+  /* ---------- 월즈 우승 스킨 ----------
+     해마다 우승팀 선수 한 명 한 명이 월즈에서 플레이한 챔피언으로 스킨을 받습니다.
+     설명은 게임 속 공식 문구 그대로, 'N번째' 는 같은 선수의 스킨을 연도순으로 셉니다. */
+  const skinYears = $('[data-skin-years]');
+  const skinGrid = $('[data-skin-grid]');
+  const skinHead = $('[data-skin-head]');
+  if (skinYears && skinGrid) {
+    const nth = {};
+    const order = new Map();
+    SKINS.slice().sort((a, b) => a[1] - b[1]).forEach(r => { nth[r[3]] = (nth[r[3]] || 0) + 1; order.set(r[0], nth[r[3]]); });
+    const total = nth;
+    const years = Array.from(new Set(SKINS.map(r => r[1]))).sort((a, b) => b - a);
+    const latestEra = ERAS[ERAS.length - 1];
+    const showYear = y => {
+      $$('button', skinYears).forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.y) === y)));
+      const list = SKINS.filter(r => r[1] === y);
+      const era = ERAS.find(e => e[0] === y);
+      if (!list.length) {
+        skinHead.innerHTML = `<strong>${y} · ${era ? era[1] : ''}</strong><span>이 해 우승팀 스킨은 아직 게임 데이터에 없어요. 우승 스킨은 대회가 끝나고 한참 뒤에 나와요.</span>`;
+        skinGrid.replaceChildren();
+        return;
+      }
+      skinHead.innerHTML = `<strong>${y} · ${list[0][2]}</strong>` +
+        (era ? `<span>월즈 결승 ${era[2]} · ${era[4]}</span>` : '') +
+        `<em>스킨 ${list.length}개</em>`;
+      skinGrid.innerHTML = list.map(r => {
+        const n = order.get(r[0]);
+        return `<li class="skin-card">
+          <span class="skin-art"><img src="${DDRAGON}/cdn/img/champion/loading/${r[4]}_${r[5]}.jpg" alt="${r[6]} 일러스트" loading="lazy" decoding="async"></span>
+          <span class="skin-body">
+            <strong>${r[6]}</strong>
+            <span class="skin-player">${r[3]}${total[r[3]] > 1 ? `<i>${n}번째 우승 스킨</i>` : ''}</span>
+            <q>${r[7]}</q>
+          </span>
+        </li>`;
+      }).join('');
+      $$('img', skinGrid).forEach(im => im.addEventListener('error', () => im.closest('.skin-art').classList.add('is-empty'), { once: true }));
+    };
+    skinYears.innerHTML = (latestEra && !years.includes(latestEra[0]) ? [latestEra[0]] : []).concat(years)
+      .map(y => `<button type="button" data-y="${y}" aria-pressed="false">${y}</button>`).join('');
+    skinYears.addEventListener('click', e => { const b = e.target.closest('button[data-y]'); if (b) showYear(Number(b.dataset.y)); });
+    showYear(years[0]);
+
+    const most = Object.entries(total).sort((a, b) => b[1] - a[1])[0];
+    const mostEl = $('[data-skin-most]');
+    if (mostEl && most) {
+      const picks = SKINS.filter(r => r[3] === most[0]).sort((a, b) => a[1] - b[1]).map(r => `${r[1]} ${r[6].replace(/^\S+( T1)? /, '')}`);
+      mostEl.textContent = `지금까지 우승 스킨은 모두 ${SKINS.length}개예요. 가장 많은 선수는 ${most[0]}${most[0] === 'Faker' ? '(페이커)' : ''} ${most[1]}개 — ${picks.join(' · ')}.`;
+    }
   }
 
   /* ---------- 숫자로 보는 명예의전당 ----------

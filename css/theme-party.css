@@ -716,3 +716,79 @@
 .pane-grid.is-ring .pane-board{justify-content:flex-start;gap:6px;padding:54px 16px 0}
 .pane-grid.is-ring .pb-num{font-size:clamp(24px,2.1vw,30px)}
 .pane-grid.is-ring .pb-mvp{margin-top:2px}
+
+/* ============================================================
+   2026-12-11 — 대회 달력 · 월즈 우승 스킨
+   ============================================================ */
+.season-cal{margin:0 0 clamp(26px,3vw,40px)}
+.cal-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cal-list li{
+  display:grid;grid-template-columns:86px 1fr auto auto;align-items:center;gap:14px;
+  padding:14px 18px;border-radius:16px;
+  background:linear-gradient(152deg, rgba(36,21,82,.55), rgba(12,6,34,.45));
+  border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.cal-list b{font-size:15px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+.cal-list strong{display:block;font-size:15px;font-weight:800;color:#fff}
+.cal-list p{margin:2px 0 0;font-size:12px;color:var(--ink-3)}
+.cal-list em{
+  font-style:normal;font-size:11px;font-weight:900;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  color:#9FD8FF;border:1px solid rgba(159,216,255,.35);
+}
+.cal-list li.is-intl em{color:var(--point);border-color:rgba(255,209,102,.4)}
+.cal-list li.is-intl{border-color:rgba(255,209,102,.16)}
+.cal-go{display:flex;gap:6px;justify-content:flex-end;min-width:0}
+.cal-go button{
+  min-height:36px;padding:0 14px;border-radius:999px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;
+  color:#fff;background:rgba(109,92,245,.32);border:1px solid rgba(201,166,255,.35);
+  transition:background 200ms,border-color 200ms;
+}
+.cal-go button:hover,.cal-go button:focus-visible{background:var(--blue);border-color:transparent}
+@media (max-width:700px){
+  .cal-list li{grid-template-columns:auto 1fr auto;gap:8px 12px;padding:12px 14px}
+  .cal-list b{white-space:nowrap;font-size:14px}
+  .cal-go{grid-column:1 / -1;justify-content:flex-start}
+  .cal-go:empty{display:none}
+}
+
+.skins{margin-top:clamp(48px,6vw,80px)}
+.skin-years{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 0 12px;scrollbar-width:thin}
+.skin-years button{
+  flex:none;min-height:38px;padding:0 14px;border-radius:999px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;
+  color:var(--ink-2);background:rgba(36,21,82,.55);border:1px solid rgba(255,255,255,.12);
+}
+.skin-years button:hover{color:#fff}
+.skin-years button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:transparent}
+.skin-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 14px;font-size:13px;color:var(--ink-3)}
+.skin-head strong{font-size:clamp(18px,2vw,22px);font-weight:900;color:#fff}
+.skin-head em{font-style:normal;font-size:11px;font-weight:900;color:var(--point);padding:3px 9px;border-radius:999px;border:1px solid rgba(255,209,102,.4)}
+.skin-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.skin-card{
+  border-radius:18px;overflow:hidden;
+  background:linear-gradient(152deg, rgba(36,21,82,.6), rgba(12,6,34,.5));
+  border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  transition:transform 320ms var(--ease), border-color 320ms;
+}
+.skin-card:hover{transform:translateY(-4px);border-color:rgba(255,209,102,.45)}
+.skin-art{display:block;aspect-ratio:16/10;overflow:hidden;background:rgba(109,92,245,.2)}
+.skin-art img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;transition:transform 600ms var(--ease)}
+.skin-card:hover .skin-art img{transform:scale(1.07)}
+.skin-art.is-empty img{display:none}
+.skin-body{display:block;padding:14px 16px 16px}
+.skin-body strong{display:block;font-size:15px;font-weight:900;color:#fff}
+.skin-player{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px;font-size:13px;font-weight:700;color:var(--accent)}
+.skin-player i{font-style:normal;font-size:10px;font-weight:900;color:#241552;background:var(--point);padding:2px 8px;border-radius:999px}
+.skin-body q{display:block;margin-top:8px;font-size:12px;line-height:1.6;color:var(--ink-3);quotes:"“" "”"}
+@media (prefers-reduced-motion:reduce){
+  .skin-card,.skin-art img{transition:none}
+  .skin-card:hover{transform:none}
+  .skin-card:hover .skin-art img{transform:none}
+}
+/* 로딩 화면 일러스트는 가장자리에 검은 테두리가 있어 살짝 키워 잘라 냅니다. */
+.pane-shot.is-portrait img{object-position:center 18%;transform:scale(1.08)}
+.pane:hover .pane-shot.is-portrait img{transform:scale(1.16)}
+.skin-art{aspect-ratio:4/5}
+.skin-art img{object-position:center 15%;transform:scale(1.06)}
+.skin-card:hover .skin-art img{transform:scale(1.12)}
