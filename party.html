@@ -13,13 +13,8 @@
 <link rel="preconnect" href="https://ddragon.leagueoflegends.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="./css/event.css?v=20261209f">
-<link rel="stylesheet" href="./css/theme-party.css?v=20261210a">
+<link rel="stylesheet" href="./css/theme-party.css?v=20261211a">
 
-<!-- Three.js 는 레포 안에 넣어 두었습니다. CDN 이 막힌 곳에서도 그대로 돌아갑니다.
-     importmap 을 못 읽는 브라우저에서는 모듈이 실행되지 않고 CSS 배경만 남습니다. -->
-<script type="importmap">
-{ "imports": { "three": "./js/vendor/three.module.min.js" } }
-</script>
 </head>
 <body class="hall">
 
@@ -27,8 +22,11 @@
 
 <!-- 배경 빛 -->
 <div class="hall-bg" aria-hidden="true"><i></i><i></i><i></i></div>
-<!-- 떠다니는 유리 조각 (Three.js). 좁은 화면·터치·모션 축소에서는 만들지 않습니다. -->
-<canvas class="glass-canvas" data-glass aria-hidden="true"></canvas>
+<!-- 소환사의 협곡 배경 (Canvas 2D · js/rift-bg.js).
+     비스듬히 눕힌 협곡 위로 미니언 웨이브가 오가고 챔피언들이 한타를 벌입니다.
+     예전의 떠다니는 유리 조각은 경기와 관계가 없어 보여 바꿨습니다. -->
+<canvas class="rift-canvas" data-rift aria-hidden="true"></canvas>
+<div class="rift-veil" aria-hidden="true"></div>
 <div class="particles" aria-hidden="true" data-particles="18" data-colors="#C9A6FF,#FFD166,#6D5CF5,#F3EDFF"></div>
 
 <!-- ===== 상단 바 ===== -->
@@ -47,8 +45,21 @@
   <img class="hall-art" src="./img/art/trophy.webp" alt="유리 구슬 안에 담긴 황금 트로피" width="400" height="400" loading="lazy" decoding="async">
   <h1 class="hall-title">
     유리 너머의 <em>명장면</em>
-    <span>카드를 누르면 경기 결과와 선수·챔피언 정보를 볼 수 있어요.</span>
+    <span>월즈와 MSI 결승 스물여덟 장면이에요. 카드를 누르면 경기 결과·장소·선수·챔피언 정보를 볼 수 있어요.</span>
   </h1>
+
+  <!-- 숫자로 보는 명예의전당. 값은 js/party.js 의 연표(ERAS·MSI_ERAS)에서 셉니다. -->
+  <section class="stats" aria-labelledby="stats-title">
+    <h2 class="sr-only" id="stats-title">숫자로 보는 명예의전당</h2>
+    <ul class="stat-grid" data-stats></ul>
+  </section>
+
+  <!-- 대회 종류 거르기. 연도는 위 상단 바에서 고릅니다. -->
+  <div class="kind-tabs" role="group" aria-label="대회로 거르기" data-kinds>
+    <button type="button" data-kind="all" aria-pressed="true">전체</button>
+    <button type="button" data-kind="worlds" aria-pressed="false">월즈 <small>가을 · 세계 대회</small></button>
+    <button type="button" data-kind="msi" aria-pressed="false">MSI <small>봄 · 국제 대회</small></button>
+  </div>
 
   <!-- 패널과 상세 내용은 js/party.js 위쪽 MOMENTS 배열에서 관리합니다. -->
   <ul class="pane-grid" data-panes></ul>
@@ -63,7 +74,38 @@
       <span>2011년부터 지금까지, 소환사의 컵을 든 팀들이에요.</span>
     </h2>
     <ol class="era-list" data-era></ol>
-    <p class="era-note">결승 결과만 간추린 표입니다. 각 해의 자세한 내용은 위 유리 패널에서 볼 수 있어요.</p>
+    <p class="era-note">결승 결과·장소·결승 MVP 를 간추린 표입니다. 각 해의 자세한 내용은 위 유리 패널에서 볼 수 있어요.<br>
+      2012·2013 년에는 결승 MVP 를 따로 뽑지 않았고, 2011 년은 대회 전체 MVP 입니다.</p>
+  </section>
+
+  <!-- ===== MSI 연표 ===== 내용은 js/party.js 의 MSI_ERAS 배열에서 관리합니다. -->
+  <section class="era era-msi" aria-labelledby="msi-title">
+    <h2 class="era-title" id="msi-title">
+      봄의 국제전, MSI
+      <span>한 해의 봄 시즌이 끝나면 각 리그 우승 팀이 모여 겨뤄요.</span>
+    </h2>
+    <ol class="era-list" data-msi></ol>
+    <p class="era-note">결과와 장소는 위키백과 MSI 문서를 기준으로 적었습니다.</p>
+  </section>
+
+  <!-- ===== 경기 보는 법 — 처음 보는 사람을 위한 용어 ===== -->
+  <section class="era glossary" aria-labelledby="gloss-title">
+    <h2 class="era-title" id="gloss-title">
+      경기 보기 전에, 열 단어
+      <span>이 페이지에 나오는 말들을 짧게 풀어 둘게요.</span>
+    </h2>
+    <dl class="gloss-grid">
+      <div><dt>월즈 <small>Worlds</small></dt><dd>한 해의 마지막에 열리는 세계 대회예요. 우승 팀은 소환사의 컵을 들어요.</dd></div>
+      <div><dt>MSI</dt><dd>봄 시즌이 끝나고 각 리그 우승 팀이 모이는 국제 대회예요.</dd></div>
+      <div><dt>소환사의 컵</dt><dd>월즈 우승 트로피예요. 이 페이지 맨 위 유리 구슬 속 트로피가 그 컵이에요.</dd></div>
+      <div><dt>5판 3선승 <small>Bo5</small></dt><dd>먼저 세 판을 이기는 쪽이 이겨요. 3 - 0 부터 3 - 2 까지 나올 수 있어요.</dd></div>
+      <div><dt>밴픽</dt><dd>경기 전에 서로 못 쓰게 막을 챔피언(밴)과 쓸 챔피언(픽)을 번갈아 고르는 단계예요.</dd></div>
+      <div><dt>블루 · 레드 진영</dt><dd>협곡의 왼쪽 아래가 블루, 오른쪽 위가 레드예요. 뒤 배경의 파랑·빨강 점이 두 팀이에요.</dd></div>
+      <div><dt>결승 MVP</dt><dd>결승에서 가장 잘한 선수 한 명에게 주는 상이에요.</dd></div>
+      <div><dt>지역 리그</dt><dd>LCK(한국) · LPL(중국) · LEC(유럽)처럼 지역마다 리그가 있고, 성적이 좋은 팀이 국제 대회에 나가요.</dd></div>
+      <div><dt>플레이-인</dt><dd>본선 앞에 열리는 예선이에요. 2022 년 DRX 는 여기서부터 올라와 우승했어요.</dd></div>
+      <div><dt>스위스 스테이지</dt><dd>비슷한 성적끼리 붙여 3승이면 올라가고 3패면 떨어지는 방식이에요. 2023 년 월즈부터 써요.</dd></div>
+    </dl>
   </section>
 
   <footer class="hall-foot">
@@ -100,6 +142,7 @@
       <div><dt>선수</dt><dd data-moment-player></dd></div>
       <div><dt>챔피언</dt><dd data-moment-champ></dd></div>
       <div><dt>경기별 픽</dt><dd data-moment-picks></dd></div>
+      <div><dt>결승 장소</dt><dd data-moment-venue></dd></div>
     </dl>
 
     <p class="moment-detail-note" data-moment-detail-note hidden></p>
@@ -115,8 +158,8 @@
 
 <script src="./js/event.js?v=20261209f" defer></script>
 <div class="cursor" data-cursor-el aria-hidden="true"></div>
-<script src="./js/party.js?v=20261210a" defer></script>
-<script type="module" src="./js/glass.js?v=20261209f"></script>
+<script src="./js/party.js?v=20261211a" defer></script>
+<script src="./js/rift-bg.js?v=20261211a" defer></script>
 <script src="./js/cursor.js?v=20261209f" defer></script>
 </body>
 </html>

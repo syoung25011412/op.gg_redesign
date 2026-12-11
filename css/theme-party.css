@@ -484,3 +484,115 @@
   .glass-canvas{transition:none}
   .era-list li,.pane-glass{transition:none}
 }
+
+/* ============================================================
+   2026-12-11 — 소환사의 협곡 배경 · 정보 확장
+   ============================================================ */
+
+/* 협곡 캔버스 — 맨 뒤에 고정. 글이 먼저 읽히도록 옅게 깔고, 위아래를 바탕색으로 덮습니다. */
+.rift-canvas{
+  position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;
+  opacity:0;transition:opacity 1400ms var(--ease);
+}
+.rift-canvas.is-on{opacity:.9}
+.rift-veil{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(18,10,46,.88) 0%, rgba(18,10,46,.25) 22%, rgba(18,10,46,.2) 70%, rgba(18,10,46,.8) 100%);
+}
+@media (prefers-reduced-motion:reduce){ .rift-canvas{transition:none} }
+
+/* 연도 배지 옆 대회 이름 */
+.pane-year i{font-style:normal;margin-left:6px;padding-left:6px;border-left:1px solid rgba(255,255,255,.3);color:var(--accent)}
+
+/* 그림 없는 패널 — 점수판 */
+.pane-board{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;
+  padding:48px clamp(16px,2vw,24px) 92px;text-align:left;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(255,209,102,.16), transparent 55%),
+    linear-gradient(150deg, rgba(109,92,245,.32), rgba(12,6,34,.2));
+}
+.pb-kind{font-size:10px;font-weight:900;letter-spacing:.18em;color:var(--point)}
+.pb-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.pb-team{font-size:clamp(14px,1.3vw,17px);font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb-num{font-size:clamp(24px,2.4vw,32px);font-weight:900;color:var(--ink-3);font-variant-numeric:tabular-nums;line-height:1}
+.pb-team.is-win{color:#fff;font-weight:900}
+.pb-num.is-win{color:var(--point);text-shadow:0 0 18px rgba(255,209,102,.5)}
+.pb-cup{position:absolute;right:16px;top:12px;font-size:22px;opacity:.85;filter:drop-shadow(0 0 10px rgba(255,209,102,.6))}
+.pane:hover .pane-board{background:
+    radial-gradient(120% 90% at 100% 0%, rgba(255,209,102,.24), transparent 55%),
+    linear-gradient(150deg, rgba(109,92,245,.42), rgba(12,6,34,.2))}
+.pane-cell[data-size="tall"] .pane-board{gap:14px}
+.pane-cell[data-size="tall"] .pb-num{font-size:clamp(32px,3vw,44px)}
+
+/* 숫자로 보는 명예의전당 */
+.stats{margin:0 0 clamp(26px,3vw,40px)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.stat-grid li{
+  padding:18px 18px 16px;border-radius:18px;
+  background:linear-gradient(152deg, rgba(36,21,82,.6), rgba(12,6,34,.5));
+  backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 1px rgba(255,255,255,.07);
+}
+.stat-grid b{display:block;font-size:clamp(26px,2.6vw,34px);font-weight:900;color:var(--point);letter-spacing:-.03em;line-height:1.1}
+.stat-grid strong{display:block;margin-top:6px;font-size:14px;font-weight:800;color:#fff}
+.stat-grid p{margin:6px 0 0;font-size:12px;line-height:1.6;color:#B3A2DC}
+
+/* 대회 거르기 */
+.kind-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(18px,2vw,24px)}
+.kind-tabs button{
+  min-height:44px;padding:0 18px;border-radius:999px;font:inherit;font-size:14px;font-weight:800;
+  color:var(--ink-2);background:rgba(36,21,82,.55);border:1px solid rgba(255,255,255,.12);cursor:pointer;
+  transition:background 240ms var(--ease),color 240ms var(--ease);
+}
+.kind-tabs button small{font-size:11px;font-weight:600;color:var(--ink-3);margin-left:4px}
+.kind-tabs button:hover{color:#fff;background:rgba(58,36,112,.7)}
+.kind-tabs button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:transparent}
+.kind-tabs button[aria-pressed="true"] small{color:#E7E0FF}
+
+/* 연표 — 장소·결승 MVP·지역 */
+.era-region{
+  font-style:normal;font-size:10px;font-weight:900;letter-spacing:.1em;color:var(--accent);
+  padding:2px 7px;border-radius:6px;border:1px solid rgba(201,166,255,.35);
+}
+.era-list li .era-meta{grid-column:2;font-size:12px;color:#A795CE;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.era-meta i{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--ink-3);
+  padding:1px 6px;border-radius:5px;background:rgba(255,255,255,.06)}
+.era-meta i:not(:first-child){margin-left:6px}
+.era-list li.is-off{opacity:.55}
+.era-list li.is-off span{color:var(--ink-3);background:rgba(255,255,255,.06)}
+.era-msi .era-list li b{color:#FFD9A0}
+
+/* 용어 */
+.gloss-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.gloss-grid > div{
+  padding:16px 18px;border-radius:16px;
+  background:linear-gradient(152deg, rgba(36,21,82,.52), rgba(12,6,34,.44));
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(255,255,255,.06);
+}
+.gloss-grid dt{font-size:15px;font-weight:900;color:#fff}
+.gloss-grid dt small{font-size:11px;font-weight:700;color:var(--accent);margin-left:4px}
+.gloss-grid dd{margin:6px 0 0;font-size:13px;line-height:1.7;color:#C3B3E6}
+
+/* 상세 — 사실 네 칸 */
+.moment-facts{grid-template-columns:repeat(2,1fr)}
+
+@media (max-width:900px){
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .gloss-grid{grid-template-columns:1fr}
+  .moment-facts{grid-template-columns:1fr}
+}
+
+/* 연도 버튼이 열일곱 개로 늘어 한 줄을 넘었습니다. 어느 폭에서나 한 줄로 두고 가로로 밀어 봅니다. */
+.hall-bar{flex-wrap:nowrap}
+.hall-filters{flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.hall-filters button{flex:none}
+.hall-back{flex:none}
+@media (max-width:900px){
+  .hall-bar{flex-wrap:wrap}
+  .hall-filters{flex:0 0 100%}
+}

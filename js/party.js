@@ -323,8 +323,194 @@
         { label: '리그피디아 · 경기별 기록', url: 'https://lol.fandom.com/wiki/Season_3_World_Championship' }
       ]
     },
+    /* ---- 2026-12-11 추가 : 초창기 월즈 두 해 ----
+       챔피언·픽은 아직 대조하지 않아 일러스트 대신 점수판 패널로 보입니다. */
+    {
+      id: 'w2011-final', year: 2011, event: '2011 월즈 결승', kind: 'worlds',
+      title: '모든 것의 시작, 드림핵',
+      score: 'Fnatic 2 - 1 aAa',
+      venue: '스웨덴 옌셰핑 · 드림핵 서머 2011',
+      desc: '첫 번째 월즈는 스웨덴의 게임 축제 드림핵 안에서 열렸어요.\n유럽 팀 프나틱이 같은 유럽 팀 aAa 를 꺾고 첫 우승 팀이 되었습니다.\n대회 MVP 는 프나틱의 슈세이가 받았어요.',
+      player: '슈세이 · Fnatic · 대회 MVP',
+      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      items: [],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
+      sources: [
+        { label: '위키백과 · 월즈 역대 결과', url: 'https://en.wikipedia.org/wiki/League_of_Legends_World_Championship' }
+      ]
+    },
+    {
+      id: 'w2012-final', year: 2012, event: '2012 월즈 결승', kind: 'worlds',
+      title: '대만에서 온 반전',
+      score: 'Taipei Assassins 3 - 1 아주부 프로스트',
+      venue: '미국 로스앤젤레스 · 갤런 센터',
+      desc: '우승 후보로 꼽히던 한국의 아주부 프로스트를 대만 팀이 꺾었어요.\n타이베이 어새신즈의 우승은 대만 리그의 처음이자 마지막 월즈 우승으로 남아 있습니다.',
+      player: '우승 · Taipei Assassins',
+      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      items: [],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
+      sources: [
+        { label: '위키백과 · 월즈 역대 결과', url: 'https://en.wikipedia.org/wiki/League_of_Legends_World_Championship' }
+      ]
+    },
+
+    /* ---- 2026-12-11 추가 : MSI 결승 열 해 (2020 년은 코로나로 열리지 않았습니다) ----
+       결과·장소는 위키백과 MSI 문서로 확인했습니다. 챔피언·픽은 아직 비워 둡니다. */
+    {
+      id: 'msi2015-final', year: 2015, event: '2015 MSI 결승', kind: 'msi',
+      title: '첫 MSI, 미국 탤러해시',
+      score: 'EDward Gaming 3 - 2 SK텔레콤 T1',
+      venue: '미국 탤러해시 · 도널드 L. 터커 시빅 센터',
+      desc: '처음 열린 MSI 결승이 다섯 판까지 갔어요.\n중국의 EDG 가 SKT 를 꺾고 첫 MSI 우승 팀이 되었습니다.',
+      player: '우승 · EDward Gaming',
+      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      items: [],
+      video: '', start: 0, thumb: '', size: 'wide', status: 'verified', details: 'pending',
+      sources: [
+        { label: '위키백과 · 2015 MSI', url: 'https://en.wikipedia.org/wiki/2015_Mid-Season_Invitational' },
+        { label: '위키백과 · MSI 역대 결과', url: 'https://en.wikipedia.org/wiki/Mid-Season_Invitational' }
+      ]
+    },
+    {
+      id: 'msi2016-final', year: 2016, event: '2016 MSI 결승', kind: 'msi',
+      title: 'SKT 의 첫 MSI',
+      score: 'SK텔레콤 T1 3 - 0 Counter Logic Gaming',
+      venue: '중국 상하이 · 상하이 동방체육센터',
+      desc: '북미의 CLG 를 세 판 만에 꺾었어요.\nSKT 가 처음으로 MSI 컵을 들었습니다.',
+      player: '우승 · SK텔레콤 T1',
+      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      items: [],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
+      sources: [
+        { label: '위키백과 · 2016 MSI', url: 'https://en.wikipedia.org/wiki/2016_Mid-Season_Invitational' },
+        { label: '위키백과 · MSI 역대 결과', url: 'https://en.wikipedia.org/wiki/Mid-Season_Invitational' }
+      ]
+    },
+    {
+      id: 'msi2017-final', year: 2017, event: '2017 MSI 결승', kind: 'msi',
+      title: '리우에서 지킨 2연패',
+      score: 'SK텔레콤 T1 3 - 1 G2 Esports',
+      venue: '브라질 리우데자네이루 · 제우네스 아레나',
+      desc: '본선은 상파울루와 리우데자네이루 두 도시에서 나눠 열렸어요.\nSKT 가 유럽의 G2 를 꺾고 MSI 를 두 해 연속 가져갔습니다.',
+      player: '우승 · SK텔레콤 T1',
+      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      items: [],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
+      sources: [
+        { label: '위키백과 · 2017 MSI', url: 'https://en.wikipedia.org/wiki/2017_Mid-Season_Invitational' },
+        { label: '위키백과 · MSI 역대 결과', url: 'https://en.wikipedia.org/wiki/Mid-Season_Invitational' }
+      ]
+    },
+    {
+      id: 'msi2018-final', year: 2018, event: '2018 MSI 결승', kind: 'msi',
+      title: '파리의 RNG',
+      score: 'Royal Never Give Up 3 - 1 킹존 드래곤X',
+      venue: '프랑스 파리 · 제니트 파리',
+      desc: '조별 경기는 베를린, 결승은 파리에서 열렸어요.\n한국 대표 킹존을 꺾은 RNG 의 첫 MSI 우승입니다.',
+      player: '우승 · Royal Never Give Up',
+      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      items: [],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
+      sources: [
+        { label: '위키백과 · 2018 MSI', url: 'https://en.wikipedia.org/wiki/2018_Mid-Season_Invitational' },
+        { label: '위키백과 · MSI 역대 결과', url: 'https://en.wikipedia.org/wiki/Mid-Season_Invitational' }
+      ]
+    },
+    {
+      id: 'msi2019-final', year: 2019, event: '2019 MSI 결승', kind: 'msi',
+      title: 'G2, 유럽의 첫 MSI',
+      score: 'G2 Esports 3 - 0 Team Liquid',
+      venue: '대만 타이베이 · 허핑 농구체육관',
+      desc: '유럽의 G2 가 북미의 팀 리퀴드를 세 판 만에 꺾었어요.\n유럽 팀이 MSI 컵을 든 건 이때가 처음입니다.',
+      player: '우승 · G2 Esports',
+      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      items: [],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
+      sources: [
+        { label: '위키백과 · 2019 MSI', url: 'https://en.wikipedia.org/wiki/2019_Mid-Season_Invitational' },
+        { label: '위키백과 · MSI 역대 결과', url: 'https://en.wikipedia.org/wiki/Mid-Season_Invitational' }
+      ]
+    },
+    {
+      id: 'msi2021-final', year: 2021, event: '2021 MSI 결승', kind: 'msi',
+      title: '아이슬란드의 다섯 판',
+      score: 'Royal Never Give Up 3 - 2 담원 기아',
+      venue: '아이슬란드 레이캬비크 · 라우가르달스횔',
+      desc: '월즈 우승 팀 담원 기아와 다섯 판까지 갔어요.\nRNG 의 두 번째 MSI 우승입니다.',
+      player: '우승 · Royal Never Give Up',
+      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      items: [],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
+      sources: [
+        { label: '위키백과 · 2021 MSI', url: 'https://en.wikipedia.org/wiki/2021_Mid-Season_Invitational' },
+        { label: '위키백과 · MSI 역대 결과', url: 'https://en.wikipedia.org/wiki/Mid-Season_Invitational' }
+      ]
+    },
+    {
+      id: 'msi2022-final', year: 2022, event: '2022 MSI 결승', kind: 'msi',
+      title: '부산에서 세 번째 컵',
+      score: 'Royal Never Give Up 3 - 2 T1',
+      venue: '한국 부산 · 벡스코',
+      desc: '또 한 번 다섯 판 승부였어요.\nRNG 는 MSI 를 세 번 든 첫 팀이 되었습니다.',
+      player: '우승 · Royal Never Give Up',
+      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      items: [],
+      video: '', start: 0, thumb: '', size: 'tall', status: 'verified', details: 'pending',
+      sources: [
+        { label: '위키백과 · 2022 MSI', url: 'https://en.wikipedia.org/wiki/2022_Mid-Season_Invitational' },
+        { label: '위키백과 · MSI 역대 결과', url: 'https://en.wikipedia.org/wiki/Mid-Season_Invitational' }
+      ]
+    },
+    {
+      id: 'msi2023-final', year: 2023, event: '2023 MSI 결승', kind: 'msi',
+      title: '런던의 JDG',
+      score: 'JD Gaming 3 - 1 Bilibili Gaming',
+      venue: '영국 런던 · 코퍼 박스 아레나',
+      desc: '결승이 중국 팀끼리의 대결로 열렸어요.\nJDG 가 BLG 를 꺾고 첫 MSI 우승을 했습니다.',
+      player: '우승 · JD Gaming',
+      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      items: [],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
+      sources: [
+        { label: '위키백과 · 2023 MSI', url: 'https://en.wikipedia.org/wiki/2023_Mid-Season_Invitational' },
+        { label: '위키백과 · MSI 역대 결과', url: 'https://en.wikipedia.org/wiki/Mid-Season_Invitational' }
+      ]
+    },
+    {
+      id: 'msi2024-final', year: 2024, event: '2024 MSI 결승', kind: 'msi',
+      title: '젠지의 첫 MSI',
+      score: 'Gen.G 3 - 1 Bilibili Gaming',
+      venue: '중국 청두 · 청두 금융성 공연예술센터',
+      desc: '중국 청두에서 젠지가 BLG 를 꺾었어요.\n젠지라는 이름으로 든 첫 국제 대회 컵입니다.',
+      player: '우승 · Gen.G',
+      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      items: [],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
+      sources: [
+        { label: '위키백과 · 2024 MSI', url: 'https://en.wikipedia.org/wiki/2024_Mid-Season_Invitational' },
+        { label: '위키백과 · MSI 역대 결과', url: 'https://en.wikipedia.org/wiki/Mid-Season_Invitational' }
+      ]
+    },
+    {
+      id: 'msi2025-final', year: 2025, event: '2025 MSI 결승', kind: 'msi',
+      title: '젠지의 2연패, 다시 만난 T1',
+      score: 'Gen.G 3 - 2 T1',
+      venue: '캐나다 밴쿠버 · 퍼시픽 콜리세움',
+      desc: '한국 두 팀이 다섯 판까지 갔어요.\n젠지가 MSI 를 두 해 연속 가져갔습니다.',
+      player: '우승 · Gen.G',
+      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      items: [],
+      video: '', start: 0, thumb: '', size: 'wide', status: 'verified', details: 'pending',
+      sources: [
+        { label: '위키백과 · 2025 MSI', url: 'https://en.wikipedia.org/wiki/2025_Mid-Season_Invitational' },
+        { label: '위키백과 · MSI 역대 결과', url: 'https://en.wikipedia.org/wiki/Mid-Season_Invitational' }
+      ]
+    },
   ];
   /* ▲▲▲ 내용 교체 지점 끝 ▲▲▲ */
+
+  /* 대회 종류. 적어 두지 않은 기존 항목은 event 이름으로 정합니다. */
+  MOMENTS.forEach(m => { if (!m.kind) m.kind = /MSI/.test(m.event) ? 'msi' : 'worlds'; });
 
   const grid = $('[data-panes]');
   const dlg = $('[data-moment]');
@@ -344,6 +530,20 @@
     return '';
   }
 
+  /* 그림이 없는 패널 — 빈 유리 대신 점수판을 띄웁니다.
+     'A팀 3 - 1 B팀' 을 나눠 두 팀 이름과 점수를 크게 보여 줍니다. */
+  function scoreBoard(m) {
+    const r = /^(.*?)\s+(\d)\s*-\s*(\d)\s+(.*)$/.exec(m.score || '');
+    if (!r) return '';
+    const kind = m.kind === 'msi' ? 'MSI' : 'WORLDS';
+    return `<span class="pane-board" aria-hidden="true">
+      <span class="pb-kind">${kind} FINAL</span>
+      <span class="pb-row"><span class="pb-team is-win">${r[1]}</span><span class="pb-num is-win">${r[2]}</span></span>
+      <span class="pb-row"><span class="pb-team">${r[4]}</span><span class="pb-num">${r[3]}</span></span>
+      <span class="pb-cup">🏆</span>
+    </span>`;
+  }
+
   /* ---------- 패널 그리기 ---------- */
   function pane(m) {
     const li = document.createElement('li');
@@ -355,10 +555,10 @@
 
     li.innerHTML = `
       <button type="button" class="pane${shot ? '' : ' is-blank'}" data-open="${m.id}">
-        <span class="pane-shot">${shot ? `<img src="${shot}" alt="" loading="lazy" decoding="async">` : ''}</span>
+        <span class="pane-shot">${shot ? `<img src="${shot}" alt="" loading="lazy" decoding="async">` : scoreBoard(m)}</span>
         <span class="pane-rim" aria-hidden="true"></span>
         <span class="pane-glass" aria-hidden="true"></span>
-        <span class="pane-year">${m.year}</span>
+        <span class="pane-year">${m.year}<i>${m.kind === 'msi' ? 'MSI' : 'WORLDS'}</i></span>
         ${unsure ? '<span class="pane-flag">확인 중</span>' : ''}
         ${m.video ? '<span class="pane-play" aria-hidden="true">▶</span>' : ''}
         <span class="pane-info">
@@ -383,14 +583,19 @@
     return li;
   }
 
+  /* 연도와 대회 종류(전체·월즈·MSI)를 함께 거릅니다. 오래된 해가 아래로 가도록 최신순으로 늘어놓습니다. */
+  let curYear = 'all', curKind = 'all';
   function render(year) {
-    const list = year === 'all' ? MOMENTS : MOMENTS.filter(m => String(m.year) === String(year));
+    if (year !== undefined) curYear = year;
+    const list = MOMENTS
+      .filter(m => curYear === 'all' || String(m.year) === String(curYear))
+      .filter(m => curKind === 'all' || m.kind === curKind);
     grid.replaceChildren(...list.map(pane));
     const note = $('[data-pane-count]');
     if (note) {
       const checking = list.filter(m => m.status === 'checking').length;
       const pending = list.filter(m => m.details === 'pending').length;
-      note.textContent = `${list.length}개의 장면`
+      note.textContent = (list.length ? `${list.length}개의 장면` : '이 조건에 맞는 장면이 없어요. 다른 연도나 대회를 골라 보세요.')
         + (checking ? ` · 그중 ${checking}개는 경기 내용을 확인하는 중이에요.` : '')
         + (pending ? ` · ${pending}개는 경기 결과는 확인했고 챔피언·픽을 채우는 중이에요.` : '');
     }
@@ -411,6 +616,17 @@
       });
       return b;
     }));
+  }
+
+  const kinds = $('[data-kinds]');
+  if (kinds) {
+    kinds.addEventListener('click', e => {
+      const b = e.target.closest('button[data-kind]');
+      if (!b) return;
+      curKind = b.dataset.kind;
+      $$('button', kinds).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      render();
+    });
   }
 
   /* ---------- 상세 ---------- */
@@ -441,6 +657,7 @@
     art.onerror = () => { art.style.display = 'none'; media.classList.add('is-empty'); };
     art.alt = m.video ? `${m.title} 하이라이트 장면` : `${m.champKo || m.champion} 일러스트`;
     art.src = shotOf(m);
+    if (!art.getAttribute('src')) { art.style.display = 'none'; media.classList.add('is-empty'); }
 
     const vid = $('[data-moment-video]');
     vid.hidden = true;
@@ -458,6 +675,8 @@
       ? champName + (m.champNote ? ' · ' + m.champNote : '')
       : '확인 중';
     $('[data-moment-picks]').textContent = m.picks || '확인 중';
+    const venueEl = $('[data-moment-venue]');
+    if (venueEl) venueEl.textContent = m.venue || venueOf(m.year, m.kind) || '확인 중';
 
     /* 경기 결과는 출처로 확인했지만 세부 기록은 아직인 경우를 따로 알립니다 */
     const detailNote = $('[data-moment-detail-note]');
@@ -465,7 +684,7 @@
       const pending = m.details === 'pending';
       detailNote.hidden = !pending;
       detailNote.textContent = pending
-        ? '경기 결과와 날짜는 아래 출처로 확인했어요. 챔피언·픽·아이템은 아직 대조하는 중입니다.'
+        ? '경기 결과와 장소는 아래 출처로 확인했어요. 챔피언·픽·아이템은 아직 대조하는 중입니다.'
         : '';
     }
 
@@ -484,7 +703,9 @@
       items.className = 'moment-pending';
       /* 2020년 이전 경기는 최종 아이템이 지금 Data Dragon 에 없는 옛 아이템이라
          아이콘을 띄울 수 없습니다. 틀린 아이콘을 대신 넣지 않고 사정을 적습니다. */
-      items.textContent = '그 시절 아이템이 지금은 게임에서 빠져 아이콘을 띄울 수 없어요.';
+      items.textContent = m.details === 'pending'
+        ? '아이템 기록은 아직 정리하는 중이에요.'
+        : '그 시절 아이템이 지금은 게임에서 빠져 아이콘을 띄울 수 없어요.';
     }
 
     const src = $('[data-moment-sources]');
@@ -545,32 +766,95 @@
 
   /* ---------- 소환사의 컵 연표 ----------
      한 줄에 한 해. [연도, 우승팀, 결승 결과, 한 줄 메모] 입니다. ---------- */
+  /* [연도, 우승팀, 결승 결과, 한 줄 메모, 결승 장소, 결승 MVP, 우승 지역]
+     장소·MVP 는 위키백과 월즈 문서로 확인했습니다. 2012·2013 년에는 결승 MVP 를 뽑지 않았어요. */
   const ERAS = [
-    [2011, 'Fnatic',            '2 - 1 aAa',              '첫 월즈. 스웨덴 드림핵에서 열렸어요.'],
-    [2012, 'Taipei Assassins',  '3 - 1 아주부 프로스트',   '대만 팀의 유일한 우승입니다.'],
-    [2013, 'SK텔레콤 T1',        '3 - 0 로얄 클럽',         '데뷔한 해의 페이커가 컵을 들었어요.'],
-    [2014, '삼성 화이트',         '3 - 1 스타혼 로얄 클럽',  '서울 상암. 역대 최강으로 자주 꼽히는 팀.'],
-    [2015, 'SK텔레콤 T1',        '3 - 1 KOO 타이거즈',      '한국 두 팀이 베를린에서 만났습니다.'],
-    [2016, 'SK텔레콤 T1',        '3 - 2 삼성 갤럭시',       '다섯 판까지 간 2연패.'],
-    [2017, '삼성 갤럭시',         '3 - 0 SKT T1',           '한 해 전 결승 상대를 그대로 되갚았어요.'],
-    [2018, 'Invictus Gaming',   '3 - 0 프나틱',            '중국 리그의 첫 우승.'],
-    [2019, 'FunPlus Phoenix',   '3 - 0 G2',               '가장 강했던 유럽 팀이 멈춘 자리.'],
-    [2020, '담원 게이밍',         '3 - 1 쑤닝',             '3년 만에 돌아온 한국 우승.'],
-    [2021, 'EDward Gaming',     '3 - 2 담원 기아',         '아이슬란드, 다섯 판 끝의 역전.'],
-    [2022, 'DRX',               '3 - 2 T1',               '플레이-인부터 올라와 우승했어요.'],
-    [2023, 'T1',                '3 - 0 WBG',              '서울에서 든 컵.'],
-    [2024, 'T1',                '3 - 2 BLG',              '페이커의 다섯 번째 우승.'],
-    [2025, 'T1',                '3 - 2 KT 롤스터',         '사상 첫 3연패. 통신사 대전.'],
-    [2026, 'Bilibili Gaming',   '3 - 1 Gen.G',            'BLG 의 첫 우승. LPL 로는 5년 만.']
+    [2011, 'Fnatic',            '2 - 1 aAa',              '첫 월즈. 스웨덴 드림핵에서 열렸어요.',        '스웨덴 옌셰핑 · 드림핵',          '슈세이 (대회 MVP)', 'EU'],
+    [2012, 'Taipei Assassins',  '3 - 1 아주부 프로스트',   '대만 팀의 유일한 우승입니다.',               '미국 로스앤젤레스 · 갤런 센터',    '',                'LMS'],
+    [2013, 'SK텔레콤 T1',        '3 - 0 로얄 클럽',         '데뷔한 해의 페이커가 컵을 들었어요.',         '미국 로스앤젤레스 · 스테이플스 센터', '',              'LCK'],
+    [2014, '삼성 화이트',         '3 - 1 스타혼 로얄 클럽',  '서울 상암. 역대 최강으로 자주 꼽히는 팀.',     '서울 · 서울월드컵경기장',          '마타',            'LCK'],
+    [2015, 'SK텔레콤 T1',        '3 - 1 KOO 타이거즈',      '한국 두 팀이 베를린에서 만났습니다.',         '독일 베를린 · 메르세데스 벤츠 아레나', '마린',          'LCK'],
+    [2016, 'SK텔레콤 T1',        '3 - 2 삼성 갤럭시',       '다섯 판까지 간 2연패.',                     '미국 로스앤젤레스 · 스테이플스 센터', '페이커',         'LCK'],
+    [2017, '삼성 갤럭시',         '3 - 0 SKT T1',           '한 해 전 결승 상대를 그대로 되갚았어요.',     '중국 베이징 · 국가체육장',          '룰러',            'LCK'],
+    [2018, 'Invictus Gaming',   '3 - 0 프나틱',            '중국 리그의 첫 우승.',                       '인천 · 문학경기장',                '닝',              'LPL'],
+    [2019, 'FunPlus Phoenix',   '3 - 0 G2',               '가장 강했던 유럽 팀이 멈춘 자리.',            '프랑스 파리 · 아코르호텔 아레나',   '티안',            'LPL'],
+    [2020, '담원 게이밍',         '3 - 1 쑤닝',             '3년 만에 돌아온 한국 우승.',                 '중국 상하이 · 푸둥 축구장',         '캐니언',          'LCK'],
+    [2021, 'EDward Gaming',     '3 - 2 담원 기아',         '아이슬란드, 다섯 판 끝의 역전.',              '아이슬란드 레이캬비크 · 라우가르달스횔', '스카웃',      'LPL'],
+    [2022, 'DRX',               '3 - 2 T1',               '플레이-인부터 올라와 우승했어요.',            '미국 샌프란시스코 · 체이스 센터',   '킹겐',            'LCK'],
+    [2023, 'T1',                '3 - 0 WBG',              '서울에서 든 컵.',                           '서울 · 고척 스카이돔',              '제우스',          'LCK'],
+    [2024, 'T1',                '3 - 2 BLG',              '페이커의 다섯 번째 우승.',                   '영국 런던 · O2 아레나',             '페이커',          'LCK'],
+    [2025, 'T1',                '3 - 2 KT 롤스터',         '사상 첫 3연패. 통신사 대전.',                '중국 청두 · 둥안호 체육공원',        '구마유시',        'LCK'],
+    [2026, 'Bilibili Gaming',   '3 - 1 Gen.G',            'BLG 의 첫 우승. LPL 로는 5년 만.',           '미국 뉴욕 · 바클레이스 센터',       '나이트',          'LPL']
   ];
+
+  /* MSI — [연도, 우승팀, 결승 결과, 결승 도시]. 2020 년은 코로나로 열리지 않았습니다. */
+  const MSI_ERAS = [
+    [2015, 'EDward Gaming',       '3 - 2 SK텔레콤 T1',       '미국 탤러해시'],
+    [2016, 'SK텔레콤 T1',          '3 - 0 CLG',              '중국 상하이'],
+    [2017, 'SK텔레콤 T1',          '3 - 1 G2',               '브라질 리우데자네이루'],
+    [2018, 'Royal Never Give Up', '3 - 1 킹존 드래곤X',       '프랑스 파리'],
+    [2019, 'G2 Esports',          '3 - 0 Team Liquid',      '대만 타이베이'],
+    [2020, '— 열리지 않음',         '코로나19로 취소',          ''],
+    [2021, 'Royal Never Give Up', '3 - 2 담원 기아',          '아이슬란드 레이캬비크'],
+    [2022, 'Royal Never Give Up', '3 - 2 T1',               '한국 부산'],
+    [2023, 'JD Gaming',           '3 - 1 BLG',              '영국 런던'],
+    [2024, 'Gen.G',               '3 - 1 BLG',              '중국 청두'],
+    [2025, 'Gen.G',               '3 - 2 T1',               '캐나다 밴쿠버'],
+    [2026, '한화생명e스포츠',        '3 - 2 BLG',              '한국 대전']
+  ];
+
+  function venueOf(year, kind) {
+    if (kind === 'msi') { const r = MSI_ERAS.find(e => e[0] === year); return r && r[3]; }
+    const r = ERAS.find(e => e[0] === year); return r && r[4];
+  }
 
   const eraList = $('[data-era]');
   if (eraList) {
-    eraList.innerHTML = ERAS.map(([y, team, score, memo]) =>
+    eraList.innerHTML = ERAS.map(([y, team, score, memo, venue, mvp, region]) =>
       '<li><b>' + y + '</b>' +
-      '<div><strong>' + team + '</strong><span>' + score + '</span></div>' +
-      '<p>' + memo + '</p></li>'
+      '<div><strong>' + team + '</strong><span>' + score + '</span><em class="era-region">' + region + '</em></div>' +
+      '<p>' + memo + '</p>' +
+      '<p class="era-meta"><i>장소</i>' + venue + (mvp ? '<i>결승 MVP</i>' + mvp : '<i>결승 MVP</i>없음') + '</p></li>'
     ).join('');
+  }
+
+  const msiList = $('[data-msi]');
+  if (msiList) {
+    msiList.innerHTML = MSI_ERAS.map(([y, team, score, city]) =>
+      '<li' + (city ? '' : ' class="is-off"') + '><b>' + y + '</b>' +
+      '<div><strong>' + team + '</strong><span>' + score + '</span></div>' +
+      (city ? '<p class="era-meta"><i>결승</i>' + city + '</p>' : '<p class="era-meta">대신 지역별 온라인 대회가 열렸어요.</p>') +
+      '</li>'
+    ).join('');
+  }
+
+  /* ---------- 숫자로 보는 명예의전당 ----------
+     연표 데이터에서 바로 셉니다. 연표를 고치면 숫자도 따라 바뀝니다. */
+  const statBox = $('[data-stats]');
+  if (statBox) {
+    const count = (arr, f) => arr.reduce((m, r) => { const k = f(r); m[k] = (m[k] || 0) + 1; return m; }, {});
+    const regions = count(ERAS, r => r[6]);
+    const org = r => /T1/.test(r[1]) ? 'T1' : r[1];
+    const teams = count(ERAS, org);
+    const topTeam = Object.entries(teams).sort((a, b) => b[1] - a[1])[0];
+    const fullFive = ERAS.filter(r => /^3 - 2/.test(r[2])).length;
+    const sweeps = ERAS.filter(r => /^3 - 0/.test(r[2])).length;
+    const mvps = count(ERAS.filter(r => r[5] && !/대회/.test(r[5])), r => r[5]);
+    const msiHeld = MSI_ERAS.filter(r => r[3]);
+    const msiTeams = count(msiHeld, r => r[1]);
+    const msiTop = Object.entries(msiTeams).sort((a, b) => b[1] - a[1])[0];
+    const STATS = [
+      [ERAS.length + '번', '월즈 결승', `${ERAS[0][0]}년부터 ${ERAS[ERAS.length - 1][0]}년까지 해마다 한 번씩 열렸어요.`],
+      [(regions.LCK || 0) + '번', '한국(LCK) 팀 우승', `중국(LPL) ${regions.LPL || 0}번 · 유럽 ${regions.EU || 0}번 · 대만 ${regions.LMS || 0}번`],
+      [topTeam[1] + '번', `${topTeam[0]} 최다 우승`, 'SK텔레콤 T1 시절을 포함한 같은 팀의 기록이에요.'],
+      ['6번', '페이커 월즈 우승', '2013 · 2015 · 2016 · 2023 · 2024 · 2025. 선수 중 가장 많아요.'],
+      [(mvps['페이커'] || 0) + '번', '페이커 결승 MVP', '결승 MVP 를 두 번 받은 선수는 페이커뿐이에요.'],
+      [fullFive + '번', '다섯 판까지 간 결승', `반대로 세 판 만에 끝난 결승은 ${sweeps}번이에요.`],
+      [msiHeld.length + '번', 'MSI 결승', '봄 시즌이 끝나고 각 리그 우승 팀이 모이는 대회예요.'],
+      [msiTop[1] + '번', `${msiTop[0]} MSI 최다 우승`, '2018 · 2021 · 2022 에 우승했어요.']
+    ];
+    statBox.innerHTML = STATS.map(([num, label, note]) =>
+      '<li><b>' + num + '</b><strong>' + label + '</strong><p>' + note + '</p></li>').join('');
   }
 
   /* ---------- 시작 ---------- */
