@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://ddragon.leagueoflegends.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="./css/event.css?v=20261209f">
-<link rel="stylesheet" href="./css/theme-party.css?v=20261211e">
+<link rel="stylesheet" href="./css/theme-party.css?v=20261211g">
 
 </head>
 <body class="hall">
@@ -47,7 +47,7 @@
   <img class="hall-art" src="./img/art/trophy.webp" alt="유리 구슬 안에 담긴 황금 트로피" width="400" height="400" loading="lazy" decoding="async">
   <h1 class="hall-title">
     유리 너머의 <em>명장면</em>
-    <span>월즈와 MSI 결승 스물여덟 장면이에요. 카드를 누르면 경기 결과·장소·선수·챔피언 정보를 볼 수 있어요.</span>
+    <span>월즈와 MSI, 그리고 우리나라 리그 LCK 결승까지 예순 장면이에요. 카드를 누르면 경기 결과·장소·선수·챔피언 정보를 볼 수 있어요.</span>
   </h1>
 
   <!-- 숫자로 보는 명예의전당. 값은 js/party.js 의 연표(ERAS·MSI_ERAS)에서 셉니다. -->
@@ -61,6 +61,7 @@
     <button type="button" data-kind="all" aria-pressed="true">전체</button>
     <button type="button" data-kind="worlds" aria-pressed="false">월즈 <small>가을 · 세계 대회</small></button>
     <button type="button" data-kind="msi" aria-pressed="false">MSI <small>봄 · 국제 대회</small></button>
+    <button type="button" data-kind="lck" aria-pressed="false">LCK <small>우리나라 리그</small></button>
   </div>
 
   <!-- 패널과 상세 내용은 js/party.js 위쪽 MOMENTS 배열에서 관리합니다. -->
@@ -94,6 +95,17 @@
     </h2>
     <ol class="era-list" data-msi></ol>
     <p class="era-note">결과와 장소는 위키백과 MSI 문서를 기준으로 적었습니다.</p>
+  </section>
+
+  <!-- ===== LCK 연표 ===== 내용은 js/party.js 의 LCK 배열에서 관리합니다(위 카드와 같은 데이터). -->
+  <section class="era era-lck" aria-labelledby="lck-title">
+    <h2 class="era-title" id="lck-title">
+      우리나라 리그, LCK
+      <span>해마다 봄·여름 두 번 우승팀을 가렸고, 2025 년부터는 LCK컵과 한 시즌으로 바뀌었어요.</span>
+    </h2>
+    <ol class="era-list" data-lck></ol>
+    <p class="era-note">2014 년까지는 OGN '챔피언스' 라는 이름이었어요. 결과는 위키백과 LCK 문서(한국어·영어)를 맞대어 확인했습니다.<br>
+      MVP 는 결승 MVP 이고, 2019 서머까지는 포스트시즌 MVP 입니다. 2012~2014 년은 기록을 찾지 못해 비워 두었어요.</p>
   </section>
 
   <!-- ===== 경기 보는 법 — 처음 보는 사람을 위한 용어 ===== -->
@@ -166,7 +178,7 @@
 
 <script src="./js/event.js?v=20261209f" defer></script>
 <div class="cursor" data-cursor-el aria-hidden="true"></div>
-<script src="./js/party.js?v=20261211d" defer></script>
+<script src="./js/party.js?v=20261211f" defer></script>
 <script src="./js/rift-bg.js?v=20261211c" defer></script>
 <script src="./js/cursor.js?v=20261209f" defer></script>
 </body>

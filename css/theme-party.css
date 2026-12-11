@@ -697,3 +697,22 @@
   .ring-ctrl{gap:10px}
   .ring-ctrl p{font-size:12px}
 }
+
+/* ============================================================
+   2026-12-11 — LCK 결승 카드 · 연표
+   우승팀마다 점수판 빛 색(--tint)을 달리해 같은 점수판이 줄지어도 구분되게 합니다.
+   ============================================================ */
+.pane-board[style*="--tint"]{
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--tint) 34%, transparent), transparent 58%),
+    radial-gradient(90% 70% at 0% 100%, color-mix(in srgb, var(--tint) 16%, transparent), transparent 60%),
+    linear-gradient(150deg, rgba(109,92,245,.26), rgba(12,6,34,.2));
+}
+.pane-board[style*="--tint"] .pb-num.is-win{color:var(--tint);text-shadow:0 0 18px color-mix(in srgb, var(--tint) 60%, transparent)}
+.pane-board[style*="--tint"] .pb-kind{color:var(--tint)}
+.era-lck .era-list li b{color:#9FD8FF}
+/* 둥근 갤러리의 좁은 카드에서는 제목이 두 줄이 되면 MVP 띠가 글자 띠에 가립니다.
+   점수판을 위쪽(연도 배지 바로 아래)에 붙여 아래에 자리를 남깁니다. */
+.pane-grid.is-ring .pane-board{justify-content:flex-start;gap:6px;padding:54px 16px 0}
+.pane-grid.is-ring .pb-num{font-size:clamp(24px,2.1vw,30px)}
+.pane-grid.is-ring .pb-mvp{margin-top:2px}

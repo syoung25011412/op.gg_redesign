@@ -527,8 +527,108 @@
   ];
   /* ▲▲▲ 내용 교체 지점 끝 ▲▲▲ */
 
+  /* ---------- 우리나라 리그, LCK 결승 ----------
+     [id 꼬리, 연도, 대회 이름, 우승, 점수, 준우승, 파이널 MVP(짧게), MVP 설명, 제목, 설명, 장소]
+     우승·준우승·점수: 위키백과 LCK 문서(한국어판 역대 결과 표, 영어판 By season 표)를 맞대어 확인했습니다.
+     파이널 MVP: 한국어 위키백과 '파이널 MVP' 표. 2019 서머까지는 포스트시즌 MVP 로 시상했고, 2012~2014 년은 기록이 없습니다.
+     2025·2026: 영어 위키백과 2025·2026 LCK 시즌 문서(결승 점수·MVP·장소).
+     2014 년까지는 OGN '챔피언스' 라는 이름이었고, 2015 년부터 LCK 입니다. */
+  const LCK = [
+    ['2012s', 2012, '2012 챔피언스 스프링 결승', 'MiG 블레이즈', '3 - 0', 'MiG 프로스트', '', '',
+      '한국 첫 롤 리그의 첫 챔피언', 'OnGameNet 이 처음 연 한국 롤 리그 "더 챔피언스" 의 결승이에요.\n같은 MiG 형제 팀끼리 맞붙어 블레이즈가 이겼어요.', ''],
+    ['2012su', 2012, '2012 챔피언스 서머 결승', '아주부 프로스트', '3 - 2', 'CLG.EU', '', '',
+      '유럽 팀과 다섯 판 승부', '유럽 팀 CLG.EU 가 결승까지 올라왔어요.\n다섯 판 끝에 아주부 프로스트가 이겼습니다.', ''],
+    ['2013w', 2013, '2012–13 챔피언스 윈터 결승', '나진 소드', '3 - 0', '아주부 프로스트', '', '',
+      '나진 소드, 프로스트를 세 판에', '2012–13 겨울 시즌 결승이에요.\n지난 월즈에 함께 나갔던 두 한국 팀이 다시 만났어요.', ''],
+    ['2013s', 2013, '2013 챔피언스 스프링 결승', 'MVP 오존', '3 - 0', 'CJ 엔투스 블레이즈', '', '',
+      'MVP 오존의 첫 우승', 'MVP 오존이 CJ 엔투스 블레이즈를 세 판 만에 꺾었어요.\n이 팀은 뒤에 삼성 갤럭시를 거쳐 지금의 Gen.G 가 됩니다.', ''],
+    ['2013su', 2013, '2013 챔피언스 서머 결승', 'SK텔레콤 T1', '3 - 2', 'KT 롤스터 불리츠', '', '',
+      'SKT 의 첫 우승', 'KT 불리츠와 다섯 판까지 간 끝에 SKT 가 처음 정상에 올랐어요.\n그해 가을 월즈까지 우승했습니다.', ''],
+    ['2014w', 2014, '2013–14 챔피언스 윈터 결승', 'SK텔레콤 T1 K', '3 - 0', '삼성 갤럭시 오존', '', '',
+      '한 번도 지지 않은 우승', '대회 내내 한 번도 지지 않고 우승했어요.\n처음으로 리그를 두 번 연속 우승한 팀이 됐습니다.', ''],
+    ['2014s', 2014, '2014 챔피언스 스프링 결승', '삼성 갤럭시 블루', '3 - 1', '나진 화이트 실드', '', '',
+      '삼성 블루의 우승', '삼성 갤럭시 블루가 나진 화이트 실드를 꺾었어요.\n오존과 블루, 삼성의 두 팀이 번갈아 결승에 올랐던 해예요.', ''],
+    ['2014su', 2014, '2014 챔피언스 서머 결승', 'KT 롤스터 애로우즈', '3 - 2', '삼성 갤럭시 블루', '', '',
+      '챔피언스의 마지막 결승', 'OGN 챔피언스라는 이름으로 열린 마지막 결승이에요.\n다음 해부터 리그 이름이 LCK 로 바뀌었어요.', ''],
+    ['2015s', 2015, '2015 LCK 스프링 결승', 'SK텔레콤 T1', '3 - 0', 'GE 타이거즈', '이지훈', '이지훈 · SKT 미드 · 포스트시즌 MVP',
+      'LCK 라는 이름의 첫 결승', '두 팀으로 나뉘어 있던 SKT 가 하나로 합쳐 맞은 첫 시즌이에요.\n결승에서는 이지훈이 미드로 나섰어요.', ''],
+    ['2015su', 2015, '2015 LCK 서머 결승', 'SK텔레콤 T1', '3 - 0', 'KT 롤스터', '페이커', '페이커 (이상혁) · SKT 미드 · 포스트시즌 MVP',
+      '한 해 두 번 우승', 'SKT 가 스프링에 이어 서머까지 가져갔어요.\n그해 가을 월즈도 우승했습니다.', ''],
+    ['2016s', 2016, '2016 LCK 스프링 결승', 'SK텔레콤 T1', '3 - 1', '락스 타이거즈', '듀크', '듀크 (이호성) · SKT 탑 · 포스트시즌 MVP',
+      'SKT 리그 세 번 연속', '2015 스프링부터 세 시즌 연속 우승이에요.\n결승 상대는 락스 타이거즈였어요.', ''],
+    ['2016su', 2016, '2016 LCK 서머 결승', '락스 타이거즈', '3 - 2', 'KT 롤스터', '쿠로', '쿠로 (이서행) · 락스 미드 · 포스트시즌 MVP',
+      '락스 타이거즈의 첫 우승', '다섯 판 끝에 락스 타이거즈가 처음 우승했어요.\n이 팀은 뒤에 한화생명e스포츠로 이어집니다.', ''],
+    ['2017s', 2017, '2017 LCK 스프링 결승', 'SK텔레콤 T1', '3 - 0', 'KT 롤스터', '피넛', '피넛 (한왕호) · SKT 정글 · 포스트시즌 MVP',
+      'SKT 의 여섯 번째 우승', 'SKT 가 KT 를 세 판 만에 꺾고 여섯 번째 리그 우승을 했어요.', ''],
+    ['2017su', 2017, '2017 LCK 서머 결승', '롱주 게이밍', '3 - 1', 'SK텔레콤 T1', '칸', '칸 (김동하) · 롱주 탑 · 포스트시즌 MVP',
+      '롱주의 첫 우승', '스프링 우승팀 SKT 를 꺾고 롱주 게이밍이 처음 우승했어요.', ''],
+    ['2018s', 2018, '2018 LCK 스프링 결승', '킹존 드래곤X', '3 - 1', '아프리카 프릭스', '프레이', '프레이 (김종인) · 킹존 바텀 · 포스트시즌 MVP',
+      '이름을 바꾸고 2연속', '롱주 게이밍이 킹존 드래곤X 로 이름을 바꾼 뒤 다시 우승했어요.', ''],
+    ['2018su', 2018, '2018 LCK 서머 결승', 'KT 롤스터', '3 - 2', '그리핀', '스코어', '스코어 (고동빈) · KT 정글 · 포스트시즌 MVP',
+      'KT, 다섯 판 끝의 우승', 'KT 가 그리핀을 다섯 판 끝에 꺾었어요.', ''],
+    ['2019s', 2019, '2019 LCK 스프링 결승', 'SK텔레콤 T1', '3 - 0', '그리핀', '테디', '테디 (박진성) · SKT 바텀 · 포스트시즌 MVP',
+      'SKT 의 일곱 번째 우승', 'SKT 가 그리핀을 세 판 만에 꺾었어요.', ''],
+    ['2019su', 2019, '2019 LCK 서머 결승', 'SK텔레콤 T1', '3 - 1', '그리핀', '클리드', '클리드 (김태민) · SKT 정글 · 포스트시즌 MVP',
+      '여덟 번째, 한 해 두 번', '스프링에 이어 다시 그리핀을 꺾었어요.\nSKT 의 여덟 번째 리그 우승입니다.', ''],
+    ['2020s', 2020, '2020 LCK 스프링 결승', 'T1', '3 - 0', 'Gen.G', '커즈', '커즈 (문우찬) · T1 정글 · 파이널 MVP',
+      'T1 이라는 이름으로 첫 우승', 'SK텔레콤 T1 에서 T1 으로 이름을 바꾸고 처음 든 컵이에요.\n세 시즌 연속, 아홉 번째 우승입니다.', ''],
+    ['2020su', 2020, '2020 LCK 서머 결승', '담원 게이밍', '3 - 0', 'DRX', '너구리', '너구리 (장하권) · 담원 탑 · 파이널 MVP',
+      '담원의 첫 우승', '담원 게이밍이 DRX 를 세 판 만에 꺾고 처음 우승했어요.\n그해 가을 월즈까지 우승했습니다.', ''],
+    ['2021s', 2021, '2021 LCK 스프링 결승', 'DWG KIA', '3 - 0', 'Gen.G', '칸', '칸 (김동하) · DWG KIA 탑 · 파이널 MVP',
+      '담원 기아, 2연속', '칸은 2017 서머에 이어 두 번째로 결승 MVP 를 받았어요.', ''],
+    ['2021su', 2021, '2021 LCK 서머 결승', 'DWG KIA', '3 - 1', 'T1', '쇼메이커', '쇼메이커 (허수) · DWG KIA 미드 · 파이널 MVP',
+      '세 시즌 연속 우승', '2020 서머부터 세 시즌을 내리 우승했어요.', ''],
+    ['2022s', 2022, '2022 LCK 스프링 결승', 'T1', '3 - 1', 'Gen.G', '오너', '오너 (문현준) · T1 정글 · 파이널 MVP',
+      'T1 의 열 번째 우승', 'T1 이 Gen.G 를 꺾고 열 번째 리그 우승을 했어요.', ''],
+    ['2022su', 2022, '2022 LCK 서머 결승', 'Gen.G', '3 - 0', 'T1', '피넛', '피넛 (한왕호) · Gen.G 정글 · 파이널 MVP',
+      'Gen.G 연속 우승의 시작', '여기서부터 Gen.G 가 네 시즌을 내리 우승해요.\n피넛은 2017 스프링에 이어 두 번째 결승 MVP 예요.', ''],
+    ['2023s', 2023, '2023 LCK 스프링 결승', 'Gen.G', '3 - 1', 'T1', '페이즈', '페이즈 (김수환) · Gen.G 원거리 딜러 · 파이널 MVP',
+      'Gen.G 2연속', 'Gen.G 와 T1 이 다시 결승에서 만났어요.', ''],
+    ['2023su', 2023, '2023 LCK 서머 결승', 'Gen.G', '3 - 0', 'T1', '쵸비', '쵸비 (정지훈) · Gen.G 미드 · 파이널 MVP',
+      'Gen.G 3연속', '세 번 연속 같은 두 팀의 결승이었어요.', ''],
+    ['2024s', 2024, '2024 LCK 스프링 결승', 'Gen.G', '3 - 2', 'T1', '기인', '기인 (김기인) · Gen.G 탑 · 파이널 MVP',
+      'Gen.G 4연속, 다섯 판 끝에', '네 번 연속 Gen.G 와 T1 의 결승이에요.\n다섯 판까지 가서 Gen.G 가 네 시즌 연속 우승했어요.', ''],
+    ['2024su', 2024, '2024 LCK 서머 결승', '한화생명e스포츠', '3 - 2', 'Gen.G', '제카', '제카 (김건우) · 한화생명 미드 · 파이널 MVP',
+      '연속 우승을 끊은 한화생명', '한화생명이 Gen.G 의 네 시즌 연속 우승을 끊었어요.\n지금 이름으로는 첫 우승, 락스 타이거즈 시절까지 치면 두 번째예요.', ''],
+    ['2025cup', 2025, '2025 LCK컵 결승', '한화생명e스포츠', '3 - 2', 'Gen.G', '제우스', '제우스 (최우제) · 한화생명 탑 · LCK컵 MVP',
+      '첫 LCK컵', '2025 년부터 스프링·서머가 한 시즌으로 합쳐지고, 시즌 앞에 LCK컵이 새로 생겼어요.\n한 번 쓴 챔피언을 같은 시리즈에서 다시 못 쓰는 "피어리스 드래프트" 가 처음 쓰였어요.', ''],
+    ['2025', 2025, '2025 LCK 결승', 'Gen.G', '3 - 1', '한화생명e스포츠', '룰러', '룰러 (박재혁) · Gen.G 원거리 딜러 · 파이널 MVP',
+      '첫 단일 시즌 챔피언', '한 시즌으로 합쳐진 뒤 처음 열린 LCK 결승이에요.\nLCK컵 결승에서 진 Gen.G 가 한화생명에 되갚았어요.', '한국 인천 · 인스파이어 아레나'],
+    ['2026cup', 2026, '2026 LCK컵 결승', 'Gen.G', '3 - 0', 'BNK 피어엑스', '캐니언', '캐니언 (김건부) · Gen.G 정글 · LCK컵 MVP',
+      '처음 해외에서 열린 LCK 결승', 'LCK 경기가 한국 밖에서 열린 건 이번이 처음이에요.\nBNK 피어엑스는 이 결승으로 처음 국제 대회에 나가게 됐어요.', '홍콩 · 카이탁 아레나'],
+    ['2026', 2026, '2026 LCK 결승', 'Gen.G', '3 - 1', '한화생명e스포츠', '쵸비', '쵸비 (정지훈) · Gen.G 미드 · 파이널 MVP',
+      'Gen.G, 컵과 시즌 모두', 'Gen.G 가 LCK컵에 이어 시즌 결승까지 우승했어요.\n2년 연속 같은 두 팀의 결승이었어요.', '한국 서울 · KSPO 돔']
+  ];
+  /* 점수판 빛 색 — 우승팀을 떠올리게 하는 색 한 가지씩. 로고나 공식 색표를 쓰지는 않습니다. */
+  const teamTint = name =>
+    /T1|SK/.test(name) ? '#ff4d5e' : /Gen\.G/.test(name) ? '#d8b25a' : /한화/.test(name) ? '#ff8a3d'
+    : /삼성/.test(name) ? '#5c86ff' : /KT/.test(name) ? '#ff6b57' : /담원|DWG/.test(name) ? '#3fd0c4'
+    : /롱주|킹존/.test(name) ? '#4f8bff' : /락스/.test(name) ? '#ffa23d' : /나진/.test(name) ? '#b07bff'
+    : /MiG|아주부|오존/.test(name) ? '#58b4ff' : '';
+  const lckSrc = y => {
+    const s = [
+      { label: '위키백과 · LCK (한국어)', url: 'https://ko.wikipedia.org/wiki/%EB%A6%AC%EA%B7%B8_%EC%98%A4%EB%B8%8C_%EB%A0%88%EC%A0%84%EB%93%9C_%EC%B1%94%ED%94%BC%EC%96%B8%EC%8A%A4_%EC%BD%94%EB%A6%AC%EC%95%84' },
+      { label: '위키백과 · LCK (영어)', url: 'https://en.wikipedia.org/wiki/League_of_Legends_Champions_Korea' }
+    ];
+    if (y >= 2025) s.push({ label: `위키백과 · ${y} LCK 시즌`, url: `https://en.wikipedia.org/wiki/${y}_LCK_season` });
+    return s;
+  };
+  LCK.forEach(([key, year, event, win, score, lose, mvp, player, title, desc, venue]) => {
+    MOMENTS.push({
+      id: 'lck' + key, year, event, kind: 'lck', kindLabel: /LCK컵/.test(event) ? 'LCK CUP' : 'LCK',
+      title, score: `${win} ${score} ${lose}`, venue, desc,
+      player: player || '이 시절 결승 MVP 기록은 찾지 못했어요',
+      mvp, tint: teamTint(win),
+      champion: '', champKo: '', picks: '', items: [],
+      video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
+      sources: lckSrc(year)
+    });
+  });
+
   /* 대회 종류. 적어 두지 않은 기존 항목은 event 이름으로 정합니다. */
   MOMENTS.forEach(m => { if (!m.kind) m.kind = /MSI/.test(m.event) ? 'msi' : 'worlds'; });
+  const KIND = { worlds: 'WORLDS', msi: 'MSI', lck: 'LCK' };
+  const kindOf = m => m.kindLabel || KIND[m.kind] || '';
 
   const grid = $('[data-panes]');
   const dlg = $('[data-moment]');
@@ -553,8 +653,8 @@
   function scoreBoard(m) {
     const r = /^(.*?)\s+(\d)\s*-\s*(\d)\s+(.*)$/.exec(m.score || '');
     if (!r) return '';
-    const kind = m.kind === 'msi' ? 'MSI' : 'WORLDS';
-    return `<span class="pane-board" aria-hidden="true">
+    const kind = kindOf(m);
+    return `<span class="pane-board" aria-hidden="true"${m.tint ? ` style="--tint:${m.tint}"` : ''}>
       <span class="pb-kind">${kind} FINAL</span>
       <span class="pb-row"><span class="pb-team is-win">${r[1]}</span><span class="pb-num is-win">${r[2]}</span></span>
       <span class="pb-row"><span class="pb-team">${r[4]}</span><span class="pb-num">${r[3]}</span></span>
@@ -578,7 +678,7 @@
         <span class="pane-shot">${shot ? `<img src="${shot}" alt="" loading="lazy" decoding="async">` : scoreBoard(m)}</span>
         <span class="pane-rim" aria-hidden="true"></span>
         <span class="pane-glass" aria-hidden="true"></span>
-        <span class="pane-year">${m.year}<i>${m.kind === 'msi' ? 'MSI' : 'WORLDS'}</i></span>
+        <span class="pane-year">${m.year}<i>${kindOf(m)}</i></span>
         ${unsure ? '<span class="pane-flag">확인 중</span>' : ''}
         ${m.repr ? `<span class="pane-flag pane-repr">MVP ${m.mvp} · 대표 이미지</span>` : ''}
         ${m.video ? '<span class="pane-play" aria-hidden="true">▶</span>' : ''}
@@ -705,9 +805,10 @@
     if (detailNote) {
       const pending = m.details === 'pending';
       detailNote.hidden = !pending;
-      detailNote.textContent = pending
-        ? '경기 결과와 장소는 아래 출처로 확인했어요. 챔피언·픽·아이템은 아직 대조하는 중입니다.'
-        : '';
+      const hasVenue = !!(m.venue || venueOf(m.year, m.kind));
+      detailNote.textContent = !pending ? ''
+        : hasVenue ? '경기 결과와 장소는 아래 출처로 확인했어요. 챔피언·픽·아이템은 아직 대조하는 중입니다.'
+        : '경기 결과는 아래 출처로 확인했어요. 장소·챔피언·픽·아이템은 아직 대조하는 중입니다.';
     }
 
     const items = $('[data-moment-items]');
@@ -779,7 +880,7 @@
       if (reduceMotion) $('p', ctrl).innerHTML = '양옆 버튼이나 옆으로 끌어서 돌려 보세요.<br>카드를 누르면 자세히 볼 수 있어요.';
     }
 
-    const AUTO = reduceMotion ? 0 : 38;     /* 저절로 도는 속도 — 원통 둘레를 따라 초당 px */
+    const AUTO = reduceMotion ? 0 : 60;     /* 저절로 도는 속도 — 원통 둘레를 따라 초당 px */
     let cards = [], W = 0, cw = 0, ch = 0, step = 0, R = 0, P = 0, loop = true;
     let offset = 0, vel = AUTO, target = null;
     let hover = null, drag = null, swallowClick = false, focusIn = false, onScreen = true;
@@ -1006,6 +1107,7 @@
   ];
 
   function venueOf(year, kind) {
+    if (kind === 'lck') return '';
     if (kind === 'msi') { const r = MSI_ERAS.find(e => e[0] === year); return r && r[3]; }
     const r = ERAS.find(e => e[0] === year); return r && r[4];
   }
@@ -1030,6 +1132,16 @@
     ).join('');
   }
 
+  const lckList = $('[data-lck]');
+  if (lckList) {
+    lckList.innerHTML = LCK.map(([, y, event, win, score, lose, mvp]) =>
+      '<li><b>' + y + '</b>' +
+      '<div><strong>' + win + '</strong><span>' + score + ' ' + lose + '</span></div>' +
+      '<p class="era-meta"><i>대회</i>' + event.replace(/^\S+\s/, '').replace(/ 결승$/, '') +
+      (mvp ? '<i>MVP</i>' + mvp : '') + '</p></li>'
+    ).join('');
+  }
+
   /* ---------- 숫자로 보는 명예의전당 ----------
      연표 데이터에서 바로 셉니다. 연표를 고치면 숫자도 따라 바뀝니다. */
   const statBox = $('[data-stats]');
@@ -1045,6 +1157,10 @@
     const msiHeld = MSI_ERAS.filter(r => r[3]);
     const msiTeams = count(msiHeld, r => r[1]);
     const msiTop = Object.entries(msiTeams).sort((a, b) => b[1] - a[1])[0];
+    const lckT1 = LCK.filter(r => /T1|SK/.test(r[3])).length;
+    const lckGen = LCK.filter(r => /Gen\.G/.test(r[3])).length;
+    const lckFive = LCK.filter(r => r[4] === '3 - 2').length;
+    const lckSweep = LCK.filter(r => r[4] === '3 - 0').length;
     const STATS = [
       [ERAS.length + '번', '월즈 결승', `${ERAS[0][0]}년부터 ${ERAS[ERAS.length - 1][0]}년까지 해마다 한 번씩 열렸어요.`],
       [(regions.LCK || 0) + '번', '한국(LCK) 팀 우승', `중국(LPL) ${regions.LPL || 0}번 · 유럽 ${regions.EU || 0}번 · 대만 ${regions.LMS || 0}번`],
@@ -1053,7 +1169,11 @@
       [(mvps['페이커'] || 0) + '번', '페이커 결승 MVP', '결승 MVP 를 두 번 받은 선수는 페이커뿐이에요.'],
       [fullFive + '번', '다섯 판까지 간 결승', `반대로 세 판 만에 끝난 결승은 ${sweeps}번이에요.`],
       [msiHeld.length + '번', 'MSI 결승', '봄 시즌이 끝나고 각 리그 우승 팀이 모이는 대회예요.'],
-      [msiTop[1] + '번', `${msiTop[0]} MSI 최다 우승`, '2018 · 2021 · 2022 에 우승했어요.']
+      [msiTop[1] + '번', `${msiTop[0]} MSI 최다 우승`, '2018 · 2021 · 2022 에 우승했어요.'],
+      [LCK.length + '번', 'LCK 결승', `${LCK[0][1]}년 첫 결승부터 LCK컵 결승까지 모두 셌어요.`],
+      [lckT1 + '번', 'T1 LCK 최다 우승', 'SK텔레콤 T1 시절을 포함해요. 다음은 Gen.G ' + lckGen + '번이에요.'],
+      ['4번', 'Gen.G 연속 우승', '2022 서머부터 2024 스프링까지 네 시즌을 내리 우승했어요.'],
+      [lckFive + '번', '다섯 판까지 간 LCK 결승', `세 판 만에 끝난 결승은 ${lckSweep}번이에요.`]
     ];
     statBox.innerHTML = STATS.map(([num, label, note]) =>
       '<li><b>' + num + '</b><strong>' + label + '</strong><p>' + note + '</p></li>').join('');
