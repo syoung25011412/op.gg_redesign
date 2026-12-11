@@ -636,3 +636,6 @@
 }
 .pb-mvp i{font-style:normal;font-size:10px;font-weight:900;color:#241552;background:var(--point);padding:2px 6px;border-radius:999px;margin-right:6px}
 @media (prefers-reduced-motion:reduce){ .pb-lights::before{animation:none} }
+
+/* MVP 대표 이미지 배지 — 실제 픽이 아님을 패널에서 바로 알 수 있게 */
+.pane-repr{background:rgba(12,6,34,.72);color:#FFE3A3;border:1px solid rgba(255,209,102,.45);backdrop-filter:blur(4px)}

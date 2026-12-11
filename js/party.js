@@ -40,6 +40,11 @@
    ■ champion 을 비워 두면 일러스트를 띄우지 않고 빈 유리 패널로 둡니다.
      확인되지 않은 경기에 아무 챔피언 그림이나 넣으면 틀린 정보가 되기 때문입니다.
 
+   ■ repr: true 인 항목(MSI 결승 열 개)은 경기별 픽을 확인하지 못해,
+     그 대회 MVP 를 떠올리게 하는 챔피언 일러스트를 '대표 이미지'로 씁니다.
+     패널과 상세창에 '실제 결승 픽이 아니에요' 라고 함께 적습니다.
+     출처로 확인한 연결: 페이커-르블랑(위키백과 Faker), 쵸비-카시오페아(위키백과 Chovy, 데뷔 초).
+     나머지는 널리 알려진 연결로 고른 것이라, 픽 기록을 확인하면 champion 을 실제 픽으로 바꾸세요.
    ■ 패널에 띄울 챔피언은 이 규칙으로 하나만 골랐습니다.
      ① 그 시리즈에서 가장 많이 잡은 챔피언
      ② 횟수가 같으면 더 많이 이긴 챔피언
@@ -367,7 +372,7 @@
       desc: '처음 열린 MSI 결승이 다섯 판까지 갔어요.\n중국의 EDG 가 SKT 를 꺾고 첫 MSI 우승 팀이 되었습니다.',
       player: '클리어러브 (밍카이) · EDG 정글 · 대회 MVP',
       mvp: '클리어러브',
-      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      repr: true, champion: 'LeeSin', champKo: '리 신', skinNum: 0, champNote: 'MVP 대표 이미지 · 실제 결승 픽이 아니에요', picks: '',
       items: [],
       video: '', start: 0, thumb: '', size: 'wide', status: 'verified', details: 'pending',
       sources: [
@@ -383,7 +388,7 @@
       desc: '북미의 CLG 를 세 판 만에 꺾었어요.\nSKT 가 처음으로 MSI 컵을 들었습니다.',
       player: '페이커 (이상혁) · SKT 미드 · 대회 MVP',
       mvp: '페이커',
-      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '경기 흐름 · 1·2·3경기 모두 SKT 승 (챔피언 기록은 확인 중)',
+      repr: true, champion: 'Leblanc', champKo: '르블랑', skinNum: 0, champNote: 'MVP 대표 이미지 · 실제 결승 픽이 아니에요', picks: '경기 흐름 · 1·2·3경기 모두 SKT 승 (챔피언 기록은 확인 중)',
       items: [],
       video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
       sources: [
@@ -399,7 +404,7 @@
       desc: '본선은 상파울루와 리우데자네이루 두 도시에서 나눠 열렸어요.\nSKT 가 유럽의 G2 를 꺾고 MSI 를 두 해 연속 가져갔습니다.',
       player: '울프 (이재완) · SKT 서포터 · 대회 MVP',
       mvp: '울프',
-      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      repr: true, champion: 'Bard', champKo: '바드', skinNum: 0, champNote: 'MVP 대표 이미지 · 실제 결승 픽이 아니에요', picks: '',
       items: [],
       video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
       sources: [
@@ -415,7 +420,7 @@
       desc: '조별 경기는 베를린, 결승은 파리에서 열렸어요.\n한국 대표 킹존을 꺾은 RNG 의 첫 MSI 우승입니다.',
       player: '우지 (젠쯔하오) · RNG 원거리 딜러 · 대회 MVP',
       mvp: '우지',
-      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      repr: true, champion: 'Vayne', champKo: '베인', skinNum: 0, champNote: 'MVP 대표 이미지 · 실제 결승 픽이 아니에요', picks: '',
       items: [],
       video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
       sources: [
@@ -431,7 +436,7 @@
       desc: '유럽의 G2 가 북미의 팀 리퀴드를 세 판 만에 꺾었어요.\n유럽 팀이 MSI 컵을 든 건 이때가 처음입니다.',
       player: '캡스 · G2 미드 · 대회 MVP',
       mvp: '캡스',
-      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '경기 흐름 · 1·2·3경기 모두 G2 승 (챔피언 기록은 확인 중)',
+      repr: true, champion: 'Sylas', champKo: '사일러스', skinNum: 0, champNote: 'MVP 대표 이미지 · 실제 결승 픽이 아니에요', picks: '경기 흐름 · 1·2·3경기 모두 G2 승 (챔피언 기록은 확인 중)',
       items: [],
       video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
       sources: [
@@ -447,7 +452,7 @@
       desc: '월즈 우승 팀 담원 기아와 다섯 판까지 갔어요.\nRNG 의 두 번째 MSI 우승입니다.',
       player: '갈라 (천웨이) · RNG 원거리 딜러 · 대회 MVP',
       mvp: '갈라',
-      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      repr: true, champion: 'Aphelios', champKo: '아펠리오스', skinNum: 0, champNote: 'MVP 대표 이미지 · 실제 결승 픽이 아니에요', picks: '',
       items: [],
       video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
       sources: [
@@ -463,7 +468,7 @@
       desc: '또 한 번 다섯 판 승부였어요.\nRNG 는 MSI 를 세 번 든 첫 팀이 되었습니다.',
       player: '웨이 (옌양웨이) · RNG 정글 · 대회 MVP',
       mvp: '웨이',
-      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      repr: true, champion: 'Viego', champKo: '비에고', skinNum: 0, champNote: 'MVP 대표 이미지 · 실제 결승 픽이 아니에요', picks: '',
       items: [],
       video: '', start: 0, thumb: '', size: 'tall', status: 'verified', details: 'pending',
       sources: [
@@ -479,7 +484,7 @@
       desc: '결승이 중국 팀끼리의 대결로 열렸어요.\nJDG 가 BLG 를 꺾고 첫 MSI 우승을 했습니다.',
       player: '나이트 (줘딩) · JDG 미드 · 대회 MVP',
       mvp: '나이트',
-      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      repr: true, champion: 'Ahri', champKo: '아리', skinNum: 0, champNote: 'MVP 대표 이미지 · 실제 결승 픽이 아니에요', picks: '',
       items: [],
       video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
       sources: [
@@ -495,7 +500,7 @@
       desc: '중국 청두에서 젠지가 BLG 를 꺾었어요.\n젠지라는 이름으로 든 첫 국제 대회 컵입니다.',
       player: '리헨즈 (손시우) · 젠지 서포터 · 대회 MVP',
       mvp: '리헨즈',
-      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '',
+      repr: true, champion: 'Rakan', champKo: '라칸', skinNum: 0, champNote: 'MVP 대표 이미지 · 실제 결승 픽이 아니에요', picks: '',
       items: [],
       video: '', start: 0, thumb: '', size: '', status: 'verified', details: 'pending',
       sources: [
@@ -511,7 +516,7 @@
       desc: '한국 두 팀이 다섯 판까지 갔어요. T1 이 2 대 1 로 앞서다\n젠지가 마지막 두 판을 가져와 MSI 를 두 해 연속 들었습니다.\n결승 MVP 는 미드 라이너 쵸비였어요.',
       player: '쵸비 (정지훈) · 젠지 미드 · 결승 MVP',
       mvp: '쵸비',
-      champion: '', champKo: '', skinNum: 0, champNote: '', picks: '경기 흐름 · 1경기 T1 · 2경기 젠지 · 3경기 T1 · 4경기 젠지 · 5경기 젠지 (챔피언 기록은 확인 중)',
+      repr: true, champion: 'Cassiopeia', champKo: '카시오페아', skinNum: 0, champNote: 'MVP 대표 이미지 · 실제 결승 픽이 아니에요', picks: '경기 흐름 · 1경기 T1 · 2경기 젠지 · 3경기 T1 · 4경기 젠지 · 5경기 젠지 (챔피언 기록은 확인 중)',
       items: [],
       video: '', start: 0, thumb: '', size: 'wide', status: 'verified', details: 'pending',
       sources: [
@@ -575,6 +580,7 @@
         <span class="pane-glass" aria-hidden="true"></span>
         <span class="pane-year">${m.year}<i>${m.kind === 'msi' ? 'MSI' : 'WORLDS'}</i></span>
         ${unsure ? '<span class="pane-flag">확인 중</span>' : ''}
+        ${m.repr ? `<span class="pane-flag pane-repr">MVP ${m.mvp} · 대표 이미지</span>` : ''}
         ${m.video ? '<span class="pane-play" aria-hidden="true">▶</span>' : ''}
         <span class="pane-info">
           <span class="pane-event">${m.event}</span>
@@ -670,7 +676,8 @@
     media.classList.remove('is-empty');
     art.style.display = '';
     art.onerror = () => { art.style.display = 'none'; media.classList.add('is-empty'); };
-    art.alt = m.video ? `${m.title} 하이라이트 장면` : `${m.champKo || m.champion} 일러스트`;
+    art.alt = m.video ? `${m.title} 하이라이트 장면`
+      : `${m.champKo || m.champion} 일러스트` + (m.repr ? ' (MVP 대표 이미지, 실제 결승 픽 아님)' : '');
     art.src = shotOf(m);
     if (!art.getAttribute('src')) { art.style.display = 'none'; media.classList.add('is-empty'); }
 
