@@ -142,6 +142,12 @@
 <section id="intro" class="section section-hero" aria-labelledby="intro-title" data-scrub-stage>
   <div class="hero-stage">
   <div class="inner">
+    <!-- 스크롤 유도. 히어로 맨 위 가운데에 둡니다.
+         카드 아래에 띄워 두면 경로 카드와 겹쳐 보였습니다. 글자 아래로 빛이 흘러내리는 선을 둡니다. -->
+    <p class="scroll-hint" aria-hidden="true" data-scrub-out="0.02,0.18">
+      스크롤해서 천천히 둘러보세요
+      <span class="scroll-cue"><i></i></span>
+    </p>
     <div class="hero-grid">
 
       <div class="hero-copy" data-reveal>
@@ -221,11 +227,6 @@
       <li data-scrub-in="0.70,0.92" data-card3d><a href="#guide" data-nav><b data-z="18">03</b><strong data-z="26">가이드 체험하기</strong><span data-z="14">궁금한 점 해결하기</span></a></li>
     </ul>
 
-    <!-- 스크롤 유도. 글자 아래로 빛이 흘러내리는 선을 둬서 본문 글씨와 구분합니다. -->
-    <p class="scroll-hint" aria-hidden="true" data-scrub-out="0.02,0.18">
-      스크롤해서 천천히 둘러보세요
-      <span class="scroll-cue"><i></i></span>
-    </p>
   </div>
   </div>
 </section>
@@ -254,12 +255,12 @@
     </div>
 
     <ul class="kn-list">
-        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 21.2 12 12 21.2 2.8 12Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity=".45"/><path class="kn-a kn-lane" style="--i:0" pathLength="1" d="M5.6 9.6 14.4 18.4" stroke="#8FC3FF" stroke-width="1.7" stroke-linecap="round"/><path class="kn-a kn-lane" style="--i:1" pathLength="1" d="M7.6 7.6 16.4 16.4" stroke="#8FC3FF" stroke-width="1.7" stroke-linecap="round"/><path class="kn-a kn-lane" style="--i:2" pathLength="1" d="M9.6 5.6 18.4 14.4" stroke="#8FC3FF" stroke-width="1.7" stroke-linecap="round"/></svg><span>한 판은 <b>5대5</b>, 라인 셋과 정글 하나로 나뉘어요</span></li>
+        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.6" stroke="currentColor" stroke-width="1.3" opacity=".35"/><path d="M5.4 18.6V5.4h13.2M5.4 18.6 18.6 5.4M5.4 18.6h13.2V5.4" stroke="#8FC3FF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".42"/><circle cx="5.4" cy="18.6" r="2" fill="#8FC3FF"/><circle cx="18.6" cy="5.4" r="2" fill="#FF8FA3"/><circle class="kn-a kn-run kn-top" cx="5.4" cy="18.6" r="1.5" fill="#E7F0FF"/><circle class="kn-a kn-run kn-mid" cx="5.4" cy="18.6" r="1.5" fill="#E7F0FF"/><circle class="kn-a kn-run kn-bot" cx="5.4" cy="18.6" r="1.5" fill="#E7F0FF"/><circle class="kn-a kn-jg" cx="8.4" cy="9" r="1.3" fill="#7DE2D1"/></svg><span>한 판은 <b>5대5</b>, 라인 셋과 정글 하나로 나뉘어요</span></li>
         <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="kn-a kn-flip"><circle cx="12" cy="12" r="8.4" stroke="#FFD166" stroke-width="1.8"/><circle cx="12" cy="12" r="4.7" stroke="#FFD166" stroke-width="1.4" opacity=".55"/><path d="M12 8.6v6.8" stroke="#FFD166" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></g></svg><span>미니언은 <b>마지막 타격</b>을 넣어야 골드가 들어와요</span></li>
         <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.6 12S6.4 6.4 12 6.4 21.4 12 21.4 12 17.6 17.6 12 17.6 2.6 12 2.6 12Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity=".55"/><circle class="kn-a kn-ward" cx="12" cy="12" r="3.4" stroke="#7DE2D1" stroke-width="1.5"/><circle class="kn-a kn-scan" cx="12" cy="12" r="2.1" fill="#7DE2D1"/></svg><span><b>와드</b>를 설치하면 안 보이던 곳이 보여요</span></li>
         <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="kn-a kn-orbit" d="M12 3 19.8 7.5v9L12 21l-7.8-4.5v-9Z" stroke="#C3A6FF" stroke-width="1.7" stroke-linejoin="round"/><circle class="kn-a kn-core" cx="12" cy="12" r="2.7" fill="#C3A6FF"/></svg><span><b>드래곤과 바론</b>은 팀 전체를 강하게 만들어요</span></li>
-        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="#FF9FB4" stroke-width="1.6" opacity=".7"/><path class="kn-a kn-hand" d="M12 12V6.2" stroke="#FF9FB4" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.2" fill="#FF9FB4"/></svg><span>죽으면 <b>부활까지 기다리는 시간</b>이 점점 길어져요</span></li>
-        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.6" y="6.4" width="16.8" height="14.4" rx="4.4" stroke="currentColor" stroke-width="1.5" opacity=".3"/><g class="kn-a kn-press"><rect x="3.6" y="3.2" width="16.8" height="14.4" rx="4.4" fill="#0C1A32" stroke="currentColor" stroke-width="1.6"/><path d="M9.6 14.4V6.5h3.2c1.7 0 2.7.9 2.7 2.3 0 1.1-.6 1.9-1.7 2.2l2 3.4h-2l-1.7-3.2h-.7v3.2z" fill="#8FC3FF"/></g></svg><span>스킬은 Q·W·E·R, 그중 <b>R이 궁극기</b>예요</span></li>
+        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.6" stroke="#FF9FB4" stroke-width="1.4" opacity=".3"/><circle class="kn-a kn-ring" cx="12" cy="12" r="8.6" pathLength="1" stroke="#FF9FB4" stroke-width="1.8" stroke-linecap="round"/><path d="M12 5.4v1.3M18.6 12h-1.3M12 18.6v-1.3M5.4 12h1.3" stroke="#FF9FB4" stroke-width="1.3" stroke-linecap="round" opacity=".6"/><path class="kn-a kn-hand" d="M12 12V7.2" stroke="#FFD0DA" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="12" r="1.3" fill="#FFD0DA"/></svg><span>죽으면 <b>부활까지 기다리는 시간</b>이 점점 길어져요</span></li>
+        <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="knKeySide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4C6E"/><stop offset="1" stop-color="#1A2540"/></linearGradient><linearGradient id="knKeyTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B76A6"/><stop offset="1" stop-color="#34496F"/></linearGradient></defs><rect x="2.4" y="3.4" width="19.2" height="18.4" rx="4" fill="url(#knKeySide)" stroke="#8FC3FF" stroke-width="1" stroke-opacity=".5"/><g class="kn-a kn-press"><rect x="4.6" y="4.2" width="14.8" height="13.2" rx="2.8" fill="url(#knKeyTop)" stroke="#BFDBFF" stroke-width=".7" stroke-opacity=".55"/><text x="12" y="14.6" text-anchor="middle" font-family="Pretendard, system-ui, sans-serif" font-size="9.6" font-weight="800" fill="#F2F7FF">R</text></g></svg><span>스킬은 Q·W·E·R, 그중 <b>R이 궁극기</b>예요</span></li>
         <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle class="kn-a kn-burst" cx="12" cy="12" r="5.6" stroke="#FFC978" stroke-width="1.5"/><path d="M12 3.2 19.2 12 12 20.8 4.8 12Z" stroke="#FFC978" stroke-width="1.7" stroke-linejoin="round"/><path d="M4.8 12h14.4" stroke="#FFC978" stroke-width="1.1" opacity=".45"/></svg><span>상대 <b>넥서스</b>를 부수면 그 판이 끝나요</span></li>
         <li class="kn-line" data-kn><svg class="kn-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.2 3.8v16h15.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".38"/><path class="kn-a kn-draw" pathLength="1" d="M6.4 16.4 10.4 12l2.8 2.6 5-6.2" stroke="#6EE7B7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>처음엔 <b>각자 자리에서</b> 싸우다, 나중엔 <b>다 같이 모여</b> 싸워요</span></li>
     </ul>
