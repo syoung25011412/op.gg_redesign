@@ -641,17 +641,59 @@
 .pane-repr{background:rgba(12,6,34,.72);color:#FFE3A3;border:1px solid rgba(255,209,102,.45);backdrop-filter:blur(4px)}
 
 /* ============================================================
-   2026-12-11 — 자유롭게 떠다니며 도는 유리 (js/party.js 가 is-free 를 붙입니다)
-   JS 가 매 프레임 transform 을 넣으므로 css 의 transform 전환은 끕니다.
-   남겨 두면 매 프레임 0.4초씩 뒤따라가며 흐물거립니다.
+   2026-12-11 — 둥글게 도는 유리 갤러리 (js/party.js 가 is-ring 을 붙입니다)
+   JS 가 없으면 위의 격자 그대로 보입니다.
+   카드 위치·기울기는 JS 가 매 프레임 넣으므로 여기서는 크기와 자리만 잡습니다.
    ============================================================ */
-.pane-grid.is-free .pane-cell{perspective:900px}
-.is-free .pane{
-  transition:box-shadow 420ms var(--ease);
+.pane-grid.is-ring{
+  display:block;position:relative;
+  height:var(--ring-h,520px);
+  /* .hall-main 의 좌우 여백만큼 넓혀 화면 끝까지 닿게 합니다 */
+  margin:clamp(18px,3vw,36px) calc(-1 * clamp(20px,4vw,48px)) 0;
+  overflow:hidden;
+  touch-action:pan-y;
   cursor:grab;
-  touch-action:pan-y;              /* 휴대폰: 세로로는 스크롤, 가로로 끌면 돌립니다 */
   -webkit-user-select:none;user-select:none;
 }
-.is-free .pane img{-webkit-user-drag:none;pointer-events:none}
-.is-free .pane.is-grabbed{cursor:grabbing}
-.is-free .pane-glass{transition:none}
+.pane-grid.is-ring.is-dragging{cursor:grabbing}
+.pane-grid.is-ring .pane-cell{
+  position:absolute;left:50%;top:50%;
+  width:var(--cw,240px);height:var(--ch,316px);
+  margin:calc(var(--ch,316px) / -2) 0 0 calc(var(--cw,240px) / -2);
+  perspective:none;
+  will-change:transform;
+  backface-visibility:hidden;
+}
+.pane-grid.is-ring .pane-cell.is-away{opacity:0;pointer-events:none}
+.pane-grid.is-ring .pane{cursor:pointer}
+.pane-grid.is-ring.is-dragging .pane{cursor:grabbing}
+/* 들어 올리는 건 JS 가 카드째로 합니다. 버튼 자체는 움직이지 않게 둡니다. */
+.pane-grid.is-ring .pane:hover,.pane-grid.is-ring .pane:focus-visible{transform:none}
+.pane-grid.is-ring .pane img{-webkit-user-drag:none;pointer-events:none}
+.pane-grid.is-ring .pane-glass{transition:none}
+.pane-grid.is-ring .pane-name{font-size:clamp(14px,1.25vw,17px)}
+.pane-grid.is-ring .pane-flag{
+  /* 좁은 카드에서는 오른쪽 위 띠가 연도 표시와 겹치므로 연도 아래로 내립니다 */
+  top:calc(clamp(12px,1.4vw,16px) + 32px);left:clamp(12px,1.4vw,16px);right:auto;
+  max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;
+}
+
+/* 돌리는 버튼과 안내 */
+.ring-ctrl{
+  display:flex;align-items:center;justify-content:center;gap:18px;
+  margin-top:6px;
+}
+.ring-ctrl[hidden]{display:none}
+.ring-ctrl p{margin:0;font-size:13px;color:var(--ink-3);text-align:center;line-height:1.6}
+.ring-ctrl button{
+  flex:none;width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.07);color:#fff;font-size:22px;line-height:1;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  cursor:pointer;transition:background 200ms, border-color 200ms, transform 200ms;
+}
+.ring-ctrl button:hover,.ring-ctrl button:focus-visible{background:rgba(201,166,255,.24);border-color:rgba(201,166,255,.6);transform:scale(1.06)}
+@media (max-width:620px){
+  .ring-ctrl{gap:10px}
+  .ring-ctrl p{font-size:12px}
+}
